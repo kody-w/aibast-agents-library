@@ -1,28 +1,69 @@
 {
   "schema": "aibast-site-traffic/1.0",
-  "as_of": "2026-11-24",
-  "days_collected": 47,
+  "as_of": "2026-11-29",
+  "days_collected": 52,
   "this_week": {
     "days": 7,
-    "page_visits": 86,
-    "staging_visits": 34,
-    "active_seconds_per_visit": 66,
+    "page_visits": 42,
+    "staging_visits": 0,
+    "active_seconds_per_visit": 79,
     "top_pages": [
       {
         "page": "Library home",
-        "visits": 23
+        "visits": 15
       },
       {
         "page": "/solutions/_shared/m365-copilot-demo.html",
-        "visits": 22
+        "visits": 14
       },
       {
         "page": "/docs/installer.html",
-        "visits": 17
+        "visits": 6
       },
       {
         "page": "/docs/rapp-guide.html",
-        "visits": 9
+        "visits": 4
+      },
+      {
+        "page": "/metrics",
+        "visits": 1
+      },
+      {
+        "page": "/solutions/fs-regulatory-compliance/quest.html",
+        "visits": 1
+      },
+      {
+        "page": "/why.html",
+        "visits": 1
+      }
+    ],
+    "friction": {
+      "DeadClickCount": 5,
+      "QuickbackClick": 14,
+      "RageClickCount": 0
+    }
+  },
+  "last_week": {
+    "days": 7,
+    "page_visits": 73,
+    "staging_visits": 58,
+    "active_seconds_per_visit": 54,
+    "top_pages": [
+      {
+        "page": "/solutions/_shared/m365-copilot-demo.html",
+        "visits": 20
+      },
+      {
+        "page": "Library home",
+        "visits": 19
+      },
+      {
+        "page": "/docs/installer.html",
+        "visits": 12
+      },
+      {
+        "page": "/docs/rapp-guide.html",
+        "visits": 8
       },
       {
         "page": "/academy.html",
@@ -33,12 +74,12 @@
         "visits": 4
       },
       {
-        "page": "/solutions/fs-regulatory-compliance/quest.html",
+        "page": "/solutions/ask-hr/quest.html",
         "visits": 2
       },
       {
-        "page": "/metrics",
-        "visits": 1
+        "page": "/solutions/fs-regulatory-compliance/quest.html",
+        "visits": 2
       },
       {
         "page": "/solutions/_shared/workshop-settings.html",
@@ -50,61 +91,8 @@
       }
     ],
     "friction": {
-      "DeadClickCount": 9,
-      "QuickbackClick": 19,
-      "RageClickCount": 0
-    }
-  },
-  "last_week": {
-    "days": 7,
-    "page_visits": 213,
-    "staging_visits": 178,
-    "active_seconds_per_visit": 54,
-    "top_pages": [
-      {
-        "page": "Library home",
-        "visits": 74
-      },
-      {
-        "page": "/solutions/_shared/m365-copilot-demo.html",
-        "visits": 63
-      },
-      {
-        "page": "/start.html",
-        "visits": 32
-      },
-      {
-        "page": "/docs/installer.html",
-        "visits": 14
-      },
-      {
-        "page": "/academy.html",
-        "visits": 5
-      },
-      {
-        "page": "/paths.html",
-        "visits": 4
-      },
-      {
-        "page": "/solutions/fs-regulatory-compliance/quest.html",
-        "visits": 4
-      },
-      {
-        "page": "/pitch-playbook.html",
-        "visits": 2
-      },
-      {
-        "page": "/solutions/account-intelligence/quest.html",
-        "visits": 2
-      },
-      {
-        "page": "/docs/practice/windows.html",
-        "visits": 1
-      }
-    ],
-    "friction": {
-      "DeadClickCount": 8,
-      "QuickbackClick": 17,
+      "DeadClickCount": 10,
+      "QuickbackClick": 15,
       "RageClickCount": 0
     }
   }
