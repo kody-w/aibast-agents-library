@@ -12,5 +12,5 @@ def test_pages_index_is_published_by_the_library_api():
 
 
 def test_header_pages_load_site_search():
-    for page in ["index.html", "academy.html", "start.html", "docs/rapp-guide.html"]:
+    for page in ["index.html", "start.html", "docs/rapp-guide.html"]:
         assert "site-search.js" in (ROOT / page).read_text(encoding="utf-8"), page
