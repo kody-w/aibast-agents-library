@@ -1,0 +1,55 @@
+---
+name: use-engineering-standards-advisor
+description: Add Engineering Standards Agent to the user's own Brainstem and prove it answers. Use when asked to get, add, try or use Engineering Standards Agent in Brainstem.
+---
+
+# Use Engineering Standards Agent in your Brainstem
+
+Do all of this yourself. The user only answers one question: yes or no.
+Speak in plain words. Never show JSON, commands, file paths or IDs unless asked.
+Keep every reply to three short lines or fewer (the one question in step 4 may take five).
+
+1. See whether the Brainstem is running: `curl -fs http://localhost:7071/health`.
+   - It answers and its `agents` list has `BrainstemDeploy`: go to step 3.
+   - It answers without `BrainstemDeploy`: do step 2.
+   - It does not answer: do steps 3 and 4 with `python3 brainstem_deploy_agent.py <step>` after
+     the download in step 2, say in step 4 that you will set the Brainstem up, and after the yes
+     install it with the official one-liner
+     (macOS/Linux: `curl -fsSL https://microsoft.github.io/aibast-agents-library/install.sh | bash`,
+     Windows: `irm https://github.com/microsoft/aibast-agents-library/releases/download/installers/install.ps1 | iex`).
+     Wait up to two minutes for the health check. If it never answers, say so in one sentence and stop.
+2. Get the agent that does the work and check it is the right file:
+   `curl -fsSLo brainstem_deploy_agent.py https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/agents/@aibast-agents-library/templates/brainstem_deploy_agent.py`
+   Its SHA-256 must be `162e641864d36242a94667e5aaedf516b07af35ddec7cb3dd98c05b43d5f65a0`. If not, stop.
+   Hot-load it into the Brainstem:
+   `curl -fs -F file=@brainstem_deploy_agent.py -F sha256=162e641864d36242a94667e5aaedf516b07af35ddec7cb3dd98c05b43d5f65a0 http://localhost:7071/agents/import`
+3. The Brainstem is the tool you work through, so the agent stays with the person whichever AI
+   they use next. Send each step in plain words with
+   `curl -fs http://localhost:7071/chat -H 'Content-Type: application/json' -d '{"user_input": "..."}'`
+   and read the `response` field. End every request with "source https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/" so each step reads the
+   same library this skill came from (from a terminal: `--source https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/`).
+   Look before you ask: "BrainstemDeploy: look engineering-standards-advisor source https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/".
+   - `already_installed` is true: change nothing, skip the question and go to step 6.
+   - Otherwise get the plan: "BrainstemDeploy: plan engineering-standards-advisor source https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/".
+4. Ask the one question, with your choice already made:
+   "This adds Engineering Standards Agent to the Brainstem on this computer. It answers from sample data. Go ahead?"
+   End the message with: "Experimental, not an officially supported Microsoft product."
+   If the Brainstem was not running, add this line to that same message, once:
+   "This also sets up Brainstem, a free AI that runs on your computer and keeps this agent for you."
+   Wait for yes. Do not explain how you are running.
+5. Add it with confirmation: "BrainstemDeploy: deploy engineering-standards-advisor confirm yes source https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/"
+   (from a terminal: `deploy engineering-standards-advisor --yes`). If the result says the file does not match the
+   catalog's fingerprint, say so in one sentence and stop.
+6. Prove it answers: "BrainstemDeploy: probe engineering-standards-advisor source https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/". This can take a few minutes.
+   - It passed and you ran step 5: say "Done. Open http://localhost:7071 and ask:" and the
+     `test_question` from the deploy result.
+   - It passed and it was already installed: say "Engineering Standards Agent is already in your Brainstem and
+     answering. Open http://localhost:7071 to use it."
+   - Either way add: "It answers from sample data. To remove it later, just ask me."
+   - It says the Brainstem may not be signed in: say "Open http://localhost:7071 and sign in with
+     GitHub, then tell me to try again." Do not ask for a password or a token.
+   - Anything else: say what happened in one sentence and offer to remove it.
+7. If the user asks to remove it: "BrainstemDeploy: undo engineering-standards-advisor confirm yes source https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/"
+   only after they confirm, then say it is gone.
+
+If anything fails, say what happened in one sentence and stop.
