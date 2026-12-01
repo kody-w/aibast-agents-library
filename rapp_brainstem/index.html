@@ -631,7 +631,9 @@
   /* ── Agent settings panel ── */
   .agents-wrapper { position: relative; }
   .registry-wrapper { position: relative; }
+  .memory-wrapper { position: relative; }
   #agents-panel,
+  #memory-panel,
   #registry-panel {
     display: none;
     position: absolute; top: 100%; right: 0; margin-top: 6px;
@@ -642,12 +644,30 @@
     max-height: 400px; overflow-y: auto; overflow-x: hidden;
   }
   #agents-panel.open,
+  #memory-panel.open,
   #registry-panel.open { display: block; }
   #agents-panel h3,
+  #memory-panel h3,
   #registry-panel h3 {
     font-size: 13px; font-weight: 600; margin-bottom: 12px;
     display: flex; align-items: center; justify-content: space-between;
   }
+  #memory-panel { width: 340px; }
+  .memory-list { list-style: none; margin: 0; padding: 0; }
+  .memory-list li {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid #21262d;
+  }
+  .memory-list li:last-child { border-bottom: none; }
+  .memory-list .memory-text { flex: 1; min-width: 0; color: #e6edf3; line-height: 1.4; overflow-wrap: anywhere; }
+  .memory-list .memory-meta { display: block; margin-top: 2px; font-size: 11px; color: #8b949e; }
+  .memory-list .memory-forget {
+    flex-shrink: 0; background: none; border: 1px solid #30363d; border-radius: 6px;
+    color: #8b949e; font-size: 11px; padding: 2px 8px; cursor: pointer;
+  }
+  .memory-list .memory-forget:hover { border-color: #f85149; color: #f85149; }
+  .memory-empty { color: #8b949e; padding: 4px 0; }
+  .memory-where { font-size: 10px; color: #8b949e; margin-top: 12px; overflow-wrap: anywhere; }
   .agent-list { list-style: none; margin: 0; padding: 0; }
   .agent-list li {
     display: flex; justify-content: space-between; align-items: flex-start;
@@ -866,12 +886,18 @@
     background: #f6f8fa; border-color: #d0d7de; color: #57606a;
   }
   body.light-mode #agents-panel,
+  body.light-mode #memory-panel,
   body.light-mode #registry-panel {
     background: #ffffff;
     border-color: #d0d7de;
     box-shadow: 0 8px 24px rgba(0,0,0,0.15);
   }
+  body.light-mode .memory-list li { border-bottom-color: #d0d7de; }
+  body.light-mode .memory-list .memory-text { color: #24292e; }
+  body.light-mode .memory-list .memory-meta, body.light-mode .memory-where, body.light-mode .memory-empty { color: #57606a; }
+  body.light-mode .memory-list .memory-forget { border-color: #d0d7de; color: #57606a; }
   body.light-mode #agents-panel h3,
+  body.light-mode #memory-panel h3,
   body.light-mode #registry-panel h3 {
     border-bottom-color: #d0d7de;
     color: #24292e;
@@ -1110,6 +1136,21 @@
       </div>
     </div>
 
+    <div class="memory-wrapper">
+      <button class="icon-btn" id="memory-btn" onclick="toggleMemoryPanel()" title="See what is remembered" aria-label="See what is remembered">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg></span>
+      </button>
+      <div id="memory-panel">
+        <h3>
+          <span>What this Brainstem remembers</span>
+        </h3>
+        <ul class="memory-list" id="memory-list-ul">
+          <!-- Populated by JS -->
+        </ul>
+        <div class="memory-where" id="memory-where"></div>
+      </div>
+    </div>
+
     <div class="agents-wrapper">
       <button class="icon-btn" id="agents-btn" onclick="toggleAgentsPanel()" title="Manage installed agents">
         <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4z"/></svg></span>
@@ -1210,14 +1251,14 @@
 
   <div class="msg system">
     <div class="bubble">
-      <h2>Welcome to your local RAPP Brainstem!</h2>
-      <p>I am your local assistant powered by Copilot. Here is a quick tour to get you started:</p>
+      <h2 id="welcome-title">Your RAPP Brainstem is running on this machine.</h2>
+      <p id="welcome-lead">Your agents, your memory and your chats stay on this device. There is nothing left to set up.</p>
       <ul>
-        <li><strong>Chat</strong>: Just ask me questions below to start building and researching!</li>
-        <li><strong>Agents Panel</strong>: Click the <svg class="iconify" style="vertical-align: middle; width: 1.25em; height: 1.25em;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4z"/></svg> icon (top right) to view or remove installed tools.</li>
-        <li><strong>Add Agents</strong>: Drag and drop any <code>agent.py</code> file directly onto this window to instantly teach me new things.</li>
+        <li><strong>Ask</strong>: Type a question below. The answer comes from the model you picked, using the agents loaded here.</li>
+        <li><strong>Teach</strong>: Drag any <code>agent.py</code> file onto this window to add a skill. The <svg class="iconify" style="vertical-align: middle; width: 1.25em; height: 1.25em;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4z"/></svg> icon (top right) shows what is installed.</li>
+        <li><strong>Check</strong>: The <svg class="iconify" style="vertical-align: middle; width: 1.25em; height: 1.25em;" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg> icon (top right) lists everything remembered, word for word. Remove any line you do not want kept.</li>
       </ul>
-      <p><em>Click one of the prompts below to get started!</em></p>
+      <p><em>Pick a prompt below to begin.</em></p>
       <p class="tour-invite-wrap"><button class="starter-btn tour-invite" onclick="startTour()">New here? Take the 5-minute guided tour</button><button class="tour-invite-hide" onclick="hideTourInvite()" title="Hide this — you can still find the Training Quest in the toolbar"><svg viewBox="0 0 16 16" style="width:10px;height:10px;fill:currentColor"><path d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"/></svg></button></p>
     </div>
   </div>
@@ -1661,6 +1702,8 @@
         else { hideCopilotBanner(); }
         loadModels();
         loadAgentsList();
+        knownAgentCount = Array.isArray(d.agents) ? d.agents.length : null;
+        refreshWelcome();
         // Slow down polling once connected
         if (healthInterval) clearInterval(healthInterval);
         healthInterval = setInterval(checkHealth, 30000);
@@ -1779,6 +1822,100 @@
       p.classList.remove('open');
     }
   });
+
+  // ── Memory Panel (read what is stored, remove any one entry) ──
+  function toggleMemoryPanel() {
+    const p = document.getElementById('memory-panel');
+    const open = p.classList.toggle('open');
+    if (open) loadMemoryList();
+  }
+  document.addEventListener('click', (e) => {
+    const p = document.getElementById('memory-panel');
+    const b = document.getElementById('memory-btn');
+    if (p.classList.contains('open') && !p.contains(e.target) && !b.contains(e.target)) {
+      p.classList.remove('open');
+    }
+  });
+
+  async function fetchMemory() {
+    const res = await fetch(`${API}/memory`);
+    if (!res.ok) throw new Error(`memory ${res.status}`);
+    return res.json();
+  }
+
+  // Memory text is user and model output: text nodes only, never innerHTML.
+  async function loadMemoryList() {
+    const ul = document.getElementById('memory-list-ul');
+    const where = document.getElementById('memory-where');
+    try {
+      const data = await fetchMemory();
+      ul.replaceChildren();
+      if (!data.memories || data.memories.length === 0) {
+        ul.appendChild(el('li', { cls: 'memory-empty', text: 'Nothing is remembered yet. Tell it something worth keeping.' }));
+      }
+      for (const m of (data.memories || [])) {
+        const li = document.createElement('li');
+        const text = el('div', { cls: 'memory-text', text: m.content });
+        const when = [m.kind, m.date].filter(Boolean).join(' \u00b7 ');
+        if (when) text.appendChild(el('span', { cls: 'memory-meta', text: when }));
+        const forget = el('button', { cls: 'memory-forget', text: 'Remove', title: 'Remove this from memory' });
+        forget.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          forget.disabled = true;
+          try {
+            const r = await fetch(`${API}/memory/${encodeURIComponent(m.id)}`, { method: 'DELETE' });
+            if (!r.ok && r.status !== 404) throw new Error(`memory ${r.status}`);
+            await loadMemoryList();
+            refreshWelcome();
+          } catch (err) {
+            forget.disabled = false;
+            forget.textContent = 'Try again';
+          }
+        });
+        li.appendChild(text);
+        li.appendChild(forget);
+        ul.appendChild(li);
+      }
+      where.textContent = data.location ? `Stored only on this device: ${data.location}` : '';
+    } catch (err) {
+      ul.replaceChildren(el('li', { cls: 'memory-empty', text: 'Memory could not be read right now.' }));
+      where.textContent = '';
+    }
+  }
+
+  // ── Welcome that reflects what is already here ──
+  // First visit: the stock welcome. After that: counts of what is on this device,
+  // so a returning owner sees continuity instead of a tour. Counts only — stored
+  // text is never shown here, since the screen may be shared.
+  const LS_LAST_SEEN = 'brainstem_last_seen';
+  const previousVisit = Number(safeGet(LS_LAST_SEEN)) || 0;
+  safeSet(LS_LAST_SEEN, String(Date.now()));
+  let knownAgentCount = null;
+
+  function sinceText(then) {
+    const hours = (Date.now() - then) / 3600000;
+    if (!then || hours < 1) return '';
+    if (hours < 24) return ' Last opened earlier today.';
+    const days = Math.floor(hours / 24);
+    if (days === 1) return ' Last opened yesterday.';
+    if (days < 60) return ` Last opened ${days} days ago.`;
+    return ` Last opened ${Math.floor(days / 30)} months ago.`;
+  }
+
+  async function refreshWelcome() {
+    const title = document.getElementById('welcome-title');
+    const lead = document.getElementById('welcome-lead');
+    if (!title || !lead) return;
+    let remembered = 0;
+    try { remembered = (await fetchMemory()).count || 0; } catch (err) { return; }
+    if (!previousVisit && remembered === 0) return;
+    const parts = [];
+    if (knownAgentCount) parts.push(`${knownAgentCount} agent${knownAgentCount === 1 ? '' : 's'} loaded`);
+    parts.push(remembered === 0 ? 'nothing remembered yet'
+      : `${remembered} thing${remembered === 1 ? '' : 's'} remembered`);
+    title.textContent = 'Everything is where you left it.';
+    lead.textContent = `On this device: ${parts.join(' and ')}.${sinceText(previousVisit)}`;
+  }
 
   // ── Registry Panel (browse + add agents from the RAR catalog) ──
   function toggleRegistryPanel() {
@@ -3610,19 +3747,20 @@
       </div>
       <div class="msg system">
         <div class="bubble">
-          <h2>Welcome to your local RAPP Brainstem!</h2>
-          <p>I am your local assistant powered by Copilot. Here is a quick tour to get you started:</p>
+          <h2 id="welcome-title">Your RAPP Brainstem is running on this machine.</h2>
+          <p id="welcome-lead">Your agents, your memory and your chats stay on this device. There is nothing left to set up.</p>
           <ul>
-            <li><strong>Chat</strong>: Just ask me questions below to start building and researching!</li>
-            <li><strong>Agents Panel</strong>: Click the <svg class="iconify" style="vertical-align: middle; width: 1.25em; height: 1.25em;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4z"/></svg> icon (top right) to view or remove installed tools.</li>
-            <li><strong>Add Agents</strong>: Drag and drop any <code>agent.py</code> file directly onto this window to instantly teach me new things.</li>
+            <li><strong>Ask</strong>: Type a question below. The answer comes from the model you picked, using the agents loaded here.</li>
+            <li><strong>Teach</strong>: Drag any <code>agent.py</code> file onto this window to add a skill. The <svg class="iconify" style="vertical-align: middle; width: 1.25em; height: 1.25em;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4z"/></svg> icon (top right) shows what is installed.</li>
+            <li><strong>Check</strong>: The <svg class="iconify" style="vertical-align: middle; width: 1.25em; height: 1.25em;" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg> icon (top right) lists everything remembered, word for word. Remove any line you do not want kept.</li>
           </ul>
-          <p><em>Click one of the prompts below to get started!</em></p>
+          <p><em>Pick a prompt below to begin.</em></p>
           <p class="tour-invite-wrap"><button class="starter-btn tour-invite" onclick="startTour()">New here? Take the 5-minute guided tour</button><button class="tour-invite-hide" onclick="hideTourInvite()" title="Hide this — you can still find the Training Quest in the toolbar"><svg viewBox="0 0 16 16" style="width:10px;height:10px;fill:currentColor"><path d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"/></svg></button></p>
         </div>
       </div>
     `;
     document.getElementById('starter-prompts')?.classList.remove('hidden-prompts');
+    refreshWelcome();
   }
 
   function exportChat() {
