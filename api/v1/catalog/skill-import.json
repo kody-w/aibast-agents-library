@@ -1,0 +1,22 @@
+{
+  "schema": "aibast-library-agent/1.0",
+  "name": "@aibast-agents-library/skill-import",
+  "display_name": "Skill Import",
+  "description": "Turns an Agent Skill (a SKILL.md page of instructions) into an agent in the person's own Brainstem, and removes it again on request. The skill's text is kept as data and never run.",
+  "version": "0.1.0",
+  "kind": "template",
+  "category": "general",
+  "tags": [
+    "skills",
+    "brainstem",
+    "import"
+  ],
+  "dependencies": [
+    "@rapp/basic-agent"
+  ],
+  "stack": null,
+  "synthetic_data": false,
+  "file": "agents/@aibast-agents-library/templates/skill_import_agent.py",
+  "sha256": "d4e66d959dbbc5eec9015c262a4ff7f5019053c27a733634de95d3098c5ab4ce",
+  "install_filename": "skill_import__d4e66d959dbb_agent.py"
+}

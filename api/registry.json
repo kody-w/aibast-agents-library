@@ -1,13 +1,13 @@
 {
   "schema": "aibast-library-api/1.0",
-  "generated": "2026-11-20T15:22:48Z",
+  "generated": "2026-12-01T23:27:49Z",
   "spec": "rapp-static-api/1.1",
   "name": "aibast-library-api",
   "pages": "https://microsoft.github.io/aibast-agents-library/",
   "raw": "https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/",
   "summary": {
     "solutions": 72,
-    "agents": 97,
+    "agents": 98,
     "stacks": 73,
     "scenarios": 394,
     "recorded": 384,
@@ -579,6 +579,13 @@
       "version": "api/versions/catalog/sales-qualification/3e0c17d11697.json"
     },
     {
+      "name": "catalog/skill-import",
+      "path": "api/v1/catalog/skill-import.json",
+      "sha256": "4949fe1a88474ea86b956708afc02decfa8c0977c7e74266fee7cc5921d1a68c",
+      "sha8": "4949fe1a8847",
+      "version": "api/versions/catalog/skill-import/4949fe1a8847.json"
+    },
+    {
       "name": "catalog/solution-design-review",
       "path": "api/v1/catalog/solution-design-review.json",
       "sha256": "137ce4fd23cd365347ca7505e33d9a6e481cca1567e626e234e9f562a2af3eb7",
@@ -707,9 +714,9 @@
     {
       "name": "index",
       "path": "api/v1/index.json",
-      "sha256": "757896e2a1f60b64cf298d63f6b50f89dbbda4d327f0c30fa100c74fc383bbc4",
-      "sha8": "757896e2a1f6",
-      "version": "api/versions/index/757896e2a1f6.json"
+      "sha256": "28b5477b4da26130c5e371fcf7c020da594a4cd6c868f8a566344aa40268ca59",
+      "sha8": "28b5477b4da2",
+      "version": "api/versions/index/28b5477b4da2.json"
     },
     {
       "name": "media/account-intelligence",
@@ -4816,9 +4823,9 @@
     {
       "name": "status",
       "path": "api/v1/status.json",
-      "sha256": "3ee6a490b72d2426d95efc5d06656c0b1372c959949812ef6457aa9314bd5725",
-      "sha8": "3ee6a490b72d",
-      "version": "api/versions/status/3ee6a490b72d.json"
+      "sha256": "c3d7fdb281a6e9f8e594aa2377c125bf07a73154c6163d81ebfc1d51e4086c4e",
+      "sha8": "c3d7fdb281a6",
+      "version": "api/versions/status/c3d7fdb281a6.json"
     },
     {
       "name": "surfaces/cowork",
