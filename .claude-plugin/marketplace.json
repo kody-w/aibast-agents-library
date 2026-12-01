@@ -1,0 +1,93 @@
+{
+  "name": "aibast-agents-library",
+  "owner": {
+    "name": "AIBAST"
+  },
+  "description": "AIBAST Agents Library solutions as skills for a person's own Brainstem, grouped by industry. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "plugins": [
+    {
+      "name": "aibast-start",
+      "source": "./plugins/aibast-start",
+      "description": "One skill that looks at your Brainstem, asks what you want to get done, and adds the solution that fits. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-b2b-sales",
+      "source": "./plugins/aibast-b2b-sales",
+      "description": "5 B2B Sales solutions you can add to your own Brainstem in one line: Account Intelligence Agent, Deal Progression Agent, Proposal Generation Agent and 2 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-b2c-sales",
+      "source": "./plugins/aibast-b2c-sales",
+      "description": "4 B2C Sales solutions you can add to your own Brainstem in one line: Cart Abandonment Recovery Agent, Customer Loyalty and Rewards Agent, Omnichannel Engagement Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-energy",
+      "source": "./plugins/aibast-energy",
+      "description": "9 Energy solutions you can add to your own Brainstem in one line: Asset Maintenance Forecast Agent, Emissions Tracking Agent, Regulatory Reporting Agent and 6 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-financial-services",
+      "source": "./plugins/aibast-financial-services",
+      "description": "13 Financial Services solutions you can add to your own Brainstem in one line: Claims Processing Agent, Customer Sentiment and Churn Prediction Agent, Financial Advisor Agent and 10 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-general",
+      "source": "./plugins/aibast-general",
+      "description": "4 General solutions you can add to your own Brainstem in one line: Customer Escalations Agent, Cross-Selling Opportunities Agent, Procurement Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-healthcare",
+      "source": "./plugins/aibast-healthcare",
+      "description": "5 Healthcare solutions you can add to your own Brainstem in one line: Care Gap Closure Agent, Clinical Notes Summarizer Agent, Patient Intake and Scheduling Agent and 2 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-human-resources",
+      "source": "./plugins/aibast-human-resources",
+      "description": "2 Human Resources solutions you can add to your own Brainstem in one line: Ask HR Agent, Benefits Enrollment Agent. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-manufacturing",
+      "source": "./plugins/aibast-manufacturing",
+      "description": "8 Manufacturing solutions you can add to your own Brainstem in one line: Build Materials Compliance Agent, Inventory Rebalancing Agent, Maintenance Scheduling Agent and 5 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-professional-services",
+      "source": "./plugins/aibast-professional-services",
+      "description": "6 Professional Services solutions you can add to your own Brainstem in one line: Client Health Score Agent, Contract Risk Review Agent, Resource Utilization Agent and 3 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-retail-cpg",
+      "source": "./plugins/aibast-retail-cpg",
+      "description": "6 Retail and Consumer Goods solutions you can add to your own Brainstem in one line: Inventory Visibility Agent, Personalized Marketing Agent, Returns and Complaints Resolution Agent and 3 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-slg-government",
+      "source": "./plugins/aibast-slg-government",
+      "description": "4 State and Local Government solutions you can add to your own Brainstem in one line: Briefing Pack Builder Agent, Building Permit Processing Agent, Public Correspondence Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-software-digital-products",
+      "source": "./plugins/aibast-software-digital-products",
+      "description": "2 Software and Digital Products solutions you can add to your own Brainstem in one line: License Renewal and Expansion Agent, Product Feedback Synthesizer Agent. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    },
+    {
+      "name": "aibast-telecom-media-gaming",
+      "source": "./plugins/aibast-telecom-media-gaming",
+      "description": "4 Telecom, Media and Gaming solutions you can add to your own Brainstem in one line: Campaign Delivery Optimizer Agent, Content Launch Clearance Agent, First-Time Fix Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+      "category": "aibast"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "aibast-professional-services",
+  "displayName": "AIBAST: Professional Services",
+  "description": "6 Professional Services solutions you can add to your own Brainstem in one line: Client Health Score Agent, Contract Risk Review Agent, Resource Utilization Agent and 3 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

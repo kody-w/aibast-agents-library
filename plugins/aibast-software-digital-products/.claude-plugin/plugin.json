@@ -1,0 +1,14 @@
+{
+  "name": "aibast-software-digital-products",
+  "displayName": "AIBAST: Software and Digital Products",
+  "description": "2 Software and Digital Products solutions you can add to your own Brainstem in one line: License Renewal and Expansion Agent, Product Feedback Synthesizer Agent. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

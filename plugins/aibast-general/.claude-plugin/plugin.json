@@ -1,0 +1,14 @@
+{
+  "name": "aibast-general",
+  "displayName": "AIBAST: General",
+  "description": "4 General solutions you can add to your own Brainstem in one line: Customer Escalations Agent, Cross-Selling Opportunities Agent, Procurement Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

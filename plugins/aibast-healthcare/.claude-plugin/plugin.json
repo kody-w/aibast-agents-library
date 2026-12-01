@@ -1,0 +1,14 @@
+{
+  "name": "aibast-healthcare",
+  "displayName": "AIBAST: Healthcare",
+  "description": "5 Healthcare solutions you can add to your own Brainstem in one line: Care Gap Closure Agent, Clinical Notes Summarizer Agent, Patient Intake and Scheduling Agent and 2 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}
