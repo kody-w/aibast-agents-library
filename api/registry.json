@@ -1,6 +1,6 @@
 {
   "schema": "aibast-library-api/1.0",
-  "generated": "2026-11-20T15:22:48Z",
+  "generated": "2026-12-01T23:29:11Z",
   "spec": "rapp-static-api/1.1",
   "name": "aibast-library-api",
   "pages": "https://microsoft.github.io/aibast-agents-library/",
@@ -707,9 +707,9 @@
     {
       "name": "index",
       "path": "api/v1/index.json",
-      "sha256": "757896e2a1f60b64cf298d63f6b50f89dbbda4d327f0c30fa100c74fc383bbc4",
-      "sha8": "757896e2a1f6",
-      "version": "api/versions/index/757896e2a1f6.json"
+      "sha256": "0f3fbb623b17280660a73e95a2b0a94af15017ed7ba0d41bb39b60925fc862b5",
+      "sha8": "0f3fbb623b17",
+      "version": "api/versions/index/0f3fbb623b17.json"
     },
     {
       "name": "media/account-intelligence",
@@ -1230,6 +1230,13 @@
       "version": "api/versions/media/win-loss-analysis/22f716caae73.json"
     },
     {
+      "name": "pages",
+      "path": "api/v1/pages.json",
+      "sha256": "1c575dd9742fecabfcef30947e4598c2d2e6b42fc4b7eda379091f8cdbe9794c",
+      "sha8": "1c575dd9742f",
+      "version": "api/versions/pages/1c575dd9742f.json"
+    },
+    {
       "name": "paths",
       "path": "api/v1/paths.json",
       "sha256": "4e8b37fe4e5a736b83a74737bc608ab082cb49b47a53a54d29a7ed4ef2ded24a",
@@ -1505,107 +1512,107 @@
     {
       "name": "rapp/steps/1",
       "path": "api/v1/rapp/steps/1.json",
-      "sha256": "326accbb6e3a401bfb29c66798cf44a23c53beac1b7422141dda72b6400a48df",
-      "sha8": "326accbb6e3a",
-      "version": "api/versions/rapp/steps/1/326accbb6e3a.json"
+      "sha256": "a734c47ecd4f0fb3e8114c394dccd4ef1ed8f1e6df6e6e001234be134bf56286",
+      "sha8": "a734c47ecd4f",
+      "version": "api/versions/rapp/steps/1/a734c47ecd4f.json"
     },
     {
       "name": "rapp/steps/10",
       "path": "api/v1/rapp/steps/10.json",
-      "sha256": "a16bc7bfcdd840e5385a894ba1cc2dae9dc0490e41c455754c378980320fbd76",
-      "sha8": "a16bc7bfcdd8",
-      "version": "api/versions/rapp/steps/10/a16bc7bfcdd8.json"
+      "sha256": "da480bd49d3352e5f6ef3036009a311b7b0e1a40dde333e8a2508412d4b4a249",
+      "sha8": "da480bd49d33",
+      "version": "api/versions/rapp/steps/10/da480bd49d33.json"
     },
     {
       "name": "rapp/steps/11",
       "path": "api/v1/rapp/steps/11.json",
-      "sha256": "ae939beeae6dfde5023eef61651e1b1c0736efdeac3d65b4b7486a29cd8a01c0",
-      "sha8": "ae939beeae6d",
-      "version": "api/versions/rapp/steps/11/ae939beeae6d.json"
+      "sha256": "5e215010fb053e64ae6968f9c58053316d66aa85961202f160ec50f2835ca95c",
+      "sha8": "5e215010fb05",
+      "version": "api/versions/rapp/steps/11/5e215010fb05.json"
     },
     {
       "name": "rapp/steps/12",
       "path": "api/v1/rapp/steps/12.json",
-      "sha256": "4727a62972e24a09c760953d985f3610defc9c3f4adb29899ca48e92e64b1d10",
-      "sha8": "4727a62972e2",
-      "version": "api/versions/rapp/steps/12/4727a62972e2.json"
+      "sha256": "915cd3475c90caccb778a854022768cd2d8af3cc457882ed1de7899a2e1be0a1",
+      "sha8": "915cd3475c90",
+      "version": "api/versions/rapp/steps/12/915cd3475c90.json"
     },
     {
       "name": "rapp/steps/13",
       "path": "api/v1/rapp/steps/13.json",
-      "sha256": "074e898a8a9952c6d59538328e8ce734a416a2c33b722be87801cae8c41f5740",
-      "sha8": "074e898a8a99",
-      "version": "api/versions/rapp/steps/13/074e898a8a99.json"
+      "sha256": "d14741074f56e08da33d475ec3113718c9f2f1aec93124d11e0c6544a1f648f1",
+      "sha8": "d14741074f56",
+      "version": "api/versions/rapp/steps/13/d14741074f56.json"
     },
     {
       "name": "rapp/steps/14",
       "path": "api/v1/rapp/steps/14.json",
-      "sha256": "1e0f986eb14bdf344081db9c727b7dde61ca23ca382c35220a4aa28d1c9e6d55",
-      "sha8": "1e0f986eb14b",
-      "version": "api/versions/rapp/steps/14/1e0f986eb14b.json"
+      "sha256": "99dec028346f741814bcb92043d8afb3d5d76c36075e57fc124e2f54a2729b24",
+      "sha8": "99dec028346f",
+      "version": "api/versions/rapp/steps/14/99dec028346f.json"
     },
     {
       "name": "rapp/steps/2",
       "path": "api/v1/rapp/steps/2.json",
-      "sha256": "23852e90d1366a96105a1b947438d882fff8a27a14d3d57ed59d7843b043eb36",
-      "sha8": "23852e90d136",
-      "version": "api/versions/rapp/steps/2/23852e90d136.json"
+      "sha256": "3794a7a8f604c888dee53ba89ebe15fc39d6ea651801e38fdea5a532b0998f7c",
+      "sha8": "3794a7a8f604",
+      "version": "api/versions/rapp/steps/2/3794a7a8f604.json"
     },
     {
       "name": "rapp/steps/3",
       "path": "api/v1/rapp/steps/3.json",
-      "sha256": "68f6cb0c0e35bbdfeefd775698253aeb9ac16477bc3878f9d4212e081eaac14c",
-      "sha8": "68f6cb0c0e35",
-      "version": "api/versions/rapp/steps/3/68f6cb0c0e35.json"
+      "sha256": "d2172dd9f2a5b4e832ed1c9194f513f04700cbe361c6fa60d15a3b5dacbaecc8",
+      "sha8": "d2172dd9f2a5",
+      "version": "api/versions/rapp/steps/3/d2172dd9f2a5.json"
     },
     {
       "name": "rapp/steps/4",
       "path": "api/v1/rapp/steps/4.json",
-      "sha256": "d682bbc886a7ac6056d6346483e66aa9e10a7cd8dc592fecc20a48c69e78c772",
-      "sha8": "d682bbc886a7",
-      "version": "api/versions/rapp/steps/4/d682bbc886a7.json"
+      "sha256": "f26ea953a888edd20ef1162a669e4cca6d6be9b66606cfb805ec4a7ecf28bf2a",
+      "sha8": "f26ea953a888",
+      "version": "api/versions/rapp/steps/4/f26ea953a888.json"
     },
     {
       "name": "rapp/steps/5",
       "path": "api/v1/rapp/steps/5.json",
-      "sha256": "7a0c880accac1ed5180519dd8c8a23655502e24289386c4964d5e4a880a1c823",
-      "sha8": "7a0c880accac",
-      "version": "api/versions/rapp/steps/5/7a0c880accac.json"
+      "sha256": "f1799d6f4ce7d6e2027fc7b1c2ac7c83440ce5e8c9031adf43c60d5cc7385807",
+      "sha8": "f1799d6f4ce7",
+      "version": "api/versions/rapp/steps/5/f1799d6f4ce7.json"
     },
     {
       "name": "rapp/steps/6",
       "path": "api/v1/rapp/steps/6.json",
-      "sha256": "25cbe2a58addf1e379654f9b29d2bfa697332070618698152987a7414588896e",
-      "sha8": "25cbe2a58add",
-      "version": "api/versions/rapp/steps/6/25cbe2a58add.json"
+      "sha256": "b0c1df37cd80cad2db962b5ede03013b21be4d888273c85e59fb848146c55af6",
+      "sha8": "b0c1df37cd80",
+      "version": "api/versions/rapp/steps/6/b0c1df37cd80.json"
     },
     {
       "name": "rapp/steps/7",
       "path": "api/v1/rapp/steps/7.json",
-      "sha256": "210505580289b3dbb17f9103fab7b65f8230feaf1588771264657c79b6dd25ab",
-      "sha8": "210505580289",
-      "version": "api/versions/rapp/steps/7/210505580289.json"
+      "sha256": "27ddcec71b4ef4e1bd5fcfcf3feb3e63177a50e29aa0d1959c7a33054a5c9749",
+      "sha8": "27ddcec71b4e",
+      "version": "api/versions/rapp/steps/7/27ddcec71b4e.json"
     },
     {
       "name": "rapp/steps/8",
       "path": "api/v1/rapp/steps/8.json",
-      "sha256": "5af66dbd61237e897e989710df30d8487bfaf78d57e2c95d1d56e40d9a4a6189",
-      "sha8": "5af66dbd6123",
-      "version": "api/versions/rapp/steps/8/5af66dbd6123.json"
+      "sha256": "b66e333a050670012b3405d44518ef5c4e6bcd60d2cf0d752c2a800613cb8585",
+      "sha8": "b66e333a0506",
+      "version": "api/versions/rapp/steps/8/b66e333a0506.json"
     },
     {
       "name": "rapp/steps/9",
       "path": "api/v1/rapp/steps/9.json",
-      "sha256": "c5f8e0350a5579508d3cfdc03d19a174c20ed80a0f0c3e37a5ae8e2fbd70ab10",
-      "sha8": "c5f8e0350a55",
-      "version": "api/versions/rapp/steps/9/c5f8e0350a55.json"
+      "sha256": "5636211b6f667a33612ca3997b06aa486c93a15a457fe17fb4f388078e1969a1",
+      "sha8": "5636211b6f66",
+      "version": "api/versions/rapp/steps/9/5636211b6f66.json"
     },
     {
       "name": "rapp/tools",
       "path": "api/v1/rapp/tools.json",
-      "sha256": "3ed757603eadc1adeae6b4d981e8588192fb330b09dfd38f1fca8aa8e139e65e",
-      "sha8": "3ed757603ead",
-      "version": "api/versions/rapp/tools/3ed757603ead.json"
+      "sha256": "ef80ed81a9f1c30ae507f4845816683954578636a65ea35dbb7d7ae1181844cc",
+      "sha8": "ef80ed81a9f1",
+      "version": "api/versions/rapp/tools/ef80ed81a9f1.json"
     },
     {
       "name": "scenarios/account-intelligence-account-overview",

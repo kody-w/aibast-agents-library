@@ -65,6 +65,10 @@ class BuildError(Exception):
     pass
 
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_site_index import pages_doc as site_pages_doc  # noqa: E402
+
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -369,6 +373,7 @@ def build(manifest):
     files.update(rapp)
     public, public_summary = public_files(ROOT)
     files.update(public)
+    files["api/v1/pages.json"] = site_pages_doc()
     files["api/v1/search.json"] = {
         "schema": SCHEMA_SEARCH,
         "solutions": [{"slug": slug, "name": d["name"], "headline": d["headline"], "industries": d["industries"],
@@ -397,7 +402,7 @@ def build(manifest):
             "To deploy it, follow get.prompt with {pages} set to this site's address.",
         ],
         "endpoints": {"paths": "api/v1/paths.json",
-                      "search": "api/v1/search.json", "solution": "api/v1/solutions/{slug}.json",
+                      "search": "api/v1/search.json", "pages": "api/v1/pages.json", "solution": "api/v1/solutions/{slug}.json",
                       "scenario": "api/v1/scenarios/{id}.json", "agent": "api/v1/catalog/{name}.json",
                       "stacks": "api/v1/stacks.json", "surface": "api/v1/surfaces/{id}.json",
                       "rapp": "api/v1/rapp/index.json", "rapp_step": "api/v1/rapp/steps/{n}.json",

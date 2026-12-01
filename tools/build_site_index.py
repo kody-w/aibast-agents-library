@@ -1,23 +1,19 @@
 #!/usr/bin/env python3
-"""Build api/v1/pages.json: one line per public page plus the release ledger.
+"""The site pages index: one line per public page plus the release ledger.
 
-The site search box (docs/site-search.js) reads this file and
-api/v1/search.json. No backend. Run after changing a page or docs/RELEASES.md:
+tools/build_library_api.py publishes it as api/v1/pages.json (with a
+versioned copy); the site search box (docs/site-search.js) reads it with
+api/v1/search.json. No backend. After changing a page or docs/RELEASES.md:
 
-    python3 tools/build_site_index.py           # write
-    python3 tools/build_site_index.py --check   # exit 1 if the file is stale
+    python3 tools/build_library_api.py
 """
 from __future__ import annotations
 
-import argparse
 import html
-import json
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "api/v1/pages.json"
 SCHEMA = "aibast-site-pages/1.0"
 LEDGER_URL = "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md"
 PAGE_GLOBS = ("*.html", "docs/*.html")
@@ -66,7 +62,7 @@ def releases() -> list[dict]:
     return out
 
 
-def build() -> bytes:
+def pages_doc() -> dict:
     pages = []
     for pattern in PAGE_GLOBS:
         for path in sorted(ROOT.glob(pattern)):
@@ -76,32 +72,10 @@ def build() -> bytes:
             if entry:
                 pages.append(entry)
     rel = releases()
-    body = {
+    return {
         "schema": SCHEMA,
         "release": rel[0] if rel else None,
         "changelog": LEDGER_URL,
         "releases": rel,
         "pages": pages,
     }
-    return (json.dumps(body, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-
-
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true")
-    args = ap.parse_args(argv)
-    data = build()
-    if args.check:
-        if not OUT.exists() or OUT.read_bytes() != data:
-            print("api/v1/pages.json is stale; run python3 tools/build_site_index.py", file=sys.stderr)
-            return 1
-        print("api/v1/pages.json is current")
-        return 0
-    OUT.write_bytes(data)
-    body = json.loads(data)
-    print(f"wrote api/v1/pages.json: {len(body['pages'])} pages, {len(body['releases'])} releases")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
