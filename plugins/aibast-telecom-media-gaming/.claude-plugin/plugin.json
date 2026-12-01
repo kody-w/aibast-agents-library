@@ -1,0 +1,14 @@
+{
+  "name": "aibast-telecom-media-gaming",
+  "displayName": "AIBAST: Telecom, Media and Gaming",
+  "description": "4 Telecom, Media and Gaming solutions you can add to your own Brainstem in one line: Campaign Delivery Optimizer Agent, Content Launch Clearance Agent, First-Time Fix Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

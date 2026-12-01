@@ -1,0 +1,14 @@
+{
+  "name": "aibast-slg-government",
+  "displayName": "AIBAST: State and Local Government",
+  "description": "4 State and Local Government solutions you can add to your own Brainstem in one line: Briefing Pack Builder Agent, Building Permit Processing Agent, Public Correspondence Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

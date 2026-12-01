@@ -1,0 +1,14 @@
+{
+  "name": "aibast-manufacturing",
+  "displayName": "AIBAST: Manufacturing",
+  "description": "8 Manufacturing solutions you can add to your own Brainstem in one line: Build Materials Compliance Agent, Inventory Rebalancing Agent, Maintenance Scheduling Agent and 5 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

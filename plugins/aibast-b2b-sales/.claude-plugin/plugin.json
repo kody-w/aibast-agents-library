@@ -1,0 +1,14 @@
+{
+  "name": "aibast-b2b-sales",
+  "displayName": "AIBAST: B2B Sales",
+  "description": "5 B2B Sales solutions you can add to your own Brainstem in one line: Account Intelligence Agent, Deal Progression Agent, Proposal Generation Agent and 2 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

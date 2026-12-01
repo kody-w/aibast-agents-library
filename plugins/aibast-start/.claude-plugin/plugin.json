@@ -1,0 +1,14 @@
+{
+  "name": "aibast-start",
+  "displayName": "AIBAST: start here",
+  "description": "One skill that looks at your Brainstem, asks what you want to get done, and adds the solution that fits. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

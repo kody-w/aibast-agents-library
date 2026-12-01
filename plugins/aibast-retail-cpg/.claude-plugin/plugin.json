@@ -1,0 +1,14 @@
+{
+  "name": "aibast-retail-cpg",
+  "displayName": "AIBAST: Retail and Consumer Goods",
+  "description": "6 Retail and Consumer Goods solutions you can add to your own Brainstem in one line: Inventory Visibility Agent, Personalized Marketing Agent, Returns and Complaints Resolution Agent and 3 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}

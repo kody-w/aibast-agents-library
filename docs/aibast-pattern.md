@@ -31,6 +31,7 @@ Count how many times the person is asked or has to act. The target is **one line
 | Brainstem deploy | Adds a library solution to the person's own Brainstem, proves it answers, removes it on request | `brainstem_deploy_agent.py` |
 | Standing answers | Keeps a question and asks it on a schedule, so the answer is waiting before the person asks | `standing_answers_agent.py` |
 | Solution skills | One line per solution: "Get the skill and do it." | `solutions/<slug>/SKILL.md` |
+| Brainstem skills | One line per solution adds it to the person's own Brainstem and proves it answers; the person never handles an agent file | `solutions/<slug>/brainstem/SKILL.md` |
 
 ## What does not follow it yet
 

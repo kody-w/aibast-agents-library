@@ -1,0 +1,14 @@
+{
+  "name": "aibast-b2c-sales",
+  "displayName": "AIBAST: B2C Sales",
+  "description": "4 B2C Sales solutions you can add to your own Brainstem in one line: Cart Abandonment Recovery Agent, Customer Loyalty and Rewards Agent, Omnichannel Engagement Agent and 1 more. Experimental, not an officially supported Microsoft product. Every solution answers from sample data.",
+  "author": {
+    "name": "AIBAST"
+  },
+  "homepage": "https://microsoft.github.io/aibast-agents-library/",
+  "keywords": [
+    "aibast",
+    "brainstem",
+    "rapp"
+  ]
+}
