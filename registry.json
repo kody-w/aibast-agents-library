@@ -1,9 +1,9 @@
 {
   "schema": "rapp-registry/1.0",
   "version": "1.0.0",
-  "generated_at": "2026-11-20T15:46:13.654587+00:00",
+  "generated_at": "2026-12-01T23:27:20.786342+00:00",
   "stats": {
-    "total_agents": 97,
+    "total_agents": 98,
     "publishers": 1,
     "categories": 13,
     "total_stacks": 73,
@@ -16,8 +16,8 @@
     "curated_copy_solutions": 72,
     "solution_onepagers": 72,
     "solution_demo_videos": 64,
-    "total_lines": 53063,
-    "total_kb": 2682.5,
+    "total_lines": 53415,
+    "total_kb": 2698.6,
     "total_first_party": 22,
     "first_party_available": 13,
     "first_party_preview": 9,
@@ -64,8 +64,8 @@
     ],
     "tier_counts": {
       "verified": 92,
-      "pilot": 3,
-      "community": 2
+      "community": 3,
+      "pilot": 3
     }
   },
   "stacks": [
@@ -20293,6 +20293,36 @@
       "_stack_vertical": null,
       "_synthetic_data": false,
       "_added_at": "2026-11-16T15:00:55-05:00",
+      "_catalog_kind": "template",
+      "_readiness": []
+    },
+    {
+      "schema": "rapp-agent/1.0",
+      "name": "@aibast-agents-library/skill-import",
+      "version": "0.1.0",
+      "display_name": "Skill Import",
+      "description": "Turns an Agent Skill (a SKILL.md page of instructions) into an agent in the person's own Brainstem, and removes it again on request. The skill's text is kept as data and never run.",
+      "author": "AIBAST",
+      "tags": [
+        "skills",
+        "brainstem",
+        "import"
+      ],
+      "category": "general",
+      "quality_tier": "community",
+      "requires_env": [],
+      "dependencies": [
+        "@rapp/basic-agent"
+      ],
+      "_file": "agents/@aibast-agents-library/templates/skill_import_agent.py",
+      "_size_kb": 16.1,
+      "_lines": 352,
+      "_sha256": "d4e66d959dbbc5eec9015c262a4ff7f5019053c27a733634de95d3098c5ab4ce",
+      "_install_prefix": "skill_import__",
+      "_install_filename": "skill_import__d4e66d959dbb_agent.py",
+      "_stack": null,
+      "_stack_vertical": null,
+      "_synthetic_data": false,
       "_catalog_kind": "template",
       "_readiness": []
     },

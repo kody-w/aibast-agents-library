@@ -29,6 +29,7 @@ Count how many times the person is asked or has to act. The target is **one line
 | Deploy standard | Six verbs every deploy target answers: check, look, probe, plan, deploy, undo | `docs/deploy-standard.md` |
 | Copilot Studio deploy | Takes a library solution to the person's own environment, sample or shaped to their system | `copilot_studio_deploy_agent.py` |
 | Brainstem deploy | Adds a library solution to the person's own Brainstem, proves it answers, removes it on request | `brainstem_deploy_agent.py` |
+| Skill import | Turns an Agent Skill (a `SKILL.md` page) into an agent in the person's own Brainstem, keeps its words as data, removes it on request | `skill_import_agent.py` |
 | Standing answers | Keeps a question and asks it on a schedule, so the answer is waiting before the person asks | `standing_answers_agent.py` |
 | Solution skills | One line per solution: "Get the skill and do it." | `solutions/<slug>/SKILL.md` |
 
