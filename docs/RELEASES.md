@@ -8,6 +8,17 @@ deleted. Draft a new entry with `python tools/release_ledger.py <pr-number>`.
 Post-release issues carry the `post-release` label; automatically filed smoke
 failures also carry `incident`.
 
+## Renamed or retired
+
+Old names and links keep working. Each row says where the thing went.
+
+| Old | Status | Now |
+|---|---|---|
+| `library.html` | Alias | `index.html`; the redirect keeps the query and anchor |
+| `community-tools.html` | Alias | `community-agents.html`; the redirect keeps the query and anchor |
+| `tools/brainstem_target.py` | Alias | The `BrainstemDeploy` agent in `agents/@aibast-agents-library/templates/brainstem_deploy_agent.py`; the old script still works |
+| Book of Business Cross-Sell (solution 52) | Retired 2026-10-08 | Taken down until a later wave |
+
 ---
 
 ## 2026-11-13 — Cowork plugin downloads, shared demo player bar, counted downloads

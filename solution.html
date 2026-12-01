@@ -229,6 +229,18 @@ a.asset:hover, a.asset:focus-visible { background: var(--cp-accent-hover); borde
 .get-proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 14px; font-size: .8rem; color: var(--text-muted); }
 .get-proof span::before { content: "\2713\00a0"; color: var(--green); }
 .get-walk { display: inline-block; margin-top: 14px; font-size: .86rem; }
+.get-needs { margin-top: 10px; font-size: .84rem; color: var(--text-muted); }
+.get-other { margin-top: 16px; text-align: left; }
+.get-other summary { cursor: pointer; font-size: .88rem; }
+.get-other ul { margin: 10px 0 0; padding-left: 18px; font-size: .88rem; line-height: 1.6; }
+.result { border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+.result .ask { font-weight: 600; margin-bottom: 10px; }
+.result .ask::before { content: "Asked: "; color: var(--text-muted); font-weight: 400; }
+.result .answer { max-height: 340px; overflow: auto; font-size: .92rem; }
+.result-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 12px; font-size: .84rem; color: var(--text-muted); }
+.steps { margin: 0; padding-left: 22px; line-height: 1.7; }
+.steps code, .get-other code { font-size: .82rem; overflow-wrap: anywhere; }
+#how-it-works .section { margin-top: 12px; }
 details.more { margin-top: 38px; border-top: 1px solid var(--border); padding-top: 18px; }
 details.more > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; gap: 8px; }
 details.more > summary:focus-visible { outline: 2px solid var(--cp-focus); outline-offset: 2px; }
@@ -423,6 +435,11 @@ async function init() {
 
   // samples/ is not part of the Pages artifact; the raw file is the only copy, so it stays the source here.
   if (sol.sample_output) SAMPLE = await getJSON([RAW + '/' + sol.sample_output]);
+  const tPath = rec?.proof?.transcripts?.path;
+  if (tPath) {
+    const t = await getJSON([tPath, SITE + tPath]);
+    ANSWER = (t?.transcripts || []).find(x => x.assistant_response) || null;
+  }
   render(sol, agent, sols);
 }
 
@@ -436,6 +453,7 @@ const PREP_SKILL = /^https?:$/.test(location.protocol)
   : 'https://microsoft.github.io/aibast-agents-library/' + PREP_SKILL_PATH;
 let LIB_NAME = '';
 let LIB_REC = null;  // the library record for this agent, when one exists
+let ANSWER = null;   // one real answer from the agent's recorded test conversations
 function prepLine(sol) {
   return `Get ${PREP_SKILL} and do it. Use the ${LIB_NAME || sol.advertised_display || sol.advertised_name} example.`;
 }
@@ -472,7 +490,11 @@ function render(sol, agent, sols) {
     </div>
   </div>
 
+  ${resultBlock(LIB_REC)}
+
   ${getBlock(LIB_REC)}
+
+  ${howBlock(LIB_REC)}
 
   <div class="section" id="prepare-meeting">
     <h2>Prepare a meeting with this</h2>
@@ -577,9 +599,62 @@ function getBlock(rec) {
       `<button type="button" class="get-ai" aria-pressed="${i === 0}" onclick="pickAi(${i})">${esc(a[0])}</button>`).join('')}</div>
     <div class="get-how" id="get-how" aria-live="polite">${esc(GET_AIS[0][1])}</div>
     ${copyLine(line)}
+    <div class="get-needs">Needs: an AI that can run commands on your computer, and a Copilot Studio environment you can sign in to. Already set up? Paste the same line again; it checks what you have before it changes anything.</div>
     <div class="get-proof"><span>Sample data only</span><span>Asks before it changes anything</span><span>Remove it any time: just ask your AI</span></div>
+    <details class="get-other">
+      <summary>Other ways to get it</summary>
+      <ul>${otherWays(rec)}</ul>
+    </details>
     <a class="get-walk" href="walk.html?solution=${encodeURIComponent(rec.slug || '')}">Prefer to go step by step?</a>
   </div>`;
+}
+const RELEASE = `https://github.com/${OWNER}/${REPO}/releases/download/solution-bundles`;
+function otherWays(rec) {
+  const slug = encodeURIComponent(rec.slug || '');
+  const agent = rec.building_blocks?.agents?.[0]?.file;
+  return [
+    `<li><b>Copilot Studio, by hand:</b> <a href="${RELEASE}/${slug}-copilot-studio-solution.zip">download the solution</a> and import it in Copilot Studio.</li>`,
+    `<li><b>Microsoft 365 Copilot Cowork:</b> <a href="${RELEASE}/${slug}-cowork-plugin.zip">download the Cowork plugin</a>, then Customize, Add, Upload.</li>`,
+    agent ? `<li><b>Your own Brainstem:</b> <a href="docs/installer.html">install the Brainstem</a>, then drop <a href="${BLOB}/${encodeURI(agent)}">the agent file</a> into its agents folder.</li>` : '',
+  ].join('');
+}
+function resultBlock(rec) {
+  if (!ANSWER) return '';
+  const p = rec?.proof?.transcripts;
+  const watch = rec?.try?.page;
+  return `<div class="section" id="result">
+    <h2>What it answers</h2>
+    <div class="sub">A real answer from this agent, from its recorded test conversations. Sample data only.</div>
+    <div class="result">
+      <div class="ask">${esc(ANSWER.prompt)}</div>
+      <div class="answer">${md(ANSWER.assistant_response)}</div>
+    </div>
+    <div class="result-foot">
+      ${watch ? `<a class="nav-link primary" href="${esc(watch)}">Watch it answer</a>` : ''}
+      ${p && p.cases ? `<span>${esc(p.passed)} of ${esc(p.cases)} test questions answered as expected</span>` : ''}
+    </div>
+  </div>`;
+}
+function howBlock(rec) {
+  if (!rec?.get?.prompt) return '';
+  const deploy = rec.get.deploy_agent?.path || 'agents/@aibast-agents-library/templates/copilot_studio_deploy_agent.py';
+  const skill = rec.get.instructions?.path || '';
+  const step = (t, f) => `<li>${t}${f ? ` <code>${esc(f)}</code>` : ''}</li>`;
+  return `<details class="more" id="how-it-works">
+  <summary>How it works</summary>
+  <div class="section">
+    <ol class="steps">
+      ${step('Your AI reads the instructions:', skill)}
+      ${step('It checks you are signed in to Copilot Studio (check), using', deploy)}
+      ${step('It looks at what you already have and recommends a fit (look).', '')}
+      ${step('It proves the agent answers its first question (probe).', '')}
+      ${step('It tells you what will happen and waits for your yes (plan).', '')}
+      ${step('It imports the solution, with sample data (deploy):', rec.get.package?.path || '')}
+      ${step('Ask it to take everything back at any time (undo).', '')}
+    </ol>
+    <p class="note">The steps follow <a href="${BLOB}/docs/deploy-standard.md">the deploy standard</a>.</p>
+  </div>
+  </details>`;
 }
 function pickAi(i) {
   document.querySelectorAll('.get-ai').forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
