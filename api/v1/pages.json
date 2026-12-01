@@ -1,0 +1,434 @@
+{
+  "schema": "aibast-site-pages/1.0",
+  "release": {
+    "date": "2026-11-13",
+    "title": "Cowork plugin downloads, shared demo player bar, counted downloads",
+    "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-11-13--cowork-plugin-downloads-shared-demo-player-bar-counted-downloads"
+  },
+  "changelog": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md",
+  "releases": [
+    {
+      "date": "2026-11-13",
+      "title": "Cowork plugin downloads, shared demo player bar, counted downloads",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-11-13--cowork-plugin-downloads-shared-demo-player-bar-counted-downloads"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Why page, any-AI guide, Cowork demo frame",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-11-12--why-page-any-ai-guide-cowork-demo-frame"
+    },
+    {
+      "date": "2026-11-09",
+      "title": "Get help form, Copilot prompts per tier, VS Code end state",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-11-09--get-help-form-copilot-prompts-per-tier-vs-code-end-state"
+    },
+    {
+      "date": "2026-11-08",
+      "title": "installer: a running Brainstem is success, not a conflict",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-11-08--installer-a-running-brainstem-is-success-not-a-conflict"
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Telecom, Media & Gaming solutions, registry installs from chat, office hours rename",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-10-23--telecom-media--gaming-solutions-registry-installs-from-chat-office-hours-rename"
+    },
+    {
+      "date": "2026-09-02",
+      "title": "installer download counting",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-09-02--installer-download-counting"
+    },
+    {
+      "date": "2026-08-12",
+      "title": "first staging promotion",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-08-12--first-staging-promotion"
+    },
+    {
+      "date": "2026-07-20",
+      "title": "Brainstem kernel 0.6.16",
+      "url": "https://github.com/microsoft/aibast-agents-library/blob/main/docs/RELEASES.md#2026-07-20--brainstem-kernel-0616"
+    }
+  ],
+  "pages": [
+    {
+      "path": "academy.html",
+      "title": "AIBAST Academy — AIBAST Agents Library",
+      "description": "Learn reusable AIBAST skills through real workshops, prove local milestones, and carry working agent capabilities into the Microsoft ecosystem.",
+      "headings": [
+        "Learn the skill. Build the agent. Prove it. Carry it into Microsoft.",
+        "Pick up where you left off.",
+        "From hosted skill to Microsoft impact.",
+        "Choose a learning path.",
+        "Build something real.",
+        "Explore the rest of AIBAST."
+      ]
+    },
+    {
+      "path": "achievements.html",
+      "title": "Workshop Achievements — AIBAST Agents Library",
+      "description": "Review self-paced local workshop achievements and opt in to a public verified achievement profile.",
+      "headings": [
+        "Your workshop achievements.",
+        "Local personal profile",
+        "Badge catalog",
+        "Workshop progress and completions",
+        "Local data controls",
+        "Opt-in public verified achievements"
+      ]
+    },
+    {
+      "path": "aideate.html",
+      "title": "AIdeate sessions — AIBAST Agents Library",
+      "description": "Get an agent running in your own Copilot Studio with sample data, with GitHub Copilot guiding the setup.",
+      "headings": [
+        "Find the AI use case worth building first.",
+        "How an AIdeate session runs",
+        "Request a session"
+      ]
+    },
+    {
+      "path": "blog.html",
+      "title": "Frontier Field Notes — AIBAST Agents Library",
+      "description": "Field notes on building agents, one topic at a time: what a workshop is, what the Brainstem does, what an agent actually is, and where a working prototype goes next.",
+      "headings": [
+        "Frontier Field Notes",
+        "Under the hood",
+        "One Line and One Yes: Taking the Person Out of the Loop",
+        "Several AI Agents, One Repository: How We Keep Them From Overwriting Each Other",
+        "You Don't Need a MITM Proxy to Reverse-Engineer an AI Agent Protocol — Just Read the SDK",
+        "How a Background Thread Silently Ate Your Login",
+        "Why We Killed Remote Agents (For Now)",
+        "Version Tracking with a Plain Text File",
+        "${esc(featured.title || \"\")}",
+        "${esc(topic.title)}"
+      ]
+    },
+    {
+      "path": "brand.html",
+      "title": "AIBAST brand and style guide",
+      "description": "",
+      "headings": [
+        "AIBAST brand and style guide",
+        "1. Colour",
+        "2. Type",
+        "3. What \"subtle\" means here",
+        "4. Where pictures go",
+        "5. Yes and no",
+        "6. The picture recipe",
+        "7. Using this guide"
+      ]
+    },
+    {
+      "path": "community-agents.html",
+      "title": "Community agents — AIBAST Agents Library",
+      "description": "Demos built by Microsoft colleagues with Microsoft 365, Power Platform, Dynamics 365 and Copilot Studio, plus related community resources.",
+      "headings": [
+        "Community agents",
+        "Colleague demos",
+        "Related resources"
+      ]
+    },
+    {
+      "path": "front-page.html",
+      "title": "AIBAST Front Page — the assets worth remembering",
+      "description": "The AIBAST front page of resources: the agent library, the industry solutions, the RAPP pattern, where to ship it on Microsoft, and the proof behind it — each with one line on why it is worth remembering.",
+      "headings": [
+        "The assets worth remembering",
+        "Found something worth remembering?",
+        "${esc(section.title)}"
+      ]
+    },
+    {
+      "path": "index.html",
+      "title": "AI BAST Agent Library",
+      "description": "AI acceleration with Microsoft AI: find an industry agent by outcome, industry, persona, and product, watch it work, and get it running.",
+      "headings": [
+        "AI acceleration you can show a customer.",
+        "Workshops",
+        "See one work",
+        "Export a RAPP catalog snapshot",
+        "${esc(name)}",
+        "${esc(agent.name)}",
+        "${esc(stage)}",
+        "${esc(shown(agent))}",
+        "${esc(row.stack.display_name)}",
+        "${esc(stack.display_name)}"
+      ]
+    },
+    {
+      "path": "metrics.html",
+      "title": "Library Metrics — AIBAST Agents Library",
+      "description": "AIBAST agent downloads, library traffic, and catalog metrics.",
+      "headings": [
+        "Public library metrics",
+        "Verified workshop achievements",
+        "Workshop adoption",
+        "Traffic over time",
+        "Agent leaderboards",
+        "Stacks",
+        "Verticals",
+        "Categories",
+        "Quality tiers",
+        "Most downloaded files",
+        "Most visited pages",
+        "File downloads",
+        "Traffic sources",
+        "Releases",
+        "Where these numbers come from"
+      ]
+    },
+    {
+      "path": "partner-standards.html",
+      "title": "AIBAST Agent Library — Research & Verification Standard",
+      "description": "",
+      "headings": [
+        "How we research and verify every agent listing",
+        "1 Every entry has a single, dedicated source",
+        "2 Every source is fetched and read, not assumed",
+        "3 Descriptions are paraphrased, never copied",
+        "4 Quoted outcomes are explicit, verbatim, and labeled",
+        "5 Lifecycle labels reflect the current page, not history",
+        "6 Partner listings stand on their own — no competitive framing",
+        "7 Attribution and partner review"
+      ]
+    },
+    {
+      "path": "paths.html",
+      "title": "Find your path - AIBAST Agents Library",
+      "description": "",
+      "headings": [
+        "Find your path"
+      ]
+    },
+    {
+      "path": "pitch-playbook.html",
+      "title": "RAPP — Learn AI, Teach AI, Keep the Skill",
+      "description": "Executive pitch for RAPP and AI acceleration: a visible teach-by-doing Brainstem that turns learning into portable AI skills and promotes them into Microsoft platforms.",
+      "headings": [
+        "Your people are learning AI. Does the learning stick?",
+        "RAPP turns learning into a skill that runs.",
+        "Use RAPP to answer: Can AI do this?",
+        "Talk. Watch. Build.",
+        "Learn it once. Keep it for life.",
+        "Prove it locally. Clone it downstream.",
+        "One hour of training. ~195 hours of consultant work.",
+        "First meeting to production. One guided path.",
+        "Record this. Email it before the meeting."
+      ]
+    },
+    {
+      "path": "prepare.html",
+      "title": "Prepare for your meeting — AIBAST Agents Library",
+      "description": "Five short questions about one problem you want AI to help with. Takes about five minutes and gives you a brief to send to your Microsoft contact before you meet.",
+      "headings": [
+        "Tell us about one problem",
+        "What is the one task or problem you would most like help with?",
+        "What happens today, and what improvement would make this worth doing?",
+        "Which systems or files hold the information this work depends on?",
+        "If an AI helper for this task existed tomorrow, what are three things someone on your team would type into it?",
+        "What is the smallest first version that would still help? And are there rules it must follow?",
+        "Your brief is ready"
+      ]
+    },
+    {
+      "path": "release-notes.html",
+      "title": "Release Notes — RAPP Brainstem",
+      "description": "RAPP Brainstem release notes and changelog.",
+      "headings": [
+        "Release Notes",
+        "v0.6.0",
+        "v0.1.0"
+      ]
+    },
+    {
+      "path": "request-info.html",
+      "title": "Request one-pagers and demo videos — AIBAST Agents Library",
+      "description": "Ask for the one-pager and the filmed demo of any AIBAST industry solution. One short form; Microsoft-internal requesters add their MSX ID.",
+      "headings": [
+        "Request one-pagers and demo videos"
+      ]
+    },
+    {
+      "path": "solution.html",
+      "title": "Solution — AIBAST Agents Library",
+      "description": "An AIBAST industry solution: what was advertised, and the agent that delivers it.",
+      "headings": [
+        "${inline(l.slice(3))}",
+        "${inline(l.slice(2))}",
+        "${esc(sol.advertised_display || sol.advertised_name)}",
+        "Prepare a meeting with this",
+        "The scenario the field was shown",
+        "Promise to implementation",
+        "What it actually returns",
+        "Run it",
+        "Provenance",
+        "Get this agent running"
+      ]
+    },
+    {
+      "path": "start.html",
+      "title": "Get an agent running - AI BAST Agent Library",
+      "description": "Get an agent running in your own Copilot Studio with sample data, with GitHub Copilot guiding the setup.",
+      "headings": [
+        "Get an agent into Copilot Studio",
+        "Do it in your own Cowork",
+        "Download the plugin.",
+        "Upload it to Cowork.",
+        "Publish for yourself.",
+        "Ask your first question.",
+        "The setup line",
+        "Open GitHub Copilot chat.",
+        "Paste this line.",
+        "Review and agree.",
+        "Test your agent in Copilot Studio.",
+        "What you need",
+        "Office hours"
+      ]
+    },
+    {
+      "path": "walk.html",
+      "title": "Get an agent, step by step — AIBAST Agents Library",
+      "description": "Pick an agent, say where you want it to run, and get one line to give your own AI. Sample data only.",
+      "headings": [
+        "Get an agent, step by step",
+        "One moment"
+      ]
+    },
+    {
+      "path": "why.html",
+      "title": "Why the RAPP Brainstem — AIBAST Agents Library",
+      "description": "Why the RAPP Brainstem makes frontier AI easy to learn: describe real work, watch Copilot build and test a reusable skill, then carry what works into the Microsoft tools your team already uses.",
+      "headings": [
+        "Why the RAPP Brainstem?",
+        "What it is",
+        "Your AI's companion, so you don't have to be",
+        "Your AI stays home. Any AI is just the plug.",
+        "One plain skill.md, any AI",
+        "The hard questions",
+        "What it is not",
+        "The graduation path",
+        "How it stays out of the way",
+        "Who it is for"
+      ]
+    },
+    {
+      "path": "docs/aibast-rapp-pattern.html",
+      "title": "The AIBAST RAPP pattern — shell templates around a live business process",
+      "description": "The AIBAST RAPP pattern: the Brainstem, RAPP and every library template are shell templates that wrap around your specific business process in real time.",
+      "headings": [
+        "The AIBAST RAPP pattern",
+        "What a shell template is",
+        "What it wraps around",
+        "How a use case fills the shell, live",
+        "What the shell must never do",
+        "A worked example: Time Entry & Billing",
+        "How a maker builds a new one in the hour"
+      ]
+    },
+    {
+      "path": "docs/index.html",
+      "title": "AIBAST Agents Library — Brainstem Quick Start",
+      "description": "Install the local-first RAPP Brainstem from the AIBAST Agents Library.",
+      "headings": [
+        "RAPP Brainstem Quick Start",
+        "The Brainstem",
+        "The Hippocampus",
+        "The Nervous System",
+        "Current Limitations"
+      ]
+    },
+    {
+      "path": "docs/installer.html",
+      "title": "Install the RAPP Brainstem — AIBAST Agents Library",
+      "description": "Install the RAPP Brainstem: a local frontier learning and rapid prototyping tool, powered by GitHub Copilot, for skills that graduate into GitHub Copilot, Copilot Studio, and Microsoft 365 Copilot.",
+      "headings": [
+        "Install the RAPP Brainstem",
+        "VS Code with GitHub Copilot",
+        "Advanced: run the one-liner yourself",
+        "AIBAST agents and prototyping office hours",
+        "The Brainstem",
+        "The Hippocampus",
+        "The Nervous System",
+        "Current Limitations"
+      ]
+    },
+    {
+      "path": "docs/metrics-admin-setup.html",
+      "title": "Metrics administrator setup — AIBAST Agents Library",
+      "description": "Administrator deployment checklist for AIBAST workshop achievements, per-agent Discussion upvotes, signed-in acquisitions, and download metrics.",
+      "headings": [
+        "Deploy workshop achievements, Discussions, and download metrics safely",
+        "Prerequisites",
+        "Credential safety boundary",
+        "Expected outcomes",
+        "Choose the dedicated account and credential owner",
+        "Create a repository-scoped fine-grained PAT",
+        "Authorize the token for Microsoft SAML/SSO",
+        "Add the repository Actions secret",
+        "Authorize the autonomous compiler workflows",
+        "Run the metrics workflow manually on main",
+        "Verify traffic API access without exposing the token",
+        "Inspect and reconcile state/metrics.json",
+        "Validate the public metrics experience",
+        "Set rotation, incident, and rollback procedures",
+        "Troubleshooting",
+        "Final go-live checklist",
+        "Found a setup gap?"
+      ]
+    },
+    {
+      "path": "docs/path-requirements.html",
+      "title": "What you need to build an agent - AIBAST Agents Library",
+      "description": "",
+      "headings": [
+        "Get ready to build an agent",
+        "Visual Studio Code with GitHub Copilot",
+        "A Copilot Studio environment where you can create agents"
+      ]
+    },
+    {
+      "path": "docs/rapp-guide.html",
+      "title": "Rapid Agent Prototype Pattern (RAPP) - Production Guide",
+      "description": "",
+      "headings": [
+        "Rapid Agent Prototype Pattern (RAPP)",
+        "System Architecture",
+        "Core Principles",
+        "Step 1: Discovery Call",
+        "Step 2: Audit - Transcript Analysis",
+        "Step 3: Generate MVP \"Poke\"",
+        "Step 4: Audit - Customer Validation",
+        "Step 5: Generate Agent Code",
+        "Step 6: Audit - Code Quality Review",
+        "Step 7: Deploy Prototype",
+        "Step 8: Audit - Demo Review",
+        "Step 9: Generate Video Demo",
+        "Step 10: Audit - Final Demo Review",
+        "Step 11: Production Planning",
+        "Step 12: Audit - Security & Compliance Sign-off",
+        "Step 13: Production Deployment",
+        "Step 14: Post-Deployment Review",
+        "Team Setup Guide",
+        "Scaling to 20+ Concurrent Projects",
+        "Speed Barriers Broken",
+        "RAPP/1 Reference",
+        "Experimental tools"
+      ]
+    },
+    {
+      "path": "docs/tutorial.html",
+      "title": "RAPP Brainstem — Get Started in 5 Minutes",
+      "description": "",
+      "headings": [
+        "RAPP Brainstem",
+        "Get GitHub Copilot Access",
+        "Run One Command",
+        "Sign In to GitHub",
+        "Start the Brainstem",
+        "You're Running",
+        "Write Your First Agent",
+        "Customize the Personality",
+        "What's Next"
+      ]
+    }
+  ]
+}
