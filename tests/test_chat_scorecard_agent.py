@@ -61,7 +61,7 @@ def test_every_question_is_asked_three_times_and_all_must_pass(agent, tmp_path, 
     assert asked[0][1] == 0 and asked[3][1] == 2, "each turn replays with the recorded chat before it"
     assert card["right_agents"] == 2 and card["replayed"] == 2
     assert card["answers_checked"] == 1 and card["answers_right"] == 1
-    assert "2 of 2" in said
+    assert "2 of 2" in said and "READY FOR SIGN-OFF" in said and card["passed"] is True
     assert "Right agent ran every time in 2 of 2" in (tmp_path / "chat.proof.html").read_text()
 
 
@@ -81,6 +81,9 @@ def test_a_failure_that_happens_only_sometimes_fails_the_turn(agent, tmp_path, m
     assert card["right_agents"] == 1
     assert card["rows"][1]["agents_passed"] == 2 and card["rows"][1]["agents_ok"] is False
     assert "right agent in 2 of 3 tries" in said
+    assert "NOT READY" in said and "do not show them" in said
+    assert card["passed"] is False
+    assert not (tmp_path / "chat.proof.html").exists(), "a failing run must not leave a sheet to show the person"
 
 
 def test_turns_that_ran_a_named_agent_can_be_skipped(agent, tmp_path, monkeypatch):
