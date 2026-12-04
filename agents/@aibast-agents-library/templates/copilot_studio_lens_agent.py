@@ -59,7 +59,7 @@ def shape_of(source):
 
 
 SANDBOX_OK = {"__future__", "ast", "base64", "bisect", "calendar", "collections", "copy", "csv", "dataclasses", "datetime", "decimal", "enum",
-              "fractions", "functools", "hashlib", "heapq", "html", "io", "itertools", "json", "math", "operator", "random", "re", "statistics",
+              "fractions", "functools", "hashlib", "heapq", "html", "io", "itertools", "json", "math", "operator", "os", "random", "re", "statistics", "sys",
               "string", "textwrap", "time", "typing", "unicodedata", "uuid", "zoneinfo", "agents", "basic_agent"}
 
 

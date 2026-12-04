@@ -107,3 +107,11 @@ def test_agent_that_needs_this_computer_is_refused(tmp_path):
     mod = _lens(); src = tmp_path / "bad_agent.py"; src.write_text(FREE.replace("EXTRA", "import subprocess"))
     out = json.loads(mod.CopilotStudioLensAgent().perform(agent_file=str(src), out_dir=str(tmp_path / "o"), package_name="Bad"))
     assert out["status"] == "needs-authoring" and "subprocess" in out["note"]
+
+
+def test_library_agent_with_extra_inputs_runs_its_own_code(tmp_path):
+    """Saved answers would ignore account_name; the code itself must run (sys and os proven in the Copilot Studio sandbox, 3 of 3)."""
+    mod = _lens()
+    src = ROOT / "agents" / "@aibast-agents-library" / "b2b_sales_stacks" / "account_intelligence_stack" / "account_intelligence_agent.py"
+    out = json.loads(mod.CopilotStudioLensAgent().perform(agent_file=str(src), out_dir=str(tmp_path / "o"), package_name="Acct"))
+    assert out["status"] == "ok" and out["shape"] == "own-code"
