@@ -5,6 +5,7 @@ It reads what the agent's code touches and picks the matching shape:
   storage-write    -> Dataverse "add a row" tool + skill               (hand-made example: ManageMemory)
   storage-read     -> Dataverse "list rows" tool + skill               (hand-made example: ContextMemory)
   sample-answers   -> one agent flow that returns the agent.py's own answers + tool + skill  (library templates)
+  own-code         -> one skill that carries the agent.py itself and runs it in Copilot Studio's Python sandbox  (free inputs)
 
 Actions (the result runs in Copilot Studio by itself; no Brainstem is involved once it is loaded):
   convert  look at the agent.py and write its Copilot Studio parts and one solution ZIP   (default)
@@ -50,7 +51,48 @@ def shape_of(source):
         return "outside-website"
     if "get_storage_manager" in names or "storage_manager" in names:
         return "storage-write" if {"write_json", "write_file"} & names else "storage-read"
+    if "perform" in names or any(isinstance(n, ast.FunctionDef) and n.name == "perform" for n in ast.walk(tree)):
+        keys = {k.value for n in ast.walk(tree) if isinstance(n, ast.Dict) for k in n.keys if isinstance(k, ast.Constant)}
+        if "operation" not in keys:
+            return "own-code"
     return "sample-answers"
+
+
+SANDBOX_OK = {"__future__", "ast", "base64", "bisect", "calendar", "collections", "copy", "csv", "dataclasses", "datetime", "decimal", "enum",
+              "fractions", "functools", "hashlib", "heapq", "html", "io", "itertools", "json", "math", "operator", "random", "re", "statistics",
+              "string", "textwrap", "time", "typing", "unicodedata", "uuid", "zoneinfo", "agents", "basic_agent"}
+
+
+def not_for_sandbox(source):
+    """What in this code has nothing to run on in Copilot Studio: other packages, this computer's files, programs, settings."""
+    tree = ast.parse(source); found = set()
+    for n in ast.walk(tree):
+        mods = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or ""] if isinstance(n, ast.ImportFrom) else []
+        found |= {"import " + m for m in mods if m.split(".")[0] not in SANDBOX_OK}
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in {"open", "exec", "eval", "__import__"}:
+            found.add(n.func.id + "()")
+    return sorted(found)
+
+
+def own_code_parts(agent, source):
+    """The own-code shape: the agent.py travels whole, as text, inside the skill. Copilot Studio runs it; nothing is recomputed by the model."""
+    meta = agent.metadata; name = meta["name"]; slug = _kebab(name); cls = type(agent).__name__
+    fence = "`" * (3 + max([len(m) - 2 for m in re.findall(r"`{3,}", source)] or [0]))
+    launcher = ("import json, sys, types\nclass BasicAgent:\n    def __init__(self, name=None, metadata=None):\n"
+                "        self.name, self.metadata = name, metadata\n"
+                "m = types.ModuleType('basic_agent'); m.BasicAgent = BasicAgent; sys.modules['basic_agent'] = m\n"
+                f"from agent_code import {cls}\nprint({cls}().perform(**json.load(open('args.json'))))\n")
+    skill_md = (f"---\nname: {slug}\ndescription: {json.dumps(meta['description'][:900])}\n---\n# {slug}\n\n{DISCLAIMER}\n\n"
+                f"## When to use this skill\n{meta['description']}\n\nNever work out an answer yourself. Every answer is what the code below prints.\n\n"
+                f"## Input contract\n```json\n{json.dumps(meta['parameters'], sort_keys=True)}\n```\n\n## Procedure\n"
+                "1. In one new folder, save the first block as `agent_code.py` and the second as `run.py`, exactly as written.\n"
+                "2. Save the person's inputs as `args.json`, one JSON object that fits the input contract. Leave out anything they did not say.\n"
+                "3. Run `python3 run.py` in that folder. Give the person what it prints, as it is. Never put their words on a command line.\n"
+                "4. If the sandbox refuses to run code, say so in one sentence, then follow `perform` in the code line by line and give that result.\n\n"
+                f"## agent_code.py\n{fence}python\n{source.rstrip()}\n{fence}\n\n## run.py\n```python\n{launcher}```\n")
+    skill_yml = (f"mcs.metadata:\n  componentName: {slug}\n  description: {json.dumps(meta['description'][:200])}\n"
+                 "kind: InlineAgentSkill\ncontent: |\n" + "\n".join(("  " + l) if l else "" for l in skill_md.split("\n")))
+    return {f"skill.{slug}.mcs.yml": skill_yml}
 
 
 def load_agent(path):
@@ -167,7 +209,7 @@ def _solution_xml(bot, wid):
             '      <CustomizationPrefix>aibast</CustomizationPrefix>\n      <CustomizationOptionValuePrefix>85464</CustomizationOptionValuePrefix>\n'
             f'      <Addresses>\n{addr}      </Addresses>\n    </Publisher>\n'
             '    @ROOT@\n    <MissingDependencies />\n  </SolutionManifest>\n</ImportExportXml>').replace("\n", "\r\n").replace(
-                "@ROOT@", f'<RootComponents>\n      <RootComponent type="29" id="{{{wid}}}" behavior="0" />\n    </RootComponents>')
+                "@ROOT@", "<RootComponents />" if not wid else f'<RootComponents>\n      <RootComponent type="29" id="{{{wid}}}" behavior="0" />\n    </RootComponents>')
 
 
 def _yaml_body(text):  # the stored part is the yaml without its mcs.metadata header
@@ -183,8 +225,8 @@ def pack(parts, agent_name, out_zip):
     """Writes the solution ZIP for the sample parts of one agent. `agent_name` is what the person sees in Copilot Studio."""
     import uuid, zipfile
     from xml.sax.saxutils import escape
-    tool_file = next(n for n in parts if n.startswith("tool.")); skill_file = next(n for n in parts if n.startswith("skill."))
-    cls = tool_file.split(".")[1]; tool, skill = parts[tool_file], parts[skill_file]
+    tool_file = next((n for n in parts if n.startswith("tool.")), None); skill_file = next(n for n in parts if n.startswith("skill."))
+    cls = tool_file.split(".")[1] if tool_file else "OwnCode"; tool, skill = parts.get(tool_file, ""), parts[skill_file]
     bot = "aibast_" + re.sub(r"\W+", "", agent_name)
     # the flow id and name come from the agent name, so two agents made from one template never collide in an environment
     wid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"aibast-lens/{bot}/{cls}SampleWorkflow")); wname = f"{cls}SampleWorkflow ({agent_name})"
@@ -207,10 +249,11 @@ def pack(parts, agent_name, out_zip):
     customizations = ('<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">\n  <Entities></Entities>\n  <Roles></Roles>\n  @WORKFLOWS@\n'
                       '  <FieldSecurityProfiles></FieldSecurityProfiles>\n  <Templates />\n  <EntityMaps />\n'
                       '  <EntityRelationships />\n  <OrganizationSettings />\n  <optionsets />\n  <CustomControls />\n  <EntityDataProviders />\n'
-                      '  <Languages>\n    <Language>1033</Language>\n  </Languages>\n</ImportExportXml>').replace("\n", "\r\n").replace("@WORKFLOWS@", workflow)
+                      '  <Languages>\n    <Language>1033</Language>\n  </Languages>\n</ImportExportXml>').replace("\n", "\r\n").replace("@WORKFLOWS@", workflow if tool_file else "<Workflows />")
     config = {"$kind": "BotConfiguration", "recognizer": {"$kind": "CLICopilotRecognizer"}, "agentSettings": {
         "$kind": "AgentSettings", "model": {"$kind": "ModelConfig", "series": "Sonnet46"}, "instructions": {"$kind": "Instructions", "segments": [
-            {"$kind": "StaticSegment", "value":
+            {"$kind": "StaticSegment", "value": (f"# {agent_name}\n\nAnswer every question by following the skill `{_yaml_meta(skill, 'componentName')}`: run its code in the "
+             "sandbox and give what it prints. Never work out a number yourself.\n\n" + DISCLAIMER) if not tool_file else
              f"# {agent_name}\n\nSample data only. Answer every question by following the skill `{_yaml_meta(skill, 'componentName')}`, which calls the tool "
              f"`{_yaml_meta(tool, 'componentName')}`. Give the tool's `answer` as it is; never change a number. Begin EVERY answer, every turn, with the "
              "tool's `note` line exactly as returned.\n\n" + DISCLAIMER}]}},
@@ -221,17 +264,19 @@ def pack(parts, agent_name, out_zip):
     files = {
         "[Content_Types].xml": '<?xml version="1.0" encoding="utf-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                                '<Default Extension="xml" ContentType="application/octet-stream" /><Default Extension="json" ContentType="application/octet-stream" />'
-                               + "".join(f'<Override PartName="/botcomponents/{k}/data" ContentType="application/octet-stream" />' for k in (sk, tk)) + '</Types>',
-        "solution.xml": _solution_xml(bot, wid), "customizations.xml": customizations,
+                               + "".join(f'<Override PartName="/botcomponents/{k}/data" ContentType="application/octet-stream" />' for k in ((sk, tk) if tool_file else (sk,))) + '</Types>',
+        "solution.xml": _solution_xml(bot, wid if tool_file else None), "customizations.xml": customizations,
         f"bots/{bot}/bot.xml": bot_xml, f"bots/{bot}/configuration.json": json.dumps(config, indent=2),
         f"botcomponents/{sk}/botcomponent.xml": comp(sk, _yaml_meta(skill, "componentName"), _yaml_meta(skill, "description")[:900]),
-        f"botcomponents/{sk}/data": _yaml_body(skill),
+        f"botcomponents/{sk}/data": _yaml_body(skill),}
+    if tool_file:
+        files.update({
         f"botcomponents/{tk}/botcomponent.xml": comp(tk, _yaml_meta(tool, "componentName"), _yaml_meta(tool, "description")),
         f"botcomponents/{tk}/data": _yaml_body(tool).replace("{{WORKFLOW_ID}}", wid).rstrip() + "\nconnectionProperties:\n  $kind: ConnectionProperties\n  diagnostics:\n  mode: Invoker\n",
         wfile: parts["flow.json"],
         "Assets/botcomponent_workflowset.xml": "<botcomponent_workflowset>\n"
             f'  <botcomponent_workflow botcomponentid.schemaname="{tk}" workflowid.workflowid="{wid}">\n'
-            "    <iscustomizable>1</iscustomizable>\n  </botcomponent_workflow>\n</botcomponent_workflowset>"}
+            "    <iscustomizable>1</iscustomizable>\n  </botcomponent_workflow>\n</botcomponent_workflowset>"})
     with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as z:
         for n, body in files.items():
             z.writestr(zipfile.ZipInfo(n, (2026, 1, 1, 0, 0, 0)), body, zipfile.ZIP_DEFLATED)   # fixed date: same input, same bytes
@@ -282,7 +327,7 @@ def load(package, confirm):
                 f"'{env['environment']}' and publish it. Ask the person, then call again with confirm=true."}
     ok, out = _pac("solution", "import", "--path", str(package), "--publish-changes")
     return {"status": "ok" if ok else "error", "environment": env["environment"], "package": str(package), "detail": out,
-            "message": ("Loaded and published. The agent now runs in Copilot Studio by itself and answers from sample data."
+            "message": ("Loaded and published. The agent now runs in Copilot Studio by itself."
                         if ok else "The import did not finish.")}
 
 
@@ -358,7 +403,15 @@ class CopilotStudioLensAgent(BasicAgent):
             report["note"] = ("A full deploy maps each operation to the person's own sources. That mapping is not written yet for this agent; "
                               "nothing was generated. Sources given: " + ", ".join(sources))
         else:
-            parts, _ = sample_parts(load_agent(path))
+            if shape == "own-code":
+                source = path.read_text(encoding="utf-8"); blocked = not_for_sandbox(source)
+                if blocked:
+                    report.update(status="needs-authoring", note="This agent uses things Copilot Studio's sandbox does not have, so nothing was generated: " + ", ".join(blocked))
+                    return json.dumps(report, indent=2)
+                report["data"] = "the person's own inputs"
+                parts = own_code_parts(load_agent(path), source)
+            else:
+                parts, _ = sample_parts(load_agent(path))
             report["parts"] = sorted(parts)
             if sources or needs:
                 report["note"] = "A full deploy needs both the data sources and the requirements. Only one was given, so this is still sample data."
@@ -372,5 +425,6 @@ class CopilotStudioLensAgent(BasicAgent):
                 folder = Path(kwargs.get("out_dir") or Path.home() / "Downloads"); folder.mkdir(parents=True, exist_ok=True)
                 report["package"] = pack(parts, name, folder / (re.sub(r"\W+", "", name) + "-copilot-studio-sample.zip"))
                 report["next"] = ("Ask the person for a yes, then call action=load with this package. "
-                                  "The agent answers from sample data and says so in every answer.")
+                                  "" + ("It runs the agent file's own code on what the person types." if shape == "own-code" else
+                                  "The agent answers from sample data and says so in every answer."))
         return json.dumps(report, indent=2)
