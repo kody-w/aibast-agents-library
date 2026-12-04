@@ -403,6 +403,12 @@ class CopilotStudioLensAgent(BasicAgent):
             report["note"] = ("A full deploy maps each operation to the person's own sources. That mapping is not written yet for this agent; "
                               "nothing was generated. Sources given: " + ", ".join(sources))
         else:
+            if shape == "sample-answers":
+                extra = sorted(set(load_agent(path).metadata.get("parameters", {}).get("properties", {})) - {"operation"})
+                if extra and not not_for_sandbox(path.read_text(encoding="utf-8")):
+                    shape = report["shape"] = "own-code"  # saved answers would ignore these inputs, so run the code itself
+                elif extra:
+                    report["limits"] = "Saved answers cover the default inputs only; these inputs are ignored: " + ", ".join(extra)
             if shape == "own-code":
                 source = path.read_text(encoding="utf-8"); blocked = not_for_sandbox(source)
                 if blocked:
