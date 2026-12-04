@@ -1,39 +1,39 @@
-**Subject:** AIBAST weekly and monthly impact report - December 2, 2026
+**Subject:** AIBAST weekly and monthly impact report - December 4, 2026
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-02T05:32:47Z`
+**Snapshot:** `2026-12-04T05:27:17Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 37,457 | +1,312 observed - partial | +11,255 observed - partial |
-| Git clones | 33,732 | +1,312 observed | +11,237 observed |
-| Clones excluding CI estimate | 33,732 | +1,643 (+5.1%) | +11,703 (+53.1%) |
-| AIBAST repository and Pages views | 1,662 | +94 observed | +414 observed |
-| jsDelivr file hits | 537 | +0 observed | +18 observed |
-| Release asset downloads | 3,188 | +468 (+17.2%) | +2,184 (+217.5%) |
-| AIBAST direct agent file downloads | 1,182 | +4 (+0.3%) | +491 (+71.1%) |
+| AIBAST observed repository downloads | 37,990 | +1,220 observed - partial | +10,729 observed - partial |
+| Git clones | 34,250 | +1,220 observed | +10,717 observed |
+| Clones excluding CI estimate | 34,250 | +1,830 (+5.6%) | +11,755 (+52.3%) |
+| AIBAST repository and Pages views | 1,702 | +119 observed | +428 observed |
+| jsDelivr file hits | 537 | +0 observed | +12 observed |
+| Release asset downloads | 3,203 | +470 (+17.2%) | +2,192 (+216.8%) |
+| AIBAST direct agent file downloads | 1,184 | +2 (+0.2%) | +492 (+71.1%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +17 (+17.2%) |
-| AIBAST installer file downloads | 415 | +35 (+9.2%) | +166 (+66.7%) |
-| Unique cloners (14-day window) | 778 | -92 (-10.6%) snapshot change | +42 (+5.7%) snapshot change |
-| Unique visitors (14-day window) | 98 | +7 (+7.7%) snapshot change | +47 (+92.2%) snapshot change |
+| AIBAST installer file downloads | 424 | +32 (+8.2%) | +169 (+66.3%) |
+| Unique cloners (14-day window) | 763 | -60 (-7.3%) snapshot change | +61 (+8.7%) snapshot change |
+| Unique visitors (14-day window) | 96 | +2 (+2.1%) snapshot change | +33 (+52.4%) snapshot change |
 
 ## Community engagement
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
-| GitHub forks | 10 | +1 (+11.1%) | +2 (+25.0%) |
+| GitHub forks | 11 | +2 (+22.2%) | +3 (+37.5%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
-| Open GitHub issues | 17 | +0 (+0.0%) | +0 (+0.0%) |
+| Open GitHub issues | 16 | +0 (+0.0%) | -1 (-5.9%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 1,784 | +143 (+8.7%) - partial | +1,556 (+682.5%) - partial |
+| Workshop usage events | 1,784 | +140 (+8.5%) - partial | +1,557 (+685.9%) - partial |
 | Workshop views (14-day top paths) | Unavailable | Unavailable | Unavailable |
-| Workshop file downloads | 517 | +3 (+0.6%) | +293 (+130.8%) |
+| Workshop file downloads | 517 | +0 (+0.0%) | +293 (+130.8%) |
 | Workshop bundle downloads | 1,267 | +144 (+12.8%) | +1,267 |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
@@ -66,21 +66,21 @@
 ## Top weekly movers
 
 **Workshop usage**
-- Account Intelligence Agent: +5 (current 100)
+- Account Intelligence Agent: +2 (current 100)
 - Ask HR Agent: +2 (current 42)
 - Asset Maintenance Forecast Agent: +2 (current 23)
 - Benefits Enrollment Agent: +2 (current 21)
 - Briefing Pack Builder Agent: +2 (current 20)
 
 **Agent downloads**
-- Meeting Prep: +3 (current 18)
-- Account Intelligence Orchestrator: +1 (current 11)
+- Account Risk Assessment: +1 (current 15)
+- Asset Maintenance Forecast Agent: +1 (current 20)
 
 ## Top monthly movers
 
 **Workshop usage**
 - Deal Progression Agent: +55 (current 85)
-- Account Intelligence Agent: +48 (current 100)
+- Account Intelligence Agent: +49 (current 100)
 - Field Service Dispatch Agent: +36 (current 39)
 - Ask HR Agent: +24 (current 42)
 - Inventory Visibility Agent: +24 (current 24)
@@ -90,7 +90,7 @@
 - Ask HR Agent: +10 (current 22)
 - Building Permit Processing Agent: +9 (current 24)
 - Field Service Dispatch Agent: +9 (current 22)
-- Care Gap Closure Agent: +8 (current 17)
+- Asset Maintenance Forecast Agent: +8 (current 20)
 
 ## Measurement notes
 
