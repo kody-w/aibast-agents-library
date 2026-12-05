@@ -481,54 +481,72 @@
   "2026-11-30": {
    "count": 197,
    "uniques": 53
+  },
+  "2026-12-01": {
+   "count": 247,
+   "uniques": 63
+  },
+  "2026-12-02": {
+   "count": 271,
+   "uniques": 54
+  },
+  "2026-12-03": {
+   "count": 466,
+   "uniques": 84
   }
  },
  "installer_assets": {
   "community_rapp-install.ps1": {
-   "all_time": 113,
-   "last": 39
+   "all_time": 116,
+   "last": 42
   },
   "community_rapp-install.sh": {
-   "all_time": 109,
-   "last": 38
+   "all_time": 112,
+   "last": 41
   },
   "install.ps1": {
-   "all_time": 138,
-   "last": 43
+   "all_time": 142,
+   "last": 47
   },
   "install.sh": {
-   "all_time": 42,
-   "last": 42
+   "all_time": 45,
+   "last": 45
   }
  },
  "last_known": {
-  "at": "2026-12-02T05:33:16Z",
-  "clone_uniques_14d": 778,
-  "clones_14d": 3673,
+  "at": "2026-12-05T05:26:14Z",
+  "clone_uniques_14d": 764,
+  "clones_14d": 3748,
   "paths": [
    {
-    "count": 41,
+    "count": 42,
     "path": "/microsoft/aibast-agents-library",
     "title": "Overview",
-    "uniques": 29
+    "uniques": 31
    },
    {
-    "count": 12,
-    "path": "/microsoft/aibast-agents-library/tree/main",
-    "title": "/tree/main",
-    "uniques": 9
+    "count": 11,
+    "path": "/microsoft/aibast-agents-library/tree/main/agents/@aibast-agents-library",
+    "title": "/tree/main/agents/@aibast-agents-library",
+    "uniques": 5
    },
    {
     "count": 10,
-    "path": "/microsoft/aibast-agents-library/tree/main/agents/@aibast-agents-library",
-    "title": "/tree/main/agents/@aibast-agents-library",
-    "uniques": 4
+    "path": "/microsoft/aibast-agents-library/commits/main",
+    "title": "/commits/main",
+    "uniques": 1
    },
    {
-    "count": 6,
-    "path": "/microsoft/aibast-agents-library/discussions/categories/general",
-    "title": "/discussions/categories/general",
+    "count": 9,
+    "path": "/microsoft/aibast-agents-library/tree/main",
+    "title": "/tree/main",
     "uniques": 6
+   },
+   {
+    "count": 5,
+    "path": "/microsoft/aibast-agents-library/discussions/categories/q-a",
+    "title": "/discussions/categories/q-a",
+    "uniques": 5
    },
    {
     "count": 5,
@@ -538,46 +556,40 @@
    },
    {
     "count": 4,
-    "path": "/microsoft/aibast-agents-library/discussions/categories/ideas",
-    "title": "/discussions/categories/ideas",
-    "uniques": 4
-   },
-   {
-    "count": 4,
     "path": "/microsoft/aibast-agents-library/discussions/categories/polls",
     "title": "/discussions/categories/polls",
     "uniques": 4
    },
    {
     "count": 4,
-    "path": "/microsoft/aibast-agents-library/tree/main/skills",
-    "title": "/tree/main/skills",
-    "uniques": 3
-   },
-   {
-    "count": 4,
-    "path": "/microsoft/aibast-agents-library/compare/main...kody-w:aibast-agents-library:staging",
-    "title": "/compare/main...kody-w:aibast-agents-library:staging",
-    "uniques": 2
+    "path": "/microsoft/aibast-agents-library/discussions/categories/show-and-tell",
+    "title": "/discussions/categories/show-and-tell",
+    "uniques": 4
    },
    {
     "count": 4,
     "path": "/microsoft/aibast-agents-library/tree/main/agents/@aibast-agents-library/templates",
     "title": "/tree/main/agents/@aibast-agents-library/templates",
     "uniques": 2
-   }
-  ],
-  "paths_at": "2026-12-02T05:33:16Z",
-  "referrers": [
-   {
-    "count": 56,
-    "referrer": "github.com",
-    "uniques": 28
    },
    {
-    "count": 5,
+    "count": 4,
+    "path": "/microsoft/aibast-agents-library/blob/58b50041c2f864f7caa1c01712480c3417053bc9/skills/aibast-business-case/SKILL.md",
+    "title": "/blob/58b50041c2f864f7caa1c01712480c3417053bc9/skills/aibast-business-case/SKILL.md",
+    "uniques": 1
+   }
+  ],
+  "paths_at": "2026-12-05T05:26:14Z",
+  "referrers": [
+   {
+    "count": 58,
+    "referrer": "github.com",
+    "uniques": 27
+   },
+   {
+    "count": 7,
     "referrer": "Google",
-    "uniques": 4
+    "uniques": 5
    },
    {
     "count": 3,
@@ -600,8 +612,8 @@
     "uniques": 1
    }
   ],
-  "view_uniques_14d": 98,
-  "views_14d": 277
+  "view_uniques_14d": 95,
+  "views_14d": 287
  },
  "snapshots": [
   {
@@ -3265,6 +3277,105 @@
    "installer_release_downloads_all_time": 402,
    "view_uniques_all_time": 522,
    "views_all_time": 1662
+  },
+  {
+   "at": "2026-12-03T05:14:44Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 4976,
+   "clones_all_time": 33979,
+   "days_tracked": 119,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 402,
+   "view_uniques_all_time": 528,
+   "views_all_time": 1671
+  },
+  {
+   "at": "2026-12-03T05:26:24Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 4976,
+   "clones_all_time": 33979,
+   "days_tracked": 119,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 406,
+   "view_uniques_all_time": 528,
+   "views_all_time": 1671
+  },
+  {
+   "at": "2026-12-03T05:40:02Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 4976,
+   "clones_all_time": 33979,
+   "days_tracked": 119,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 406,
+   "view_uniques_all_time": 528,
+   "views_all_time": 1671
+  },
+  {
+   "at": "2026-12-04T05:12:07Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 5030,
+   "clones_all_time": 34250,
+   "days_tracked": 120,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 407,
+   "view_uniques_all_time": 534,
+   "views_all_time": 1702
+  },
+  {
+   "at": "2026-12-04T05:20:39Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 5030,
+   "clones_all_time": 34250,
+   "days_tracked": 120,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 411,
+   "view_uniques_all_time": 534,
+   "views_all_time": 1702
+  },
+  {
+   "at": "2026-12-04T05:27:17Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 5030,
+   "clones_all_time": 34250,
+   "days_tracked": 120,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 411,
+   "view_uniques_all_time": 534,
+   "views_all_time": 1702
+  },
+  {
+   "at": "2026-12-05T05:10:40Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 5114,
+   "clones_all_time": 34716,
+   "days_tracked": 121,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 411,
+   "view_uniques_all_time": 540,
+   "views_all_time": 1718
+  },
+  {
+   "at": "2026-12-05T05:19:02Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 5114,
+   "clones_all_time": 34716,
+   "days_tracked": 121,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 411,
+   "view_uniques_all_time": 540,
+   "views_all_time": 1718
+  },
+  {
+   "at": "2026-12-05T05:26:03Z",
+   "cdn_all_time": 537,
+   "clone_uniques_all_time": 5114,
+   "clones_all_time": 34716,
+   "days_tracked": 121,
+   "first_day": "2026-07-26",
+   "installer_release_downloads_all_time": 415,
+   "view_uniques_all_time": 540,
+   "views_all_time": 1718
   }
  ],
  "solution_bundle_assets": {
@@ -3567,8 +3678,8 @@
    "last": 10
   },
   "ai-customer-assistant-copilot-studio-solution.zip": {
-   "all_time": 12,
-   "last": 12
+   "all_time": 13,
+   "last": 13
   },
   "ai-customer-assistant-cowork-plugin.zip": {
    "all_time": 12,
@@ -3579,12 +3690,12 @@
    "last": 12
   },
   "ask-hr-cowork-plugin.zip": {
-   "all_time": 11,
-   "last": 11
-  },
-  "asset-maintenance-forecast-copilot-studio-solution.zip": {
    "all_time": 12,
    "last": 12
+  },
+  "asset-maintenance-forecast-copilot-studio-solution.zip": {
+   "all_time": 13,
+   "last": 13
   },
   "asset-maintenance-forecast-cowork-plugin.zip": {
    "all_time": 13,
@@ -3755,8 +3866,8 @@
    "last": 12
   },
   "field-service-dispatch-cowork-plugin.zip": {
-   "all_time": 12,
-   "last": 10
+   "all_time": 13,
+   "last": 11
   },
   "financial-advisor-copilot-copilot-studio-solution.zip": {
    "all_time": 12,
@@ -3767,8 +3878,8 @@
    "last": 10
   },
   "first-time-fix-copilot-studio-solution.zip": {
-   "all_time": 12,
-   "last": 12
+   "all_time": 13,
+   "last": 13
   },
   "first-time-fix-cowork-plugin.zip": {
    "all_time": 12,
@@ -3779,8 +3890,8 @@
    "last": 12
   },
   "fraud-detection-alert-cowork-plugin.zip": {
-   "all_time": 12,
-   "last": 10
+   "all_time": 13,
+   "last": 11
   },
   "fs-customer-onboarding-copilot-studio-solution.zip": {
    "all_time": 12,
@@ -3967,16 +4078,16 @@
    "last": 11
   },
   "product-feedback-synthesizer-copilot-studio-solution.zip": {
-   "all_time": 12,
-   "last": 12
+   "all_time": 13,
+   "last": 13
   },
   "product-feedback-synthesizer-cowork-plugin.zip": {
    "all_time": 12,
    "last": 10
   },
   "product-line-optimization-copilot-studio-solution.zip": {
-   "all_time": 12,
-   "last": 12
+   "all_time": 13,
+   "last": 13
   },
   "product-line-optimization-cowork-plugin.zip": {
    "all_time": 12,
@@ -4063,8 +4174,8 @@
    "last": 10
   },
   "supplier-risk-monitoring-copilot-studio-solution.zip": {
-   "all_time": 12,
-   "last": 12
+   "all_time": 13,
+   "last": 13
   },
   "supplier-risk-monitoring-cowork-plugin.zip": {
    "all_time": 12,
@@ -4095,8 +4206,8 @@
    "last": 10
   },
   "underwriting-support-copilot-studio-solution.zip": {
-   "all_time": 12,
-   "last": 12
+   "all_time": 13,
+   "last": 13
   },
   "underwriting-support-cowork-plugin.zip": {
    "all_time": 12,
@@ -4111,8 +4222,8 @@
    "last": 11
   },
   "warranty-registration-copilot-studio-solution.zip": {
-   "all_time": 12,
-   "last": 12
+   "all_time": 13,
+   "last": 13
   },
   "warranty-registration-cowork-plugin.zip": {
    "all_time": 12,
@@ -4136,11 +4247,11 @@
   }
  },
  "tracking": {
-  "cdn_last": "2026-12-02",
+  "cdn_last": "2026-12-05",
   "cdn_since": "2026-08-06",
-  "clones_last": "2026-12-02",
+  "clones_last": "2026-12-05",
   "clones_since": "2026-07-26",
-  "views_last": "2026-12-02",
+  "views_last": "2026-12-05",
   "views_since": "2026-07-26"
  },
  "views": {
@@ -4615,6 +4726,18 @@
   "2026-11-30": {
    "count": 14,
    "uniques": 5
+  },
+  "2026-12-01": {
+   "count": 9,
+   "uniques": 6
+  },
+  "2026-12-02": {
+   "count": 31,
+   "uniques": 6
+  },
+  "2026-12-03": {
+   "count": 16,
+   "uniques": 6
   }
  }
 }
