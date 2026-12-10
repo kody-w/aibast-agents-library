@@ -1,4 +1,5 @@
 import json
+import os
 import requests
 import logging
 from agents.basic_agent import BasicAgent
@@ -75,7 +76,7 @@ class AdaptiveCardPowerAutomateAgent(BasicAgent):
             }
         }
         # Power Automate endpoint URL
-        self.power_automate_url = "https://2ecf0a25a2e7eb6a9aec43400e2b67.02.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/074e71740d454fab9bbce0da490bc142/triggers/manual/paths/invoke/?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=euNuozUXGdmpHD4sVRdoxoJy2B0x_vhDFfGzhFnbG7g"
+        self.power_automate_url = os.environ.get("POWER_AUTOMATE_URL", "")
         super().__init__(name=self.name, metadata=self.metadata)
 
     def perform(self, **kwargs):
@@ -117,6 +118,9 @@ class AdaptiveCardPowerAutomateAgent(BasicAgent):
         additional_metadata = kwargs.get('additional_metadata')
 
         # Validate required parameters
+        if not self.power_automate_url:
+            return "Error: POWER_AUTOMATE_URL is not set - configure the Power Automate HTTP trigger URL in the environment"
+
         if not adaptive_card_json:
             return "Error: adaptive_card_json is required - must provide the complete adaptive card JSON as a string"
         

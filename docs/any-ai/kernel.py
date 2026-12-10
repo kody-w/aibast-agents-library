@@ -218,10 +218,23 @@ class Door(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def _same_device(self):
+        """Refuse browser requests sent by other sites (CSRF) or through a foreign host name (DNS rebinding)."""
+        port = self.server.server_address[1]
+        local = {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+        if (self.headers.get("Host") or "") not in local:
+            return False
+        origin = self.headers.get("Origin")
+        if origin is not None and origin.split("://", 1)[-1] not in local:
+            return False
+        return self.headers.get("Sec-Fetch-Site") in (None, "same-origin", "none")
+
     def do_GET(self):
         self._send(200, {"status": "ok", "agents": sorted(load()[0])}) if self.path == "/health" else self._send(404, {})
 
     def do_POST(self):
+        if not self._same_device():
+            return self._send(403, {"error": "requests must come from this device, not a web page"})
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if self.path != "/agents/import":
             return self._send(501, {"error": "the AI reading the skill is the chat; ask it directly"})
@@ -272,6 +285,8 @@ def serve(port, host_cmd):
         def do_POST(self):
             if self.path != "/chat":
                 return Door.do_POST(self)
+            if not self._same_device():
+                return self._send(403, {"error": "requests must come from this device, not a web page"})
             try:
                 data = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             except ValueError:

@@ -1,6 +1,8 @@
+import hashlib
 import json
 import logging
 import os
+import re
 import time
 import requests
 from agents.basic_agent import BasicAgent
@@ -13,6 +15,7 @@ RAW_BASE = f"https://raw.githubusercontent.com/{GITHUB_OWNER}/{GITHUB_REPO}/main
 MANIFEST_URL = f"{RAW_BASE}/registry.json"
 INSTALLED_PATH = os.path.join(".local_storage", "installed_agents.json")
 CACHE_TTL = 300  # 5 minutes
+_SAFE_FILENAME = re.compile(r"^[A-Za-z0-9_]+\.py$")
 
 
 def _github_headers():
@@ -45,6 +48,7 @@ def _normalize_registry(data):
             "name": a.get("display_name") or a.get("name", ""),
             "filename": filename,
             "url": a.get("url") or (f"{RAW_BASE}/{path}" if path else ""),
+            "sha256": a.get("_sha256", ""),
             "type": a.get("type", "singular"),
             "icon": a.get("icon", ""),
             "description": a.get("description", ""),
@@ -220,14 +224,23 @@ class AgentLibraryManager(BasicAgent):
         download_url = agent_meta.get("url")
         if not download_url:
             return f"No download URL for '{agent_id}'."
+        if not download_url.startswith(RAW_BASE + "/") or "/../" in download_url:
+            return f"Refusing to install '{agent_id}': download URL is outside the library."
+
+        filename = agent_meta.get("filename") or f"{agent_id}.py"
+        if not _SAFE_FILENAME.match(filename):
+            return f"Refusing to install '{agent_id}': unsafe file name."
 
         # Download agent source
         resp = requests.get(download_url, headers=_github_headers(), timeout=30)
         resp.raise_for_status()
         source = resp.text
 
+        expected_sha = agent_meta.get("sha256")
+        if expected_sha and hashlib.sha256(resp.content).hexdigest() != expected_sha:
+            return f"Refusing to install '{agent_id}': downloaded file does not match its registry sha256."
+
         # Save to agents/ folder
-        filename = agent_meta.get("filename", f"{agent_id}.py")
         dest = os.path.join("agents", filename)
 
         os.makedirs("agents", exist_ok=True)

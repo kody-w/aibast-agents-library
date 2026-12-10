@@ -5,6 +5,21 @@ import urllib.parse
 import logging
 import time
 import re
+import ipaddress
+import socket
+
+def _is_public_http_url(url):
+    """Allow only http(s) URLs whose host resolves solely to public addresses (blocks SSRF to internal hosts)."""
+    try:
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            return False
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        infos = socket.getaddrinfo(parsed.hostname, port, proto=socket.IPPROTO_TCP)
+    except (ValueError, socket.gaierror, UnicodeError):
+        return False
+    return bool(infos) and all(ipaddress.ip_address(info[4][0].split("%")[0]).is_global for info in infos)
+
 
 class DuckDuckGoSearchAgent(BasicAgent):
     def __init__(self):
@@ -147,12 +162,21 @@ class DuckDuckGoSearchAgent(BasicAgent):
         try:
             self._apply_rate_limit()
             
-            response = requests.get(
-                url,
-                headers=self.headers,
-                timeout=30,
-                allow_redirects=True
-            )
+            for _ in range(6):
+                if not _is_public_http_url(url):
+                    return f"Error: refusing to fetch non-public or non-http(s) URL: {url}"
+                response = requests.get(
+                    url,
+                    headers=self.headers,
+                    timeout=30,
+                    allow_redirects=False
+                )
+                if response.is_redirect and response.headers.get("Location"):
+                    url = urllib.parse.urljoin(url, response.headers["Location"])
+                    continue
+                break
+            else:
+                return "Error: too many redirects"
             response.raise_for_status()
             
             # Parse the HTML

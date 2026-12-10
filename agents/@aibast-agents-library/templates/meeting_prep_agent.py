@@ -2,6 +2,12 @@ from agents.basic_agent import BasicAgent
 import json
 import logging
 import datetime
+from xml.sax.saxutils import escape as _xml_escape
+
+def _xml_attr(value):
+    """Escape a value for a FetchXML attribute so it cannot alter the query."""
+    return _xml_escape(str(value), {'"': "&quot;", "'": "&apos;"})
+
 
 class MeetingPrepAgent(BasicAgent):
     def __init__(self):
@@ -72,7 +78,7 @@ class MeetingPrepAgent(BasicAgent):
                 <attribute name="accountid" />
                 <attribute name="name" />
                 <filter type="and">
-                  <condition attribute="name" operator="like" value="%{company_name}%" />
+                  <condition attribute="name" operator="like" value="%{_xml_attr(company_name)}%" />
                 </filter>
               </entity>
             </fetch>
@@ -136,11 +142,11 @@ class MeetingPrepAgent(BasicAgent):
                 <attribute name="opportunityid" />
                 <attribute name="name" />
                 <filter type="and">
-                  <condition attribute="name" operator="like" value="%{company_name}%" />
+                  <condition attribute="name" operator="like" value="%{_xml_attr(company_name)}%" />
                 </filter>
                 <link-entity name="account" from="accountid" to="parentaccountid" link-type="outer" alias="account">
                   <filter>
-                    <condition attribute="name" operator="like" value="%{company_name}%" />
+                    <condition attribute="name" operator="like" value="%{_xml_attr(company_name)}%" />
                   </filter>
                 </link-entity>
               </entity>
@@ -247,12 +253,12 @@ class MeetingPrepAgent(BasicAgent):
                     <attribute name="opportunityid" />
                     <attribute name="estimatedclosedate" />
                     <filter type="and">
-                      <condition attribute="name" operator="like" value="%{company_name}%" />
+                      <condition attribute="name" operator="like" value="%{_xml_attr(company_name)}%" />
                     </filter>
                     <link-entity name="account" from="accountid" to="parentaccountid" link-type="outer" alias="account">
                       <attribute name="name" />
                       <filter>
-                        <condition attribute="name" operator="like" value="%{company_name}%" />
+                        <condition attribute="name" operator="like" value="%{_xml_attr(company_name)}%" />
                       </filter>
                     </link-entity>
                     <link-entity name="contact" from="contactid" to="customerid" link-type="outer" alias="contact">
@@ -370,7 +376,7 @@ class MeetingPrepAgent(BasicAgent):
                 </filter>
                 <link-entity name="opportunity" from="opportunityid" to="regardingobjectid" link-type="inner" alias="opportunity">
                   <filter>
-                    <condition attribute="opportunityid" operator="eq" value="{opportunity_id}" />
+                    <condition attribute="opportunityid" operator="eq" value="{_xml_attr(opportunity_id)}" />
                   </filter>
                 </link-entity>
               </entity>

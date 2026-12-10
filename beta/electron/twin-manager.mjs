@@ -136,7 +136,7 @@ export class TwinManager {
   // Hatch a RAPPlication FROM THE STORE into its own long-lived worker.
   async hatch(storeId, { instruction = null } = {}) {
     const cartridge = await this.store.download(storeId);   // sha256-verified
-    const filename = cartridge.filename && /_agent\.py$/.test(cartridge.filename)
+    const filename = cartridge.filename && /^[A-Za-z0-9_]+_agent\.py$/.test(cartridge.filename)
       ? cartridge.filename
       : `${twinSlug(cartridge.id || storeId)}_agent.py`;
     return this.#hatchComposed({

@@ -1,6 +1,8 @@
+import hashlib
 import json
 import logging
 import os
+import re
 import time
 import requests
 from agents.basic_agent import BasicAgent
@@ -12,6 +14,8 @@ GITHUB_REPO = "RAPP-Agent-Repo"
 GITHUB_API_BASE = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}"
 MANIFEST_PATH = os.path.join(".local_storage", "installed_agents.json")
 CACHE_TTL = 300  # 5 minutes
+_SAFE_SLUG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+_SAFE_REPO_PATH = re.compile(r"^[A-Za-z0-9@_./-]+\.py$")
 
 
 def _github_headers():
@@ -193,6 +197,12 @@ class AgentLibraryManager(BasicAgent):
         file_path = agent_meta.get("_file")
         if not file_path:
             return f"❌ No file path in registry for '{agent_name}'."
+        if not _SAFE_REPO_PATH.match(file_path) or ".." in file_path.split("/"):
+            return f"❌ Refusing to install '{agent_name}': unsafe file path in registry."
+
+        slug = agent_name.split("/")[-1]
+        if not _SAFE_SLUG.match(slug):
+            return f"❌ Refusing to install '{agent_name}': unsafe agent name."
 
         # Download agent source via GitHub API
         url = f"{GITHUB_API_BASE}/contents/{file_path}"
@@ -200,8 +210,11 @@ class AgentLibraryManager(BasicAgent):
         resp.raise_for_status()
         source = resp.text
 
+        expected_sha = agent_meta.get("_sha256")
+        if expected_sha and hashlib.sha256(resp.content).hexdigest() != expected_sha:
+            return f"❌ Refusing to install '{agent_name}': downloaded file does not match its registry sha256."
+
         # Save to agents/ folder
-        slug = agent_name.split("/")[-1]
         filename = slug.replace("-", "_") + "_agent.py"
         dest = os.path.join("agents", filename)
 
