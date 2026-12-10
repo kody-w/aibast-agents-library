@@ -15,6 +15,20 @@ Write-Host ""
 
 # ── Helpers ─────────────────────────────────────────────────
 
+# Source overrides may only point at HTTPS GitHub locations, and a ref may not look like a git option.
+function Assert-TrustedSourceUrl([string]$Name, [string]$Value) {
+    $u = $null
+    if (-not [Uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$u) -or $u.Scheme -ne "https" -or $u.UserInfo -or
+        @("github.com", "raw.githubusercontent.com") -notcontains $u.Host.ToLowerInvariant()) {
+        throw "$Name must be an https://github.com or https://raw.githubusercontent.com URL, not '$Value'."
+    }
+}
+function Assert-SafeGitRef([string]$Name, [string]$Value) {
+    if ($Value -notmatch '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' -or $Value -match '\.\.') {
+        throw "$Name is not a valid branch or tag name: '$Value'."
+    }
+}
+
 function Find-Python {
     foreach ($cmd in @("python3.11", "python3.12", "python311", "python312")) {
         $fullPath = Get-Command $cmd -ErrorAction SilentlyContinue
@@ -114,6 +128,13 @@ if (-not (Test-Path $ProjectsDir)) { New-Item -ItemType Directory -Path $Project
 # fetches only that folder, not the whole library.
 $SourceRepoUrl = if ($env:COMMUNITY_RAPP_REPO_URL) { $env:COMMUNITY_RAPP_REPO_URL } else { "https://github.com/microsoft/aibast-agents-library.git" }
 $SourceRepoRef = if ($env:COMMUNITY_RAPP_REPO_REF) { $env:COMMUNITY_RAPP_REPO_REF } else { "main" }
+try {
+    Assert-TrustedSourceUrl "COMMUNITY_RAPP_REPO_URL" $SourceRepoUrl
+    Assert-SafeGitRef "COMMUNITY_RAPP_REPO_REF" $SourceRepoRef
+} catch {
+    Write-Host "[X] $($_.Exception.Message)" -ForegroundColor Red
+    exit 1
+}
 $SourceDir = Join-Path ([System.IO.Path]::GetTempPath()) ("community-rapp-" + [guid]::NewGuid().ToString("N"))
 
 Write-Host "Fetching the CommunityRAPP project template..." -ForegroundColor Yellow
@@ -158,8 +179,9 @@ $Manifest = Join-Path $ProjectsDir ".hatchery.json"
 if (Test-Path $Manifest) {
     try {
         $data = Get-Content $Manifest -Raw | ConvertFrom-Json
-        $maxPort = ($data.projects.PSObject.Properties | ForEach-Object { $_.Value.port } | Sort-Object | Select-Object -Last 1)
-        if ($maxPort -ge $Port) { $Port = $maxPort + 1 }
+        # Only whole-number ports are trusted: $Port is written into generated scripts and HTML below.
+        $maxPort = ($data.projects.PSObject.Properties | ForEach-Object { $n = 0; if ([int]::TryParse([string]$_.Value.port, [ref]$n) -and $n -gt 0 -and $n -lt 65535) { $n } } | Sort-Object | Select-Object -Last 1)
+        if ($maxPort -ge $Port) { $Port = [int]$maxPort + 1 }
     } catch {}
 }
 

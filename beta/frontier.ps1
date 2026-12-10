@@ -72,6 +72,22 @@ try {
             -TimeoutSec 60 `
             -UseBasicParsing
     }
+    # Integrity: the file must be the exact blob that the pinned commit's tree records for beta/install.cmd.
+    $expectedBlob = (
+        Invoke-WithRetry {
+            Invoke-RestMethod -Headers $headers -Uri "$api/contents/beta/install.cmd?ref=$commit" -TimeoutSec 20
+        }
+    ).sha
+    $bytes = [System.IO.File]::ReadAllBytes($installer)
+    $blobHeader = [System.Text.Encoding]::ASCII.GetBytes("blob $($bytes.Length)`0")
+    $sha1 = [System.Security.Cryptography.SHA1]::Create()
+    try {
+        $actualBlob = -join ($sha1.ComputeHash([byte[]]($blobHeader + $bytes)) | ForEach-Object { $_.ToString("x2") })
+    } finally { $sha1.Dispose() }
+    if (-not $expectedBlob -or $actualBlob -ne $expectedBlob.ToLowerInvariant()) {
+        throw "The downloaded Frontier installer does not match commit $commit."
+    }
+    Write-Host "Frontier installer verified (sha256 $((Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()))."
     & $installer
     if ($LASTEXITCODE -ne 0) {
         throw "Frontier installer exited with code $LASTEXITCODE."

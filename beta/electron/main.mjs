@@ -512,8 +512,35 @@ function instrumentRappUi(html) {
 
 const injectedFrames = new WeakSet();   // avoid re-injecting the same frame
 
+// Twins run on this device only. Their UI may be written only into a document
+// whose origin is exactly the twin's own loopback origin, never another site.
+function twinOrigin(twinUrl) {
+  try {
+    const u = new URL(String(twinUrl));
+    if (!["http:", "https:"].includes(u.protocol)) return null;
+    if (!["127.0.0.1", "localhost", "[::1]"].includes(u.hostname)) return null;
+    return u.origin;
+  } catch {
+    return null;
+  }
+}
+
+function isTwinDocument(documentUrl, twinUrl) {
+  const origin = twinOrigin(twinUrl);
+  if (!origin) return false;
+  try {
+    return new URL(String(documentUrl)).origin === origin;
+  } catch {
+    return false;
+  }
+}
+
 async function injectFrameUi(frame, twinId) {
   if (injectedFrames.has(frame)) return { ok: true, already: true };
+  const twin = twinManager.list().find((t) => t.id === twinId);
+  if (!twin || !isTwinDocument(frame.url, twin.url)) {
+    return { ok: false, reason: "frame is not this twin's own local page" };
+  }
   const raw = twinManager.uiHtml(twinId);
   if (!raw) return { ok: false, reason: "no custom UI" };
   const html = instrumentRappUi(raw);
@@ -536,6 +563,7 @@ async function injectTwinUi(twinId) {
 function popOutTwin(id) {
   const twin = twinManager.list().find((t) => t.id === id);
   if (!twin?.url) throw new Error(`No twin ${id}.`);
+  if (!twinOrigin(twin.url)) throw new Error(`Twin ${id} is not on this device.`);
   const win = new BrowserWindow({
     width: 400,
     height: 820,
@@ -548,7 +576,7 @@ function popOutTwin(id) {
   const raw = twinManager.uiHtml(id);
   const html = raw ? instrumentRappUi(raw) : null;
   win.webContents.on("did-finish-load", () => {
-    if (html) {
+    if (html && isTwinDocument(win.webContents.getURL(), twin.url)) {
       win.webContents.executeJavaScript(
         `(() => { const h = ${JSON.stringify(html)}; document.open(); document.write(h); document.close(); return true; })()`,
         true,

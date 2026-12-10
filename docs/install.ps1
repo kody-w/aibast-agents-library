@@ -28,6 +28,20 @@ $VENV_DIR = "$env:USERPROFILE\.brainstem\venv"
 $SKILL_URL = "https://microsoft.github.io/aibast-agents-library/skill.md"
 $NO_LAUNCH = $false
 
+# Source overrides may only point at HTTPS GitHub locations, and a ref may not look like a git option.
+function Assert-TrustedSourceUrl([string]$Name, [string]$Value) {
+    $u = $null
+    if (-not [Uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$u) -or $u.Scheme -ne "https" -or $u.UserInfo -or
+        @("github.com", "raw.githubusercontent.com") -notcontains $u.Host.ToLowerInvariant()) {
+        throw "$Name must be an https://github.com or https://raw.githubusercontent.com URL, not '$Value'."
+    }
+}
+function Assert-SafeGitRef([string]$Name, [string]$Value) {
+    if ($Value -notmatch '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' -or $Value -match '\.\.') {
+        throw "$Name is not a valid branch or tag name: '$Value'."
+    }
+}
+
 # Optional version pin: `--version vX.Y.Z` (also accepts a bare 0.6.14 or the release
 # tag form brainstem-v0.6.14). Parsed from the script arguments so a user can pin or
 # RC-test a specific release on Windows, e.g.
@@ -338,7 +352,9 @@ function Ensure-Pip {
     $prev = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        Invoke-WebRequest -Uri "https://bootstrap.pypa.io/get-pip.py" -OutFile $getPip -UseBasicParsing -TimeoutSec 120
+        # Pinned get-pip release (pypa/get-pip 26.3.1) and SHA-256, so the bytes are exactly the ones we tested.
+        Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pypa/get-pip/9edf34e63c97ae4e17aa160eee12e31269daa4b4/public/get-pip.py" -OutFile $getPip -UseBasicParsing -TimeoutSec 120
+        if ((Get-FileHash $getPip -Algorithm SHA256).Hash -ne "5E94C07A6EDD97B0253953E677990ADD4F01A9AE5A56EE3FF00FBFA17156985F") { throw "downloaded get-pip.py did not match its expected fingerprint" }
         & $py $getPip 2>&1 | ForEach-Object { Write-Host "$_" }
     } catch {
     } finally {
@@ -1526,6 +1542,9 @@ function Launch-Brainstem {
 
 function Main {
     Print-Banner
+    Assert-TrustedSourceUrl "BRAINSTEM_REPO_URL" $REPO_URL
+    Assert-SafeGitRef "BRAINSTEM_REPO_REF" $REPO_REF
+    Assert-TrustedSourceUrl "BRAINSTEM_VERSION_URL" $REMOTE_VERSION_URL
 
     if ($PIN_VERSION) {
         Write-Host "  Pinning to version: $PIN_VERSION" -ForegroundColor Cyan

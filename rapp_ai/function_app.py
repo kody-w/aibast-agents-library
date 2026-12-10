@@ -171,8 +171,15 @@ def _reset_agents_cache():
 # AGENT LOADING
 # =============================================================================
 
+_AGENT_MODULE_FILE = re.compile(r"^[A-Za-z0-9_]+\.py$")
+_AGENT_STORAGE_FILE = re.compile(r"^[A-Za-z0-9_]+_agent\.py$")
+_AGENT_NAME = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+
+
 def _load_single_agent_local(file: str) -> Result[BasicAgent, AgentLoadError]:
     """Load a single agent from local agents/ folder. Returns Result."""
+    if not _AGENT_MODULE_FILE.match(file):
+        return Failure(AgentLoadError(file, 'local', 'invalid_name', 'Agent file names may contain only letters, digits and underscores'))
     module_name = file[:-3]
     try:
         module = importlib.import_module(f'agents.{module_name}')
@@ -190,6 +197,8 @@ def _load_single_agent_local(file: str) -> Result[BasicAgent, AgentLoadError]:
 
 def _load_single_agent_azure(file_name: str, file_content: str) -> Result[BasicAgent, AgentLoadError]:
     """Load a single agent from Azure File Storage content. Returns Result."""
+    if not _AGENT_STORAGE_FILE.match(file_name or ""):
+        return Failure(AgentLoadError(file_name, 'azure', 'invalid_name', 'Agent file names must match <letters_digits_underscores>_agent.py'))
     temp_dir = "/tmp/agents"
     temp_file = f"{temp_dir}/{file_name}"
     module_name = file_name[:-3]
@@ -551,6 +560,8 @@ Revenue's up 12 percent and customers are happier - looking good for Q3.
 
         try:
             agent_parameters = safe_json_loads(json_data)
+            if not isinstance(agent_parameters, dict):
+                agent_parameters = {}
 
             sanitized_parameters = {}
             for key, value in agent_parameters.items():
@@ -898,7 +909,17 @@ def copilot_studio_trigger(req: func.HttpRequest) -> func.HttpResponse:
 
         agent_name = payload['agent']
         action = payload['action']
-        parameters = payload.get('parameters', {})
+        parameters = payload.get('parameters') or {}
+        if not isinstance(agent_name, str) or not _AGENT_NAME.match(agent_name) or not isinstance(action, str):
+            return func.HttpResponse(
+                json.dumps({"error": "'agent' and 'action' must be plain names"}),
+                status_code=400, mimetype="application/json", headers=cors_headers
+            )
+        if not isinstance(parameters, dict):
+            return func.HttpResponse(
+                json.dumps({"error": "'parameters' must be a JSON object"}),
+                status_code=400, mimetype="application/json", headers=cors_headers
+            )
         parameters['action'] = action
 
         agents = _get_cached_agents()

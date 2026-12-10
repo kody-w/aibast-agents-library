@@ -1,0 +1,26 @@
+# Reviewed CodeQL / S360 suppressions for this repository.
+#
+# Each entry is scoped to one query in one function of one file. Do not widen an
+# entry to a whole file or a whole query. Re-review an entry whenever the code it
+# names changes. The `sarif_filter` value is the advanced-security/filter-sarif
+# pattern that applies the same scope if a code-scanning workflow is added.
+
+suppressions:
+  - id: brainstem-agent-loader
+    path: rapp_brainstem/brainstem.py
+    function: _load_agent_from_file
+    anchor: "spec.loader.exec_module(mod)"
+    rules:
+      - py/code-injection          # S360 "Potential Code Injection" @ brainstem.py:1694, :1695
+    sarif_filter: "-rapp_brainstem/brainstem.py:py/code-injection"
+    status: by-design
+    justification: >
+      Loading and running `*_agent.py` files from the user's own AGENTS_PATH is the
+      Brainstem's purpose (see CLAUDE.md, "Agent system"). The path is not built from
+      request data: it comes from a glob of the local agents directory. Files reach that
+      directory only through the local user, or through POST /agents/import, which the
+      kernel guards with a loopback Host allowlist and a cross-origin/CSRF rejection
+      (`_reject_cross_origin_unsafe_request`) before any route runs. The file is
+      kernel code synced from the pinned Grail source (rapp/GRAIL-SPECIES.json); repository
+      rules forbid downstream edits to it, so any further change belongs upstream.
+    reviewed: 2026-12-10

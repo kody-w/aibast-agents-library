@@ -26,6 +26,20 @@ function Write-Warn    { param($Msg) Write-Host "  [!] " -ForegroundColor Yellow
 function Write-Err     { param($Msg) Write-Host "  [X] " -ForegroundColor Red -NoNewline; Write-Host $Msg; exit 1 }
 function Write-Step    { param($Msg) Write-Host ""; Write-Host "  > $Msg" -ForegroundColor Cyan }
 
+# Source overrides may only point at HTTPS GitHub locations, and a ref may not look like a git option.
+function Assert-TrustedSourceUrl([string]$Name, [string]$Value) {
+    $u = $null
+    if (-not [Uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$u) -or $u.Scheme -ne "https" -or $u.UserInfo -or
+        @("github.com", "raw.githubusercontent.com") -notcontains $u.Host.ToLowerInvariant()) {
+        throw "$Name must be an https://github.com or https://raw.githubusercontent.com URL, not '$Value'."
+    }
+}
+function Assert-SafeGitRef([string]$Name, [string]$Value) {
+    if ($Value -notmatch '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' -or $Value -match '\.\.') {
+        throw "$Name is not a valid branch or tag name: '$Value'."
+    }
+}
+
 function Prompt-User {
     param(
         [string]$Prompt,
@@ -669,6 +683,10 @@ function Show-Success {
 
 function Main {
     Show-Banner
+    try {
+        Assert-TrustedSourceUrl "RAPP_AI_REPO_URL" $RepoUrl
+        Assert-SafeGitRef "RAPP_AI_REPO_REF" $RepoRef
+    } catch { Write-Err $_.Exception.Message }
     Check-Prerequisites
     Install-CommunityRAPP
     Setup-Venv
