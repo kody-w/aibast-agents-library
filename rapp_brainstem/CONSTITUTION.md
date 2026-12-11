@@ -64,8 +64,8 @@ Microsoft downstream experience—Copilot Studio, Microsoft Foundry, Microsoft
 365 Copilot, Teams, Scout/Work IQ, or a custom Azure application—without
 rewriting the skill or changing the chat contract.
 
-The beta's product path is documented in
-[`beta/GOLDEN_PATH.md`](../beta/GOLDEN_PATH.md). The beta may enrich the
+A distribution's beta product path (where it has one) is documented in that
+repository's `beta/GOLDEN_PATH.md`. The beta may enrich the
 experience around the Brainstem, but it cannot replace or fork the kernel.
 
 ---
@@ -104,13 +104,10 @@ write, and share agents.
 
 The install experience is sacred:
 
-```bash
-curl -fsSL https://microsoft.github.io/aibast-agents-library/install.sh | bash
-```
-
-```powershell
-irm https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/install.ps1 | iex
-```
+| Distribution | macOS / Linux | Windows (PowerShell) |
+|---|---|---|
+| Grail (community) | `curl -fsSL https://kody-w.github.io/rapp-installer/install.sh \| bash` | `irm https://raw.githubusercontent.com/kody-w/rapp-installer/main/install.ps1 \| iex` |
+| AIBAST (business) | `curl -fsSL https://microsoft.github.io/aibast-agents-library/install.sh \| bash` | `irm https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/install.ps1 \| iex` |
 
 One command. Works on a fresh machine. Installs prerequisites, clones
 the repo, sets up the venv, authenticates, and launches.
