@@ -6,8 +6,6 @@
 
 Industry agent templates, the RAPP production methodology, and the RAPP Brainstem: a local frontier learning and rapid prototyping tool powered by GitHub Copilot. The Brainstem is where you learn the agent pattern and prove a prototype, not a product you ship; every skill built here is meant to graduate into GitHub Copilot, Copilot Studio, and Microsoft 365 Copilot. No provider API key or cloud setup is required for core chat beyond a GitHub account with Copilot access.
 
-**AI acceleration:** [aka.ms/ai-agents](https://aka.ms/ai-agents) to browse the library. Easy to learn, Easy to teach, Easy to share.
-
 [Production Guide](https://microsoft.github.io/aibast-agents-library/docs/rapp-guide.html) | [Microsoft AI Academy](academy.html) | [Agent Library](https://microsoft.github.io/aibast-agents-library/) | [Library Metrics](https://microsoft.github.io/aibast-agents-library/metrics.html) | [Brainstem API and configuration](rapp_brainstem/README.md)
 
 **Recommended: VS Code with GitHub Copilot.** Not required, but it's the best way to explore the AI frontier: Copilot installs the Brainstem, opens it in VS Code's browser and guides you through it. Paste the prompt in [docs/vscode-install-prompt.md](docs/vscode-install-prompt.md) into GitHub Copilot Chat in VS Code (agent mode), or copy it from the [installer page](https://microsoft.github.io/aibast-agents-library/docs/installer.html). Don't have VS Code? [Install it](https://code.visualstudio.com/) and [set up GitHub Copilot](https://code.visualstudio.com/docs/copilot/setup).
@@ -108,6 +106,10 @@ The files themselves live under [`agents/@aibast-agents-library/`](agents/@aibas
 [**Library metrics**](https://microsoft.github.io/aibast-agents-library/metrics.html) publishes AIBAST-only public downloads, every-file observations, per-agent rating Discussion upvotes, signed-in acquisition Discussion signals, workshop adoption, and opt-in achievement rollups. Each run also generates a shareable weekly/monthly PDF plus email-ready text under `reports/`. `scripts/build_metrics.py` builds the snapshot, and `scripts/build_impact_report.py` turns its dated history into the exportable impact report without converting unavailable coverage to zero. Visitor behavior on the published site (heatmaps, session recordings) comes from [Microsoft Clarity](https://clarity.microsoft.com/); the tag is stamped on every public page from `clarity.json` by `scripts/apply_clarity_tag.py` (setup in [docs/CLARITY.md](docs/CLARITY.md)).
 
 ---
+
+## A flight recorder for your AI
+
+The Brainstem records every turn. Under each answer the chat shows which agent ran and what it returned. When a turn goes wrong, your AI fixes that one agent file and asks again: the fix is live on the next message, with no restart. The conversation saves as a plain file, so the work can be picked up later. Your part is to hand your AI the `skill.md` and sign off at the end. Agents are plain Python and conversations are plain transcript files, so none of it is tied to one AI. See [why the Brainstem](https://microsoft.github.io/aibast-agents-library/why.html#recorder).
 
 ## The Stack: Brainstem → Azure → Copilot Studio
 
