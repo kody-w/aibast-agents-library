@@ -10,22 +10,22 @@ The brainstem runs on your machine, uses GitHub Copilot as the LLM, auto-discove
 
 ### One-liner (recommended)
 
-**macOS / Linux:**
-```bash
-curl -fsSL https://microsoft.github.io/aibast-agents-library/install.sh | bash
-```
+The same Brainstem ships in two distributions. They differ only in the built-in
+agent catalog and where Get Help goes (see `DISTRO-MATRIX.md`):
 
-**Windows (PowerShell):**
-```powershell
-irm https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/install.ps1 | iex
-```
+| Distribution | Catalog | macOS / Linux | Windows (PowerShell) |
+|---|---|---|---|
+| Grail (community) | `kody-w/RAR` | `curl -fsSL https://kody-w.github.io/rapp-installer/install.sh \| bash` | `irm https://raw.githubusercontent.com/kody-w/rapp-installer/main/install.ps1 \| iex` |
+| AIBAST (business and industry) | `microsoft/aibast-agents-library` | `curl -fsSL https://microsoft.github.io/aibast-agents-library/install.sh \| bash` | `irm https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/install.ps1 \| iex` |
 
 The installer handles Python 3.11, Git, cloning, pip deps, and the `brainstem` CLI command. Re-running the same one-liner auto-upgrades if a newer version is available.
 
 ### Manual
 
+Clone either distribution's repository:
+
 ```bash
-git clone https://github.com/microsoft/aibast-agents-library.git ~/.brainstem/src
+git clone https://github.com/kody-w/rapp-installer.git ~/.brainstem/src   # or microsoft/aibast-agents-library
 cd ~/.brainstem/src/rapp_brainstem
 pip3 install -r requirements.txt
 ```

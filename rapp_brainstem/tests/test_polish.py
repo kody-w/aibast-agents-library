@@ -32,10 +32,10 @@ def test_index_html_still_served():
 
 # ── RAR browser fetches the primary registry and protects shared dependencies ─
 
-def test_rar_fetch_uses_raw_github_before_mirror():
+def test_rar_fetch_falls_back_to_raw_github_without_recursion():
     index = open(os.path.join(bs._BASE_DIR, "index.html"), encoding="utf-8").read()
     helper = index[index.index("async function rarFetch"):index.index("let rarRegistry")]
-    assert "fetch(encodeURI(`${RAR_BASE}/${path}`))" in helper
+    assert "fetch(encodeURI(`https://raw.githubusercontent.com/${repo}/${revision}/${path}`))" in helper
     assert "await rarFetch(path)" not in helper
 
 
@@ -54,9 +54,11 @@ def test_rar_browser_uses_collision_safe_install_filename():
 
 def test_rar_browser_pins_and_verifies_catalog_agents():
     index = open(os.path.join(bs._BASE_DIR, "index.html"), encoding="utf-8").read()
-    registry = index[index.index("const RAR_REVISION"):index.index("async function copyDeviceCode")]
-    assert bs.RAR_REVISION in registry
-    assert "RAR/main" not in registry and "RAR@main" not in registry
+    registry = index[index.index("// ── RAR Registry Browser"):index.index("async function copyDeviceCode")]
+    # The pinned revision comes from the distro identity, never a branch.
+    assert "fetch(`${API}/distro`)" in registry
+    assert "if (!catalog.added) fd.append('source_revision', catalog.revision)" in registry
+    assert "/main" not in registry and "@main" not in registry
     assert "agent._sha256" in registry
     assert "crypto.subtle.digest('SHA-256'" in registry
     assert "actualDigest !== expectedDigest" in registry
@@ -159,6 +161,7 @@ def test_get_help_opens_privacy_scrubbed_public_draft_without_prompt_or_submissi
     assert "fullTranscript.slice(-16)" in helper
     assert "content: String(turn.content || '').slice(0, 2000)" in helper
     assert "prompt(" not in helper
+    assert "GitHub issue draft opened with privacy-scrubbed diagnostics" in helper
     assert "Help form opened with the details filled in (nothing private)" in helper
 
 
@@ -674,14 +677,33 @@ def test_soul_reloads_when_file_changes(tmp_path, monkeypatch):
     assert bs.load_soul() == "second soul with a different size"
 
 
-def test_chat_catalog_is_the_pinned_aibast_registry_served_by_jsdelivr_first():
+def test_catalog_is_pinned_and_served_by_jsdelivr_first():
     index = open(os.path.join(bs._BASE_DIR, "index.html"), encoding="utf-8").read()
-    browser = index[index.index("const RAR_REVISION"):index.index("let rarRegistry")]
-    assert f"const RAR_REVISION = '{bs.RAR_REVISION}';" in browser
-    assert "cdn.jsdelivr.net/gh/microsoft/aibast-agents-library@${RAR_CDN_COMMIT}" in browser
-    assert re.search(r"const RAR_CDN_COMMIT = '[0-9a-f]{40}';", browser)
-    assert "raw.githubusercontent.com/microsoft/aibast-agents-library/${RAR_REVISION}" in browser
-    assert "kody-w/RAR" not in browser
+    browser = index[index.index("// ── RAR Registry Browser"):index.index("let rarRegistry")]
+    assert "cdn.jsdelivr.net/gh/${repo}@${cdn_commit}/${cdnPath}" in browser
+    assert "raw.githubusercontent.com/${repo}/${revision}/${path}" in browser
     # jsDelivr is tried first (it counts downloads) and '@' scope folders are encoded for it.
-    assert browser.index("RAR_MIRROR}/${cdnPath}") < browser.index("RAR_BASE}/${path}")
+    assert browser.index("cdn.jsdelivr.net") < browser.index("raw.githubusercontent.com")
     assert "map(encodeURIComponent)" in browser
+    # No identity is baked into the UI; it all comes from GET /distro.
+    assert "kody-w" not in browser and "microsoft" not in browser
+
+
+def test_pasted_catalogs_are_pinned_and_still_digest_verified():
+    index = open(os.path.join(bs._BASE_DIR, "index.html"), encoding="utf-8").read()
+    registry = index[index.index("// ── RAR Registry Browser"):index.index("async function copyDeviceCode")]
+    send = index[index.index("async function sendMessage"):index.index("async function sendViaPost")]
+    # A pasted link adds a catalog only after it resolves to a commit with a registry.
+    assert "parseCatalogRef(text)" in send
+    assert "CATALOG_SHA_RE.test(c.revision)" in registry
+    assert "commits/${encodeURIComponent(ref.ref || 'HEAD')}" in registry
+    # Agents from every catalog go through the same digest check.
+    assert "rarFetch(path, catalog)" in registry
+    assert "actualDigest !== expectedDigest" in registry
+
+
+def test_agent_upload_stays_same_origin_and_refuses_redirects():
+    index = open(os.path.join(bs._BASE_DIR, "index.html"), encoding="utf-8").read()
+    upload = index[index.index("fetch(`${API}/agents/import`"):][:400]
+    assert "credentials: 'same-origin'" in upload
+    assert "redirect: 'error'" in upload

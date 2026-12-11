@@ -739,6 +739,12 @@
   .rar-group-chip:hover .rar-group-count { color: #8b949e; }
   .rar-group-chip.active .rar-group-count { color: rgba(255,255,255,0.7); }
   .rar-group:not(:empty) { margin-top: 8px; }
+  .rar-catalogs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+  .rar-catalog-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: #8b949e;
+    border: 1px solid #30363d; border-radius: 999px; padding: 2px 8px; }
+  .rar-catalog-chip button { background: none; border: none; color: inherit; cursor: pointer; padding: 0 0 0 2px; font-size: 12px; line-height: 1; }
+  .rar-catalog-chip button:hover { color: #f85149; }
+  .rar-source { font-size: 10px; color: #6e7681; margin-top: 2px; }
 
   /* ── Drag & Drop Overlay ── */
   #drop-overlay {
@@ -1099,13 +1105,15 @@
           RAR Agent Registry
         </h3>
         <div class="rar-search">
-          <input id="rar-search-input" type="text" placeholder="Search the RAR agent registry…"
+          <input id="rar-search-input" type="text" placeholder="Search the agent catalogs…"
                  oninput="rarSearch()" autocomplete="off" spellcheck="false">
         </div>
+        <div id="rar-catalogs" class="rar-catalogs"></div>
         <div id="rar-results" class="rar-results"></div>
         <div id="rar-featured" class="rar-featured"></div>
         <div style="font-size:10px; color:#8b949e; margin-top:12px; text-align:center;">
-          Add an agent here, then manage it from the Agents panel.
+          Add an agent here, then manage it from the Agents panel.<br>
+          To add another catalog, paste its GitHub link into the chat.
         </div>
       </div>
     </div>
@@ -1444,7 +1452,9 @@
     form.submit();
     form.remove();
     appendMsg('system',
-      'Help form opened with the details filled in (nothing private). Check it, then press Submit.'
+      DISTRO && DISTRO.help === 'form'
+        ? 'Help form opened with the details filled in (nothing private). Check it, then press Submit.'
+        : 'GitHub issue draft opened with privacy-scrubbed diagnostics. Review it before submitting.'
     );
   }
 
@@ -1737,9 +1747,14 @@
       formData.append('file', file);
       
       try {
+        // Same-origin only when served by the Brainstem (its server also rejects cross-site posts);
+        // never follow a redirect with executable code in the body.
         const res = await fetch(`${API}/agents/import`, {
           method: 'POST',
-          body: formData
+          body: formData,
+          mode: API ? 'cors' : 'same-origin',
+          credentials: 'same-origin',
+          redirect: 'error'
         });
         const data = await res.json();
         if (data.status === 'ok') {
@@ -1786,6 +1801,7 @@
     const open = p.classList.toggle('open');
     if (open) {
       loadRarRegistry();  // warm the cache so the first search is instant
+      renderCatalogChips();
       // A transient fetch failure shouldn't stick for the session — retry
       // the browse view whenever the panel reopens without a loaded registry.
       if (!rarRegistry) loadFeatured();
@@ -1877,30 +1893,42 @@
   }
 
   // ── RAR Registry Browser ──
-  // Search the AIBAST agent catalog and hot-load any of them into this
+  // Search this distro's agent catalog and hot-load any of them into this
   // brainstem by fetching the .py and POSTing it to /agents/import.
-  const RAR_REVISION = '20d8ec372f1b30d2b3a29061a1d38f74232c59cb';
-  // The jsDelivr CDN is tried first: it records per-file hits, which the
-  // library's metrics count as agent downloads. jsDelivr refuses repositories
-  // over 50 MB, so it serves RAR_CDN_COMMIT, the slim snapshot of RAR_REVISION
-  // (LICENSE, registry.json and agents/ only) built by tools/agents_cdn.py.
-  // Raw GitHub is the fallback when the CDN rate-limits or hiccups.
-  const RAR_CDN_COMMIT = 'bec11a113371359f6152c024f013c06d8a5538db';
-  const RAR_MIRROR = `https://cdn.jsdelivr.net/gh/microsoft/aibast-agents-library@${RAR_CDN_COMMIT}`;
-  const RAR_BASE = `https://raw.githubusercontent.com/microsoft/aibast-agents-library/${RAR_REVISION}`;
-  async function rarFetch(path) {
+  // The built-in catalog (repo + pinned commit) and the help destination come
+  // from the kernel's distro identity (GET /distro), so the same UI bytes serve
+  // the Grail and every downstream. People may add more catalogs by pasting a
+  // link into the chat; those live in this browser, pinned to a commit.
+  let DISTRO = null;
+  const escapeHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  let distroLoading = null;
+  function loadDistro() {
+    if (DISTRO) return Promise.resolve(DISTRO);
+    if (distroLoading) return distroLoading;
+    distroLoading = fetch(`${API}/distro`)
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(d => (DISTRO = d))
+      .finally(() => { distroLoading = null; });
+    return distroLoading;
+  }
+  async function rarFetch(path, catalog) {
+    const { repo, revision, cdn_commit } = catalog || (await loadDistro()).catalog;
+    // jsDelivr is tried first: it counts per-file hits (catalog download
+    // metrics) and serves cdn_commit, a slim snapshot of the same files when the
+    // catalog repo is over jsDelivr's 50 MB limit. It reads '@' as a version
+    // marker, so each path segment is encoded. Raw GitHub is the fallback.
     try {
-      // jsDelivr reads '@' as a version marker, so each path segment is encoded.
       const cdnPath = path.split('/').map(encodeURIComponent).join('/');
-      const r = await fetch(`${RAR_MIRROR}/${cdnPath}`);
+      const r = await fetch(`https://cdn.jsdelivr.net/gh/${repo}@${cdn_commit}/${cdnPath}`);
       if (r.ok) return r;
       throw new Error('HTTP ' + r.status);
     } catch (e) {
-      const r = await fetch(encodeURI(`${RAR_BASE}/${path}`));
+      const r = await fetch(encodeURI(`https://raw.githubusercontent.com/${repo}/${revision}/${path}`));
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r;
     }
   }
+  loadDistro().catch(() => {});
   let rarRegistry = null;     // cached agents array (lazy-loaded on first search)
   let rarLoading = null;      // in-flight promise, to dedupe concurrent loads
   let rarSearchTimer = null;
@@ -1922,13 +1950,121 @@
     return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
   }
 
+  // ── Added catalogs ──
+  // Any RAR-shaped repository (a registry.json at its root) can sit beside the
+  // built-in catalog. It is pinned to the commit resolved when it was added, and
+  // every agent installed from it is still SHA-256 verified against that pin.
+  const CATALOGS_KEY = 'brainstem.catalogs';
+  const CATALOG_REPO_RE = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
+  const CATALOG_SHA_RE = /^[0-9a-f]{40}$/;
+  function extraCatalogs() {
+    try {
+      const list = JSON.parse(safeGet(CATALOGS_KEY) || '[]');
+      return (Array.isArray(list) ? list : [])
+        .filter(c => c && CATALOG_REPO_RE.test(c.repo) && CATALOG_SHA_RE.test(c.revision))
+        .map(c => ({ repo: c.repo, revision: c.revision, cdn_commit: c.revision, added: true }));
+    } catch (e) { return []; }
+  }
+  function saveExtraCatalogs(list) {
+    safeSet(CATALOGS_KEY, JSON.stringify(list.map(c => ({ repo: c.repo, revision: c.revision }))));
+    rarRegistry = null;
+    renderCatalogChips();
+  }
+  async function activeCatalogs() {
+    return [(await loadDistro()).catalog, ...extraCatalogs()];
+  }
+  const shortCatalog = (c) => `${c.repo}@${c.revision.slice(0, 7)}`;
+
+  // A whole chat message that is a link to a GitHub repository (or its Pages
+  // site, raw registry.json or jsDelivr registry.json) is a catalog to add.
+  function parseCatalogRef(text) {
+    const t = text.trim();
+    if (/\s/.test(t)) return null;
+    let m;
+    if ((m = t.match(/^https?:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+?)(?:\.git)?(?:\/(?:tree|commit)\/([A-Za-z0-9._\/-]+?))?\/?$/)))
+      return { repo: `${m[1]}/${m[2]}`, ref: m[3] || null };
+    if ((m = t.match(/^https?:\/\/raw\.githubusercontent\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)\/registry\.json$/)))
+      return { repo: `${m[1]}/${m[2]}`, ref: m[3] };
+    if ((m = t.match(/^https?:\/\/cdn\.jsdelivr\.net\/gh\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)@([A-Za-z0-9._-]+)\/registry\.json$/)))
+      return { repo: `${m[1]}/${m[2]}`, ref: m[3] };
+    if ((m = t.match(/^https?:\/\/([A-Za-z0-9-]+)\.github\.io\/([A-Za-z0-9._-]+)(?:\/.*)?$/)))
+      return { repo: `${m[1]}/${m[2]}`, ref: null };
+    return null;
+  }
+
+  // Returns a status line for the chat, or null when the link is not a catalog
+  // (so the message goes to the model like any other).
+  async function addCatalogFromChat(ref) {
+    let revision = CATALOG_SHA_RE.test(ref.ref || '') ? ref.ref : null;
+    if (!revision) {
+      const r = await fetch(`https://api.github.com/repos/${ref.repo}/commits/${encodeURIComponent(ref.ref || 'HEAD')}`,
+                            { headers: { Accept: 'application/vnd.github.sha' } });
+      if (!r.ok) return null;
+      revision = (await r.text()).trim();
+      if (!CATALOG_SHA_RE.test(revision)) return null;
+    }
+    const catalog = { repo: ref.repo, revision, cdn_commit: revision };
+    let agents;
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${ref.repo}/${revision}/registry.json`);
+      if (!r.ok) return null;
+      const data = await r.json();
+      if (!Array.isArray(data.agents)) return null;
+      agents = data.agents.filter(isLoadableAgent);
+    } catch (e) { return null; }
+    const all = await activeCatalogs();
+    if (all.some(c => c.repo.toLowerCase() === catalog.repo.toLowerCase() && c.revision === revision)) {
+      return `${shortCatalog(catalog)} is already one of your catalogs.`;
+    }
+    if (!confirm(`Add the agent catalog ${catalog.repo}?\n\nIt is pinned to commit ${revision.slice(0, 12)} and lists ${agents.length} installable agents. Agents you install from it run as Python on your machine, so only add catalogs you trust.`)) {
+      return 'Catalog not added.';
+    }
+    // A newer pin of the same repository replaces the older one.
+    saveExtraCatalogs([...extraCatalogs().filter(c => c.repo.toLowerCase() !== catalog.repo.toLowerCase()), catalog]);
+    return `Added the catalog ${shortCatalog(catalog)} (${agents.length} agents). Open the library (book button, top right) to search it alongside your built-in catalog.`;
+  }
+
+  async function renderCatalogChips() {
+    const box = document.getElementById('rar-catalogs');
+    if (!box) return;
+    let builtin;
+    try { builtin = (await loadDistro()).catalog; } catch (e) { builtin = null; }
+    const extras = extraCatalogs();
+    box.innerHTML = '';
+    if (!extras.length) return;
+    const chip = (c, removable) => {
+      const n = document.createElement('span');
+      n.className = 'rar-catalog-chip';
+      n.title = `${c.repo} @ ${c.revision}`;
+      n.append(document.createTextNode(c.repo));
+      if (removable) {
+        const x = document.createElement('button');
+        x.textContent = '×';
+        x.title = `Remove ${c.repo}`;
+        x.onclick = () => {
+          saveExtraCatalogs(extraCatalogs().filter(e => e.repo !== c.repo));
+          document.getElementById('rar-results').innerHTML = '';
+          loadFeatured();
+        };
+        n.append(x);
+      }
+      return n;
+    };
+    if (builtin) box.append(chip(builtin, false));
+    for (const c of extras) box.append(chip(c, true));
+  }
+
   function loadRarRegistry() {
     if (rarRegistry) return Promise.resolve(rarRegistry);
     if (rarLoading) return rarLoading;
-    rarLoading = rarFetch('registry.json')
-      .then(r => r.json())
-      .then(data => {
-        rarRegistry = (Array.isArray(data.agents) ? data.agents : []).filter(isLoadableAgent);
+    rarLoading = activeCatalogs()
+      .then(catalogs => Promise.allSettled(catalogs.map(c =>
+        rarFetch('registry.json', c).then(r => r.json()).then(data =>
+          (Array.isArray(data.agents) ? data.agents : []).filter(isLoadableAgent)
+            .map(a => ({ ...a, _catalog: c }))))))
+      .then(results => {
+        if (!results.some(r => r.status === 'fulfilled')) throw new Error('no catalog reachable');
+        rarRegistry = results.flatMap(r => (r.status === 'fulfilled' ? r.value : []));
         return rarRegistry;
       })
       .finally(() => { rarLoading = null; });
@@ -1947,7 +2083,7 @@
     // Featured agents are the empty-state browse view — hide them once a search starts.
     if (featured) featured.style.display = q ? 'none' : '';
     if (!q) { results.innerHTML = ''; return; }
-    results.innerHTML = '<div class="rar-status">Searching the RAR registry…</div>';
+    results.innerHTML = '<div class="rar-status">Searching the agent catalogs…</div>';
     loadRarRegistry().then(agents => {
       // Bail if the query changed while the registry was downloading.
       if (document.getElementById('rar-search-input').value.trim().toLowerCase() !== q) return;
@@ -1963,7 +2099,7 @@
       }).slice(0, 40);
       renderRarResults(matches);
     }).catch(() => {
-      results.innerHTML = '<div class="rar-status" style="color:#f85149">Could not reach the RAR registry — check your connection.</div>';
+      results.innerHTML = '<div class="rar-status" style="color:#f85149">Could not reach the agent catalogs — check your connection.</div>';
     });
   }
 
@@ -1973,8 +2109,8 @@
     const label = document.createElement('div');
     label.className = 'rar-section-label';
     label.textContent = matches.length
-      ? `RAR registry — ${matches.length} match${matches.length === 1 ? '' : 'es'}`
-      : 'RAR registry';
+      ? `Agent catalogs — ${matches.length} match${matches.length === 1 ? '' : 'es'}`
+      : 'Agent catalogs';
     results.appendChild(label);
     if (!matches.length) {
       const none = document.createElement('div');
@@ -2001,6 +2137,12 @@
     desc.textContent = a.description || '';
     meta.appendChild(name);
     if (desc.textContent) meta.appendChild(desc);
+    if (a._catalog && a._catalog.added) {
+      const src = document.createElement('div');
+      src.className = 'rar-source';
+      src.textContent = `from ${a._catalog.repo}`;
+      meta.appendChild(src);
+    }
 
     const btn = document.createElement('button');
     btn.className = 'rar-add-btn';
@@ -2137,7 +2279,8 @@
       alert('This registry entry has no valid SHA-256 digest and cannot be installed.');
       return;
     }
-    if (!confirm(`Install ${filename}?\n\nThis executes Python code on your machine. The source is pinned to RAR commit ${RAR_REVISION.slice(0, 12)} and its SHA-256 will be verified before installation.`)) {
+    const catalog = agent._catalog || (await loadDistro()).catalog;
+    if (!confirm(`Install ${filename}?\n\nThis executes Python code on your machine. The source is pinned to ${catalog.repo} commit ${catalog.revision.slice(0, 12)} and its SHA-256 will be verified before installation.`)) {
       return;
     }
     const orig = btn.textContent;
@@ -2145,7 +2288,7 @@
     btn.textContent = 'Adding…';
     try {
       // encodeURI preserves '/' and '@' (used in scope dirs) while escaping spaces.
-      const r = await rarFetch(path);
+      const r = await rarFetch(path, catalog);
       if (!r.ok) throw new Error('download failed (HTTP ' + r.status + ')');
       const bytes = await r.arrayBuffer();
       const actualDigest = await sha256Hex(bytes);
@@ -2155,7 +2298,9 @@
       const fd = new FormData();
       fd.append('file', new Blob([bytes], { type: 'text/x-python' }), filename);
       fd.append('sha256', expectedDigest);
-      fd.append('source_revision', RAR_REVISION);
+      // The kernel trusts its built-in pin by revision; an added catalog is
+      // trusted by the person who added it, and the digest still has to match.
+      if (!catalog.added) fd.append('source_revision', catalog.revision);
       const res = await fetch(`${API}/agents/import`, { method: 'POST', body: fd });
       const data = await res.json();
       if (data.status === 'ok') {
@@ -2607,6 +2752,20 @@
   async function sendMessage() {
     const text = input.value.trim();
     if (!text) return;
+
+    // Pasting a catalog link adds that catalog instead of chatting about it.
+    const catalogRef = starterPayloadOverride == null ? parseCatalogRef(text) : null;
+    if (catalogRef) {
+      let note = null;
+      try { note = await addCatalogFromChat(catalogRef); } catch (e) { note = null; }
+      if (note) {
+        input.value = '';
+        input.style.height = 'auto';
+        appendMsg('user', text);
+        appendMsg('system', note);
+        return;
+      }
+    }
 
     const inFlightTurns = new Set();
     for (const pending of activeRequests.values()) {
@@ -4119,17 +4278,34 @@
         },
         {
           id: 'registry',
-          html: `<h3>There's a whole library.</h3>
-            <p>You traded one agent by hand. There's also the AIBAST agent library — dozens of proven agents, one click each. Grab one you can use today: <strong>an agent that preps you for meetings</strong>.</p>`,
-          hint: `Click the <strong>book button</strong> (top right), search <em>meeting prep</em>, and click <strong>Add</strong> on <strong>Meeting Prep</strong>.`,
+          // Catalog-neutral: the active catalog may flag a starter agent
+          // ("starter": true or a "starter" tag); otherwise any agent will do.
+          get _starter() {
+            return (rarRegistry || []).find(a => a.starter === true || (a.tags || []).includes('starter')) || null;
+          },
+          get html() {
+            const repo = (DISTRO && DISTRO.catalog && DISTRO.catalog.repo) || 'the agent catalog';
+            return `<h3>There's a whole library.</h3>
+            <p>You traded one agent by hand. <strong>${escapeHtml(repo)}</strong> has many more, one click each, and every file is verified before it lands.</p>`;
+          },
+          get hint() {
+            const s = this._starter;
+            return s
+              ? `Click the <strong>book button</strong> (top right), search <em>${escapeHtml(s.display_name || s.name)}</em>, and click <strong>Add</strong>.`
+              : `Click the <strong>book button</strong> (top right), search for something you do every week, and click <strong>Add</strong> on an agent that fits.`;
+          },
           target: () => { const p = $('#registry-panel'); return (p && p.classList.contains('open')) ? p : $('#registry-btn'); },
-          cursorTarget: () => [...document.querySelectorAll('.rar-item')]
-            .find(i => /meeting.?prep/i.test(i.textContent))?.querySelector('.rar-add-btn')
-            || (!$('#registry-panel')?.classList.contains('open') ? $('#registry-btn') : $('#rar-search-input')),
+          cursorTarget: function () {
+            const s = this._starter;
+            const items = [...document.querySelectorAll('.rar-item')];
+            const item = s ? items.find(i => i.querySelector('.rar-add-btn')?.title === s._file) : items[0];
+            return item?.querySelector('.rar-add-btn')
+              || (!$('#registry-panel')?.classList.contains('open') ? $('#registry-btn') : $('#rar-search-input'));
+          },
           rpanel: true, wait: 'installed', skippable: true, skipTo: 'end',
-          onEnter: async function () { this._baseline = await agentFiles(); },
+          onEnter: async function () { loadDistro().then(loadRarRegistry).catch(() => {}); this._baseline = await agentFiles(); },
           reactHtml: `<h3>Installed. Live.</h3>
-            <p>Ask it to prep you for your next customer meeting. And this brainstem also ships with an agent whose whole job is to <strong>build other agents</strong> from plain language. Which means…</p>`
+            <p>Ask it to do its job. And this brainstem already has an agent whose whole job is to <strong>build other agents</strong> from plain language. Which means…</p>`
         },
         {
           id: 'create',

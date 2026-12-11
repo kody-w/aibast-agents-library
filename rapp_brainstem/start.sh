@@ -4,6 +4,15 @@ cd "$(dirname "$0")"
 
 BRAINSTEM_HOME="$HOME/.brainstem"
 VENV_PYTHON="$BRAINSTEM_HOME/venv/bin/python"
+# The installer lives on the home repository's Pages site: distro.json "repo"
+# (a top-level key, two-space indent), or the Grail when there is no file.
+BRAINSTEM_REPO="kody-w/rapp-installer"
+if [ -f distro.json ]; then
+    distro_repo=$(sed -n 's/^  "repo":[[:space:]]*"\([A-Za-z0-9-]*\/[A-Za-z0-9._-]*\)".*/\1/p' distro.json | head -n 1)
+    [ -n "$distro_repo" ] && BRAINSTEM_REPO="$distro_repo"
+fi
+repo_owner=$(printf '%s' "${BRAINSTEM_REPO%%/*}" | tr '[:upper:]' '[:lower:]')
+INSTALL_URL="https://${repo_owner}.github.io/${BRAINSTEM_REPO#*/}/install.sh"
 
 python_supported() {
     "$1" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1
@@ -22,11 +31,11 @@ if [ ! -x "$VENV_PYTHON" ]; then
     done
     if [ -z "$PYTHON_CMD" ]; then
         echo "ERROR: Python 3.11+ not found. Install it from https://python.org, or run the installer:"
-        echo "  curl -fsSL https://microsoft.github.io/aibast-agents-library/install.sh | bash"
+        echo "  curl -fsSL $INSTALL_URL | bash"
         exit 1
     fi
     "$PYTHON_CMD" -m venv "$BRAINSTEM_HOME/venv" 2>/dev/null || {
-        echo "Failed to create venv — run the installer: curl -fsSL https://microsoft.github.io/aibast-agents-library/install.sh | bash"
+        echo "Failed to create venv — run the installer: curl -fsSL $INSTALL_URL | bash"
         exit 1
     }
 fi
