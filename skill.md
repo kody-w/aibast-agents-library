@@ -192,11 +192,12 @@ Tell the user:
 > - GitHub Copilot powers the AI -- no API keys, no monthly bills
 > - Agents auto-discovered from the `agents/` folder
 > - Soul file (`soul.md`) defines the personality
+> - A record of every turn: under each answer the chat shows which agent ran
 >
-> **Try these next:**
-> - Edit `~/.brainstem/src/rapp_brainstem/soul.md` to change the personality
-> - Look at `agents/hello_agent.py` as a template for your own agents
-> - Open the Sources panel in the chat UI to connect remote agent repos
+> **Ask me for any of these next. I do the work, you sign off at the end:**
+> - "Build an agent for <a job you do>"
+> - "Change its personality to <how you want it to sound>"
+> - "Bring <a solution> from the library"
 >
 > **When you're ready to give this a cloud body, say "deploy to Azure" and I'll walk you through Tier 2.**
 
@@ -212,6 +213,22 @@ cat > ~/.config/brainstem/state.json << 'STATE'
 }
 STATE
 ```
+
+### Step 5b: Check your own work before the person does
+
+Whenever you build or change an agent for the user, do this yourself. Do not ask the user to test anything until the last line.
+
+1. Write three real questions the agent should answer, in the user's own kind of words.
+2. Ask each question three times through the chat door:
+   ```bash
+   curl -s -X POST http://localhost:7071/chat -H "Content-Type: application/json" -d '{"user_input": "<the question>"}'
+   ```
+3. In each reply, read `agent_logs`. A try passes only if the right agent's name is there and `response` holds the right answer. An answer that is right when no agent ran is a fail.
+4. If any try fails, change the agent's description, parameters or code and go back to 2. The Brainstem reads agent files again on every message, so there is nothing to restart.
+5. Keep going until every try passes. Do not show the user a failing score, a failing report or a half-working agent, and do not ask them questions about it. Only if you have made no progress for ten rounds, say in one plain line what still fails.
+6. When all nine tries pass, tell the user the score in one line (for example "9 of 9 tries passed"), then ask them to try it once in the chat and say whether it is right. That sign-off is the only test the user does.
+
+Only replay questions whose agent reads or calculates. Never repeat a question that sends, pays for or deletes something.
 
 **Do not proceed to Tier 2 unless the user asks.**
 
