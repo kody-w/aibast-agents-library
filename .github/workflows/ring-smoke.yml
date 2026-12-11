@@ -47,14 +47,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out the ring branch (expected tree and species tools)
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ring_branch || github.event.repository.default_branch }}
           fetch-depth: 1
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
 
@@ -164,6 +164,12 @@ jobs:
       - name: Open, update, or close the incident issue
         run: |
           set -euo pipefail
+          # A skipped smoke (the triggering Pages deploy did not succeed, or the
+          # run was cancelled) says nothing about the published one-liner.
+          if [ "$SMOKE_RESULT" = "skipped" ] || [ "$SMOKE_RESULT" = "cancelled" ]; then
+            echo "smoke $SMOKE_RESULT; leaving incidents unchanged"
+            exit 0
+          fi
           title="Incident: public one-liner smoke failing on $RING_BRANCH"
           existing="$(gh issue list -R "$GITHUB_REPOSITORY" --state open --label incident --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
           if [ "$SMOKE_RESULT" = "success" ]; then

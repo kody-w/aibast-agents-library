@@ -32,11 +32,11 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
 
@@ -482,7 +482,7 @@ jobs:
           PY
 
       - name: Upload shareable impact report
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: aibast-impact-report
           path: |
@@ -514,5 +514,20 @@ jobs:
             echo "No metrics change"
           else
             git commit -m "chore: metrics snapshot $(date -u +%Y-%m-%d)"
-            git push
+            # Another push (a merge, or a sibling workflow's dispatch) can land
+            # while this run is in flight; a plain push then fails with
+            # "fetch first". Rebase onto the branch and retry. On the snapshot
+            # files, the run that finishes last carries the newer read, so the
+            # replayed commit (-X theirs) wins any overlap.
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              git rebase -X theirs "origin/$GITHUB_REF_NAME"
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
+                pushed=true
+                break
+              fi
+              echo "Snapshot push attempt $attempt failed; retrying"
+            done
+            test "$pushed" = true
           fi
