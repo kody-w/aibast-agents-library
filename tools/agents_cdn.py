@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import json
 import re
 import subprocess
 import sys
@@ -29,12 +30,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHAT_PAGE = ROOT / "rapp_brainstem" / "index.html"
+DISTRO = ROOT / "rapp_brainstem" / "distro.json"
 SNAPSHOT_PATHS = ("LICENSE", "registry.json", "agents")
 SIZE_LIMIT = 40 * 1000 * 1000  # stay well under jsDelivr's 50 MB package limit
 TAG_PREFIX = "agents-cdn-"
 IDENTITY = ("AIBAST agents CDN", "41898282+github-actions[bot]@users.noreply.github.com")
-_REVISION = re.compile(r"^\s*const RAR_REVISION = '([0-9a-f]{40})';$", re.M)
-_CDN_COMMIT = re.compile(r"^\s*const RAR_CDN_COMMIT = '([0-9a-f]{40})';$", re.M)
+_SHA = re.compile(r"[0-9a-f]{40}")
 
 
 class SnapshotError(RuntimeError):
@@ -83,12 +84,17 @@ def snapshot_commit(rev: str, cwd: Path = ROOT, size_limit: int = SIZE_LIMIT) ->
     return git("commit-tree", tree, "-m", f"Agents CDN snapshot of {rev}", cwd=cwd, env=env).strip()
 
 
-def chat_pins(page: Path = CHAT_PAGE) -> tuple[str, str]:
-    text = page.read_text(encoding="utf-8")
-    revision, cdn = _REVISION.search(text), _CDN_COMMIT.search(text)
-    if not revision or not cdn:
-        raise SnapshotError(f"{page} must declare RAR_REVISION and RAR_CDN_COMMIT")
-    return revision.group(1), cdn.group(1)
+def chat_pins(distro: Path = DISTRO) -> tuple[str, str]:
+    """The chat's catalog pin: registry commit and its jsDelivr snapshot."""
+    try:
+        catalog = json.loads(distro.read_text(encoding="utf-8"))["catalog"]
+        revision, cdn = catalog["revision"], catalog["cdn_commit"]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise SnapshotError(f"{distro} must declare catalog.revision and catalog.cdn_commit") from error
+    if not (isinstance(revision, str) and _SHA.fullmatch(revision)
+            and isinstance(cdn, str) and _SHA.fullmatch(cdn)):
+        raise SnapshotError(f"{distro} catalog pins must be 40-character commit SHAs")
+    return revision, cdn
 
 
 def jsdelivr_url(owner: str, repo: str, commit: str, path: str) -> str:
@@ -140,8 +146,8 @@ def main(argv: list[str] | None = None) -> int:
             built = snapshot_commit(revision)
             if built != cdn:
                 raise SnapshotError(
-                    f"RAR_CDN_COMMIT is {cdn} but the snapshot of {revision} is {built}; "
-                    f"set RAR_CDN_COMMIT = '{built}'"
+                    f"distro.json catalog.cdn_commit is {cdn} but the snapshot of {revision} is {built}; "
+                    f"set \"cdn_commit\": \"{built}\""
                 )
             print(f"chat pin {revision[:12]} -> snapshot {cdn[:12]}")
         elif args.command == "publish":

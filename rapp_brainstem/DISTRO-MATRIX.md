@@ -14,8 +14,34 @@ the defaults in `brainstem.py`. Any other difference counts as **drift**, and
 `tests/distro_parity.py` fails when it finds an unlisted one:
 
 ```bash
-python rapp_brainstem/tests/distro_parity.py <grail-checkout> <aibast-checkout>
+# Report drift (target must also know every source soul hash)
+python rapp_brainstem/tests/distro_parity.py check <source-checkout> <target-checkout>
+# Copy the source kernel into the target; identity and listed drift are kept
+python rapp_brainstem/tests/distro_parity.py sync <source-checkout> <target-checkout>
 ```
+
+The tool covers `rapp_brainstem/` (only files git tracks or would track, so
+runtime state such as `.brainstem_book.json` is never compared) and the shared
+root generator `tests/gen_soul_hashes.sh`.
+
+## Keeping the distros in sync
+
+`.github/workflows/kernel-sync.yml` is the same file in both repositories and
+runs daily (or on demand). It compares this repository's `rapp_brainstem/VERSION`
+with the other distro's `main`:
+
+| Other distro is | Action |
+|---|---|
+| newer | `sync` its kernel here, refresh `rapp/GRAIL-SPECIES.json` and the `KERNEL-DRIFT.md` pin (AIBAST), run the kernel tests and open a `kernel-sync/<version>-<sha>` pull request. A person merges it. |
+| same version | `check`; unlisted drift fails the run. |
+| older | Nothing; the other repository pulls from this one. |
+
+So a change is made once, in either repository, with a `VERSION` bump. The
+other side gets a pull request the next day. In AIBAST the workflow runs on the
+staging fork and targets `staging`, so the Microsoft repository still changes
+only through the normal promotion. Pull requests opened with the default
+workflow token do not start other workflows; add a `SYNC_TOKEN` secret if the
+target's checks must run on them automatically.
 
 Classes:
 
@@ -33,7 +59,7 @@ Classes:
 | `VERSION` | aligned | 0.6.16 | 0.6.17 | 0.6.18 in both. |
 | `index.html` | aligned | raw catalog, kody-w | CDN catalog, AIBAST | Same file in both. It reads the catalog from `/distro`, fetches CDN-first with raw fallback, and adopts AIBAST's prompt prefill, plain labels and safe VS Code link. |
 | `start.sh` | aligned | kody-w URL | AIBAST URL | Install URL read from `distro.json`. |
-| `start.ps1` | aligned | no BOM | BOM | ASCII-only, so the BOM was dropped. |
+| `start.ps1` | aligned | no BOM | BOM | Both keep the UTF-8 BOM, which Windows PowerShell 5.1 needs; a test guards it. |
 | `tests/` | aligned | 0.6.16 suite | fixes + model tests | Union; `test_distro.py` covers both modes. |
 | `tests/soul_defaults.sha256` | aligned | own hashes | own hashes | Append-only union of both distros. |
 | `distro.json` schema | aligned | — | — | `name`, `repo`, `support` (issues, optional form) and `catalog`. The installer link is derived from `repo` (`https://<owner>.github.io/<repo>/install.sh`). `tour_pick` and `install_url` were removed. |

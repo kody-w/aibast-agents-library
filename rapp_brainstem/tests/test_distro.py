@@ -160,3 +160,43 @@ def test_help_form_link_trims_huge_diagnostics_to_fit(monkeypatch):
     url = bs._help_form_url(alias="someone", pasted="p", error_text="E" * 20000, notes="N" * 20000)
     assert len(url) <= bs.HELP_FORM_URL_BUDGET
     assert "trimmed" in url
+
+
+def _tree(root, files):
+    for rel, text in files.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    return str(root)
+
+
+def test_sync_carries_the_kernel_but_keeps_identity_and_every_soul(tmp_path):
+    import distro_parity as dp
+    h = lambda c: c * 64
+    src = _tree(tmp_path / "grail", {
+        "rapp_brainstem/brainstem.py": "new kernel",
+        "rapp_brainstem/tests/soul_defaults.sha256": f"# header\n{h('a')}  # grail\n",
+        "tests/gen_soul_hashes.sh": "gen",
+    })
+    dst = _tree(tmp_path / "downstream", {
+        "rapp_brainstem/brainstem.py": "old kernel",
+        "rapp_brainstem/stale_agent.py": "removed upstream",
+        "rapp_brainstem/distro.json": "{}",
+        "rapp_brainstem/tests/soul_defaults.sha256": f"# header\n{h('b')}  # downstream\n",
+        "tests/gen_soul_hashes.sh": "gen",
+    })
+    assert dp.check(src, dst)
+    assert dp.sync(src, dst)
+    assert dp.check(src, dst) == []
+    assert (tmp_path / "downstream/rapp_brainstem/brainstem.py").read_text() == "new kernel"
+    assert not (tmp_path / "downstream/rapp_brainstem/stale_agent.py").exists()
+    assert (tmp_path / "downstream/rapp_brainstem/distro.json").read_text() == "{}"
+    manifest = (tmp_path / "downstream/rapp_brainstem/tests/soul_defaults.sha256").read_text()
+    assert h("a") in manifest and h("b") in manifest
+
+
+def test_start_ps1_keeps_its_byte_order_mark():
+    # Windows PowerShell 5.1 reads a BOM-less script as the ANSI code page.
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "start.ps1")
+    with open(path, "rb") as f:
+        assert f.read(3) == b"\xef\xbb\xbf"

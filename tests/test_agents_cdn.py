@@ -1,3 +1,4 @@
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -64,8 +65,10 @@ def test_chat_pins_its_revision_and_snapshot():
     assert re.fullmatch(r"[0-9a-f]{40}", revision)
     assert re.fullmatch(r"[0-9a-f]{40}", cdn)
     assert revision != cdn
+    distro = json.loads(agents_cdn.DISTRO.read_text(encoding="utf-8"))
+    assert distro["catalog"]["repo"] == "microsoft/aibast-agents-library"
     page = agents_cdn.CHAT_PAGE.read_text(encoding="utf-8")
-    assert "cdn.jsdelivr.net/gh/microsoft/aibast-agents-library@${RAR_CDN_COMMIT}" in page
+    assert "cdn.jsdelivr.net/gh/${repo}@${cdn_commit}/" in page
 
 
 def test_chat_snapshot_pin_matches_its_revision_when_history_is_present():

@@ -3,8 +3,8 @@
 # gen_soul_hashes.sh — regenerate rapp_brainstem/tests/soul_defaults.sha256
 #
 # Walks the full git history of rapp_brainstem/soul.md and records the NORMALIZED
-# SHA-256 (see rapp_brainstem/tests/soul_hash.py) of every default soul the project
-# has ever shipped, plus the current working-tree default. install.sh / install.ps1
+# SHA-256 (see rapp_brainstem/soul_hash.py) of every default soul the project has
+# ever shipped, plus the current working-tree default. install.sh / install.ps1
 # consult this manifest on upgrade: if an installed soul.md normalizes to one of
 # these hashes it is an unmodified historical default and is safe to refresh; any
 # other soul is a user customization and is preserved untouched.
@@ -25,29 +25,44 @@ PY="${PYTHON:-python3}"
 
 cd "$REPO_ROOT"
 
-hash_stream() { "$PY" "$HASHER" -; }
+hash_stream() { "$PY" "$HASHER" -; }   # reads a soul on stdin, prints its normalized sha256
 
 rows="$(mktemp)"
 trap 'rm -f "$rows"' EXIT
 
-emit() { printf '%s\t%s\n' "$1" "$2" >> "$rows"; }
+emit() { printf '%s\t%s\n' "$1" "$2" >> "$rows"; }   # <hash> <provenance>
 
-while IFS= read -r commit; do
-    [ -n "$commit" ] || continue
+# Every commit that ever touched the soul (--follow crosses any future renames).
+while IFS= read -r c; do
+    [ -n "$c" ] || continue
+    # Resolve the soul's path as of this commit (rename-safe), then hash that blob.
     path="$SOUL_REL"
-    if ! git cat-file -e "$commit:$path" 2>/dev/null; then
-        path="$(git ls-tree -r --name-only "$commit" | grep -E '(^|/)soul\.md$' | grep -m1 rapp_brainstem || true)"
+    if ! git cat-file -e "$c:$path" 2>/dev/null; then
+        path="$(git ls-tree -r --name-only "$c" | grep -E '(^|/)soul\.md$' | grep -m1 rapp_brainstem || true)"
     fi
     [ -n "$path" ] || continue
-    hash="$(git show "$commit:$path" 2>/dev/null | hash_stream || true)"
-    [ -n "$hash" ] || continue
-    emit "$hash" "$(git log -1 --format='%h %s' "$commit")"
+    h="$(git show "$c:$path" 2>/dev/null | hash_stream || true)"
+    [ -n "$h" ] || continue
+    emit "$h" "$(git log -1 --format='%h %s' "$c")"
 done < <(git log --follow --format='%H' -- "$SOUL_REL")
 
+# The current working-tree default (what THIS checkout ships / just shipped) — always
+# recorded even if it is uncommitted, so the shipped soul is guaranteed present.
 if [ -f "$REPO_ROOT/$SOUL_REL" ]; then
     emit "$(hash_stream < "$REPO_ROOT/$SOUL_REL")" "current working tree ($SOUL_REL)"
 fi
 
+# Keep every hash already in the manifest. The Grail and its downstreams share one
+# kernel and one manifest, so a default soul shipped by any distro stays a known
+# default here even though this checkout's history never contained it.
+if [ -f "$OUT" ]; then
+    grep -E '^[0-9a-f]{64}' "$OUT" | while IFS= read -r line; do
+        emit "${line%%  *}" "$(printf '%s' "$line" | sed -E 's/^[0-9a-f]{64}  # //')"
+    done
+fi
+
+# Write the manifest: documented header, then one line per UNIQUE hash with the
+# newest commit that produced it as an inline provenance comment.
 {
     echo "# soul_defaults.sha256 — normalized SHA-256 of every default soul.md ever shipped."
     echo "#"
