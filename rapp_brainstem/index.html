@@ -1747,9 +1747,14 @@
       formData.append('file', file);
       
       try {
+        // Same-origin only when served by the Brainstem (its server also rejects cross-site posts);
+        // never follow a redirect with executable code in the body.
         const res = await fetch(`${API}/agents/import`, {
           method: 'POST',
-          body: formData
+          body: formData,
+          mode: API ? 'cors' : 'same-origin',
+          credentials: 'same-origin',
+          redirect: 'error'
         });
         const data = await res.json();
         if (data.status === 'ok') {

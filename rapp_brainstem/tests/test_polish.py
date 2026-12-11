@@ -700,3 +700,10 @@ def test_pasted_catalogs_are_pinned_and_still_digest_verified():
     # Agents from every catalog go through the same digest check.
     assert "rarFetch(path, catalog)" in registry
     assert "actualDigest !== expectedDigest" in registry
+
+
+def test_agent_upload_stays_same_origin_and_refuses_redirects():
+    index = open(os.path.join(bs._BASE_DIR, "index.html"), encoding="utf-8").read()
+    upload = index[index.index("fetch(`${API}/agents/import`"):][:400]
+    assert "credentials: 'same-origin'" in upload
+    assert "redirect: 'error'" in upload

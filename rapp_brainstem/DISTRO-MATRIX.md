@@ -66,7 +66,7 @@ Classes:
 | Tour "grab an agent" step | aligned | learn_new | Meeting Prep | Same for both distros. It suggests the active catalog's `starter` agent (`"starter": true` or a `starter` tag), otherwise any agent. |
 | `soul.md` | aligned | kody-w install lines | AIBAST lines + repair line | One soul. Links use `{{BRAINSTEM_REPO}}`, which the kernel fills from the distro. The Brain Surgeon repair line is adopted. |
 | `README.md`, `CONSTITUTION.md` | aligned | 0.6.16 | + Learn/Teach/Keep, Article IX | One text in both. Adopts AIBAST's doctrine and "One Grail Kernel" article, and lists both distros' install lines. |
-| `agents/rar_rapp_learn_new_agent.py`, `tests/test_learn_new_agent.py` | aligned | fetched from RAR in tour | bundled v2.1.0 | Bundled in both (same v2.1.0 bytes) because the teach loop needs it on first run. Follow-up: publish these bytes to kody-w/RAR so the bundle is catalog-pinned. |
+| `agents/rar_rapp_learn_new_agent.py`, `tests/test_learn_new_agent.py` | aligned | fetched from RAR in tour | bundled v2.1.0 | Bundled in both (same v2.1.1 bytes: v2.1.0 plus the S360 code-injection fix for generated swarms) because the teach loop needs it on first run. Follow-up: publish these bytes to kody-w/RAR so the bundle is catalog-pinned. |
 | `tui.py` | drift | absent | installer fallback TUI | Belongs to the installer, not the kernel. Moves beside `install.sh` when the installers merge. |
 
 ## Repository root
