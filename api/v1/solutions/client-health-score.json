@@ -152,7 +152,7 @@
   "get": {
     "instructions": {
       "path": "solutions/client-health-score/SKILL.md",
-      "sha256": "d4447d9ddeba643d111db3ec296f585fc45d453e0d80641ab1756f5438e9d75e"
+      "sha256": "2df77d69f6916c4b9915adc3ca5e4733ba9fba1c97e02a62e71912233a682f3b"
     },
     "prompt": "Get {pages}solutions/client-health-score/SKILL.md and do it.",
     "package": {

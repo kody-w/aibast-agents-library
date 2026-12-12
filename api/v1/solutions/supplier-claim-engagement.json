@@ -170,7 +170,7 @@
   "get": {
     "instructions": {
       "path": "solutions/supplier-claim-engagement/SKILL.md",
-      "sha256": "2f19a442116bc3e3f116fd29a5b5ab72a253442d1a4667fc92c94ef6918e2264"
+      "sha256": "f8f8c54c8f4091088d6d26b5723cb96422a673970a6d5364fd10185ebf4da9fd"
     },
     "prompt": "Get {pages}solutions/supplier-claim-engagement/SKILL.md and do it.",
     "package": {

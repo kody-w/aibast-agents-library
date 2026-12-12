@@ -142,7 +142,7 @@
   "get": {
     "instructions": {
       "path": "solutions/content-launch-clearance/SKILL.md",
-      "sha256": "e31ca2d6dfcea677207afabdc068569b870f8e4eb15028a36d05da9a23b55c25"
+      "sha256": "c6370e6262433cc5e73a0852847158c3e613b17fef60bf15cc358751df0ce3af"
     },
     "prompt": "Get {pages}solutions/content-launch-clearance/SKILL.md and do it.",
     "package": {

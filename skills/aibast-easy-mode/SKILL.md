@@ -201,42 +201,28 @@ browser, where the person watches every step. Use it when the person says
 built, and use it instead of stopping when the direct engine's preflight or
 plugin check fails. Record `route: browser` in `.aibast/easy-mode-state.json`.
 
-1. Open `https://copilotstudio.microsoft.com` with your open-browser tool, or
-   the VS Code command **Simple Browser: Show**. The person signs in there
-   themselves; never type a password or code for them. Use the environment
-   in the state file or the active PAC environment; if there is none, let the
-   person pick it in Copilot Studio's environment picker, suggesting a test
-   environment.
-2. Create its solution and publisher as in "One solution per copilot".
-3. Create the agent with the solution's `display_name`. Before its first
-   save, open its settings and confirm **Solution** is the new solution; the
-   name at the first save becomes its permanent schema name.
-4. Fill it in from the pinned revision only, saying what each part is as you
-   go: instructions from `manual/GLOBAL-INSTRUCTIONS.md`, knowledge from
-   `manual/knowledge/`, and each `manual/skills/<name>/` as a skill or topic,
-   following the solution's `manual-tutorial.html`. Remove web search and any
-   tool the manifest does not name.
-5. Run every locked case in a fresh test-pane chat, validate all markers, and
+Follow the "Browser route" in
+`https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/skills/aibast-copilot-studio/SKILL.md`,
+with these Easy Mode differences:
+
+1. Use the environment in the state file or the active PAC environment; if
+   there is none, let the person pick it in Copilot Studio's environment
+   picker, suggesting a test environment.
+2. Fill it in from the pinned revision only.
+3. Run every locked case in a fresh test-pane chat, validate all markers, and
    capture screenshots as evidence.
-6. Persist `status: complete`, `route: browser` and `published: false`, and
+4. Persist `status: complete`, `route: browser` and `published: false`, and
    report exact totals. Stop at Draft.
 
 ## One solution per copilot (every route)
 
-- Every copilot you create gets its own new solution, named after its
-  `display_name`. Never build in the Default Solution and never put two
-  copilots in one solution.
-- The publisher is always `Brainstem` (name `brainstem`, prefix `brainstm`;
-  a prefix is at most 8 characters). Create it once per environment and
-  reuse it. In the browser: Solutions → **+ New solution** → next to
-  **Publisher**, **+ New publisher** the first time, then tick **Set as your
-  preferred solution** and **Create**, so the agent and its parts land there.
-- With the direct engine, set that solution as preferred before the plugin's
-  first push. Afterwards check the Solutions page: if the agent landed
-  anywhere else, open its solution and use **Add existing → Agent**.
-- Record the solution's unique name and publisher in the state file.
-- Ready-made library exports imported by `deploy-to-copilot-studio` keep their
-  own `aibast` publisher; their parts are already named with it.
+Follow the rules in the same `aibast-copilot-studio` skill: every copilot gets
+its own new solution named after its `display_name`, under the `Brainstem`
+publisher (prefix `brainstm`), and you review every Copilot Studio page in VS
+Code's built-in browser. With the direct engine, set that solution as preferred
+before the plugin's first push, then check the Solutions page and move the
+agent there with **Add existing → Agent** if it landed elsewhere. Record the
+solution's unique name and publisher in the state file.
 
 ## Rules
 

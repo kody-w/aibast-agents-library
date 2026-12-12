@@ -148,7 +148,7 @@
   "get": {
     "instructions": {
       "path": "solutions/live-event-launch-planner/SKILL.md",
-      "sha256": "e2210a7b4e73019db577fb1a67915540eaf5d46d00f4a5146093be9ba35280ca"
+      "sha256": "09a40e0295e9e050ef361cc1ac74e325e049a67ac52d7e33a4614bbbe67cff6a"
     },
     "prompt": "Get {pages}solutions/live-event-launch-planner/SKILL.md and do it.",
     "package": {

@@ -147,7 +147,7 @@
   "get": {
     "instructions": {
       "path": "solutions/grid-asset-maintenance/SKILL.md",
-      "sha256": "7910338ab3d51413fea5dc6c9ce3fad16e99b8cd5c2398412f52acee812fd6a3"
+      "sha256": "ad8d95c3285a5f317bfac917ec2194dbbb79f21e9f49cbd80a40c1fa1c757ef1"
     },
     "prompt": "Get {pages}solutions/grid-asset-maintenance/SKILL.md and do it.",
     "package": {

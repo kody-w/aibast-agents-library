@@ -148,7 +148,7 @@
   "get": {
     "instructions": {
       "path": "solutions/cart-abandonment-recovery/SKILL.md",
-      "sha256": "86d9622f9369f202a0c0bfbd12f9b8b724e2fedd5260bc138c056b73a825df13"
+      "sha256": "65a601a5c8e39d67318e128b2ebd19cf239c38a5fc30273bd52ab4d052377fea"
     },
     "prompt": "Get {pages}solutions/cart-abandonment-recovery/SKILL.md and do it.",
     "package": {

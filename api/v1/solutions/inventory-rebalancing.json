@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/inventory-rebalancing/SKILL.md",
-      "sha256": "67fb31561d67ee4cdf3c1980abd4b3c79353b86dd36cddda5b1c48fae6a86f55"
+      "sha256": "451b8bfad329ee66424a7e306322d3476453c241b0f6e7e1b9f70ce6ab98078b"
     },
     "prompt": "Get {pages}solutions/inventory-rebalancing/SKILL.md and do it.",
     "package": {

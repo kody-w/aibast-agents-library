@@ -155,7 +155,7 @@
   "get": {
     "instructions": {
       "path": "solutions/emission-tracking/SKILL.md",
-      "sha256": "d5eaedc0929a580c67ec8d0433ca611c94ac2d077a0485ed7ea3254a31a12e68"
+      "sha256": "df8a75f86a44a49e4283c0aebf46b4ef30fc82b8a419c5e3ed515ee100186b22"
     },
     "prompt": "Get {pages}solutions/emission-tracking/SKILL.md and do it.",
     "package": {

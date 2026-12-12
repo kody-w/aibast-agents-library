@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/personalized-shopping-assistant/SKILL.md",
-      "sha256": "3d57c1422cca002975be3510d283888ec65cc162f79b51ab501b582c8e450c3b"
+      "sha256": "8573d0870f1d730920c463dbd5a3732b265049f38b8eef6e58473df048b79674"
     },
     "prompt": "Get {pages}solutions/personalized-shopping-assistant/SKILL.md and do it.",
     "package": {

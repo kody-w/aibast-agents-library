@@ -152,7 +152,7 @@
   "get": {
     "instructions": {
       "path": "solutions/fs-regulatory-compliance/SKILL.md",
-      "sha256": "dbc9532ccfe0866838155bfeaa6d96b9ba031a6d8007cad584fb6cfd9c2ca950"
+      "sha256": "7cd4426d3eefaf1d183ebdc39f920061a6a28a178d8a15fa16a94980769b9571"
     },
     "prompt": "Get {pages}solutions/fs-regulatory-compliance/SKILL.md and do it.",
     "package": {

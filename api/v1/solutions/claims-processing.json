@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/claims-processing/SKILL.md",
-      "sha256": "6b68ad9bea8f3bb30f3df8b29abc5e019557fbdc1cd744491c42724ab65bdf12"
+      "sha256": "12b089b679705ef9d810e7637747fe999dffa4ae1c8132d0387bdb2b08f24e5a"
     },
     "prompt": "Get {pages}solutions/claims-processing/SKILL.md and do it.",
     "package": {

@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/briefing-pack-builder/SKILL.md",
-      "sha256": "523ad54147d49d878c151c7e7cc9ef9acc7664fd5582054a2a9056e74f46bed8"
+      "sha256": "8965c869531491553c2b0ee7b28bcab251fc3773bece5843a70b848306cebe4c"
     },
     "prompt": "Get {pages}solutions/briefing-pack-builder/SKILL.md and do it.",
     "package": {

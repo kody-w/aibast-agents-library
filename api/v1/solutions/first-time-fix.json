@@ -147,7 +147,7 @@
   "get": {
     "instructions": {
       "path": "solutions/first-time-fix/SKILL.md",
-      "sha256": "e6db4d8961493c590a75b5cbb69f27c7af2c3902479530a20702c398b553afd7"
+      "sha256": "7e69f0b3c15ddbf3380218f381c643d64d25b8c6baa33c1d57d3f7c97a656561"
     },
     "prompt": "Get {pages}solutions/first-time-fix/SKILL.md and do it.",
     "package": {

@@ -162,7 +162,7 @@
   "get": {
     "instructions": {
       "path": "solutions/energy-regulatory-reporting/SKILL.md",
-      "sha256": "fa009367cb93d909c173a979302b539abf1e3e15ce24783e342f616e9004e1fb"
+      "sha256": "bf992c590e5adac9c3fc744c0f5296f2558803fc5db0bb0902510cc6cbeb97c9"
     },
     "prompt": "Get {pages}solutions/energy-regulatory-reporting/SKILL.md and do it.",
     "package": {

@@ -183,7 +183,7 @@
   "get": {
     "instructions": {
       "path": "solutions/utility-billing-assistance/SKILL.md",
-      "sha256": "9f146050bb79149e7618c75103ce0c2838c7fbe3db1efcd1d4e336a1be986a37"
+      "sha256": "15c0eea1488a151b928c18b21dca9277f3cbcf83519c1fc86317b3fe2f33425e"
     },
     "prompt": "Get {pages}solutions/utility-billing-assistance/SKILL.md and do it.",
     "package": {

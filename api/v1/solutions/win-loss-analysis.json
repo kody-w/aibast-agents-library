@@ -154,7 +154,7 @@
   "get": {
     "instructions": {
       "path": "solutions/win-loss-analysis/SKILL.md",
-      "sha256": "9f8240f6c77a1297ca5e765a5713ddec7ea1e3c8c786a10417eee4c6aac8fcda"
+      "sha256": "f0e30418db51c854e02167a6374ccd37de9459264b276684ab5f9b0159161d9e"
     },
     "prompt": "Get {pages}solutions/win-loss-analysis/SKILL.md and do it.",
     "package": {

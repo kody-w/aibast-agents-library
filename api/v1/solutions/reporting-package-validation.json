@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/reporting-package-validation/SKILL.md",
-      "sha256": "3ea4a2fc6141eed9f577afa820cd52c711e5ebc2e2a53d4cc777e1b46f1c298a"
+      "sha256": "d6b9019f97002a7962f0e9224bcaf94ddd171b03a05d6ee1523750bdcc230090"
     },
     "prompt": "Get {pages}solutions/reporting-package-validation/SKILL.md and do it.",
     "package": {

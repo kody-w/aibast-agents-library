@@ -148,7 +148,7 @@
   "get": {
     "instructions": {
       "path": "solutions/asset-maintenance-forecast/SKILL.md",
-      "sha256": "cd7dea7308f9c2c800f4ae486ab40686cc930f435c96e099c40b891bb70b1ef3"
+      "sha256": "04fb087848fec1acdaa22ca38b4b29c56b580bf71e972db69cfb7a6b0da4c7c5"
     },
     "prompt": "Get {pages}solutions/asset-maintenance-forecast/SKILL.md and do it.",
     "package": {

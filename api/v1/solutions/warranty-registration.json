@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/warranty-registration/SKILL.md",
-      "sha256": "2ee6d68d28081ed8124c68faf5080e9185c5912a998da1b6f4210236881246d1"
+      "sha256": "66d1480c0037da6f608a63078551c0c92995d2845b8f0525bc869b65234a2058"
     },
     "prompt": "Get {pages}solutions/warranty-registration/SKILL.md and do it.",
     "package": {

@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/store-associate-copilot/SKILL.md",
-      "sha256": "e9ea06cba66c9c9b2fae1f81e760f1c78cd3274fb0a32c80558048c9857fec9c"
+      "sha256": "a3465cec0f56a4106f05c457e15f4a902163eae00dd8e34ea12b79038fbc5101"
     },
     "prompt": "Get {pages}solutions/store-associate-copilot/SKILL.md and do it.",
     "package": {

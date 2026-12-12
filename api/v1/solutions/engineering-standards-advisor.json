@@ -160,7 +160,7 @@
   "get": {
     "instructions": {
       "path": "solutions/engineering-standards-advisor/SKILL.md",
-      "sha256": "fa81152ca745a8ae319c4ec824a1cc4d180175fdae8358838ccd55374572c0ae"
+      "sha256": "9cc37287fa74af29f178d54b13a19e6a76df50e912a77a4b0a17bcbc1c918f32"
     },
     "prompt": "Get {pages}solutions/engineering-standards-advisor/SKILL.md and do it.",
     "package": {

@@ -144,7 +144,7 @@
   "get": {
     "instructions": {
       "path": "solutions/personalized-marketing/SKILL.md",
-      "sha256": "b1f3f390d451c14e0ba33df1b7b2efb88b7a3aa449ff0a545afc63169b36594c"
+      "sha256": "ac472d8dfc0cdc8a1fd5817ba5e136e93d54b245cf027ba943e5d7a1fa3c7be1"
     },
     "prompt": "Get {pages}solutions/personalized-marketing/SKILL.md and do it.",
     "package": {
