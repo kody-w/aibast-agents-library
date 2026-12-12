@@ -108,6 +108,24 @@ another industry:
    every frame and box resolves; the copied prompt names the solution and the
    industry; `adapt` still previews before it writes.
 
+## Phase 3: migrate a hosted assistant to Copilot Studio
+
+claude.ai Projects first; the same steps fit any hosted assistant with
+projects. Built in #783.
+
+1. **Read it in the browser.** The person signs in to the hosted assistant in
+   VS Code's built-in browser. The AI lists their projects by name, reads only
+   the ones they pick (instructions, knowledge files, sample questions) from
+   what the page shows, and saves them under `~/.brainstem/migrations/<slug>/`.
+   It never reads cookies, never calls the service's private API, and never
+   changes or deletes anything there.
+2. **Keep it as agent.py.** `tools/assistant_to_agent.py` turns the saved
+   project into one standard-library `agent.py` with keys redacted. It runs in
+   a Brainstem, the Tier 2 Azure Function, or any host, and is tested side by
+   side with the original on the same questions.
+3. **Build it in Copilot Studio.** The owner skill's browser route builds it in
+   its own solution under the `Brainstem` publisher, and stops at Draft.
+
 ## Open decision
 
 **Ready-made exports and the publisher.** The 72 ready-made exports ship under
@@ -125,3 +143,5 @@ ready-made exports, and everything an AI builds itself uses `Brainstem`.
 - The tests in step 8 pass on `staging`.
 - Phase 2: a person picks their industry on any solution's click-through and
   gets one prompt that builds their own industry version in Copilot Studio.
+- Phase 3: a person moves a claude.ai project to an `agent.py` they keep and a
+  Draft copilot in their Copilot Studio, watching every step.
