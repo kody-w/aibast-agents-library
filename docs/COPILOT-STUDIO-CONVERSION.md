@@ -60,6 +60,53 @@ No single file owns "convert to Copilot Studio". Five places each hold part of i
 8. **Tests.** The owner skill keeps its rules and both routes; every generated
    solution skill is thin and points to it; the checksum in the owner skill
    matches the deploy agent; the old deploy skill is an alias.
+9. **Look at every page.** On the browser route the AI reviews each Copilot
+   Studio page in VS Code's built-in browser before and after each step, and
+   stops when what it sees does not match what it expects.
+10. **Refresh both screenshot sets at the site's quality.** When a library
+    solution is rebuilt for the library, the manual frames and the Easy Mode
+    frames are both recaptured: 1424×863, JPEG quality 75, the existing shot
+    list and file names, whole-conversation Preview frames. A helper scales
+    VS Code's high-density captures to exactly 1424 wide and refuses anything
+    below standard; then the existing evidence tools rebuild the annotated
+    frames, GIF, contact sheet and checkpoints, and the course audit must pass.
+
+Steps 1–10 land in the build pull request (#781).
+
+## Phase 2: industry click-through
+
+Any template, mutated to the person's industry, even when the template names
+another industry:
+
+> industry `agent.py` + the person's industry + the static click-through +
+> the deployment prompt = their own industry version of the template
+
+1. **Static click-through that matches Copilot Studio.** Each solution gets an
+   interactive page built from its real manual frames and
+   `screenshots/manual/browserfilm.json`: one step per frame, the real
+   screenshot, highlight boxes from `evals/visual-checkpoints.json`, and the
+   exact text to type at that step.
+2. **Pick an industry.** An industry picker at the top. Choosing one applies
+   that industry's reviewed changes (the same `{from, to, kind, why}` list the
+   workshop agent's `adapt` operation previews) to the page text: agent name,
+   instructions, knowledge file names, skill names, sample prompts and test
+   questions. The screenshots stay real and unedited; changed text appears in
+   callouts beside them, marked as the person's version. No mockups.
+3. **Industry change sets.** For each solution, a Brainstem drafts change sets
+   for the library's industries with `adapt` (preview only), a person reviews
+   them, and they are stored beside the solution. Data stays synthetic, and the
+   original solution and its tests are never edited.
+4. **Deployment prompt.** The page offers one line to copy, such as
+   `Get <site>/solutions/<slug>/SKILL.md and do it for <industry>.` The owner
+   skill then runs `adapt` with that industry's change set (preview, then the
+   person's yes), and builds the adapted copy by the browser route in its own
+   solution under the `Brainstem` publisher. The ready-made export is not
+   adapted, so this always uses the browser route or the Copilot Studio plugin.
+5. **Proof.** The person's own build is captured at the same standard, so the
+   adapted copy has real screenshots of itself.
+6. **Tests.** Switching industry changes text only, never an image source;
+   every frame and box resolves; the copied prompt names the solution and the
+   industry; `adapt` still previews before it writes.
 
 ## Open decision
 
@@ -76,3 +123,5 @@ ready-made exports, and everything an AI builds itself uses `Brainstem`.
 - Changing the deploy agent changes one checksum in one file.
 - From the front door, a builder can reach Copilot Studio by either route.
 - The tests in step 8 pass on `staging`.
+- Phase 2: a person picks their industry on any solution's click-through and
+  gets one prompt that builds their own industry version in Copilot Studio.
