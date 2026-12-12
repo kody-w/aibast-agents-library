@@ -77,6 +77,8 @@ When the person wants a library solution, an adapted copy, or one of their Brain
 
 Its rules hold on both routes: one solution per copilot, `Brainstem` as the publisher (prefix `brainstm`), the person signs in, test environment first, and stop at Draft. It also checks what can move to the cloud: helpers that read this computer stay on the Brainstem.
 
+To move an assistant the person built in another hosted AI assistant (claude.ai Projects first), read https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/skills/aibast-migrate-to-copilot-studio/SKILL.md and follow it: it reads the project in VS Code's built-in browser, keeps it as an `agent.py` on their computer, and builds it in Copilot Studio by the browser route.
+
 ---
 
 ## Tier 1: The Brainstem
