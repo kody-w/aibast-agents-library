@@ -13,6 +13,7 @@ use the linked issues, pull requests, and release gates for current status.
 | M3 Grail species regression | Species contract and drift ledger in CI; installer fixes that belong upstream returned to the Grail |
 | M4 Academy promotion | Microsoft AI Academy promoted from staging to production after soaking on the ring |
 | M5 v1 GA blockers | Upstream licensing, Discussions and metrics token on the Microsoft repository, Microsoft-owned auth worker |
+| M6 One Copilot Studio owner skill | Every route into Copilot Studio (browser or code) goes through one skill: one solution per copilot under the Brainstem publisher. See [COPILOT-STUDIO-CONVERSION.md](COPILOT-STUDIO-CONVERSION.md) |
 
 Principles that do not change between milestones:
 
