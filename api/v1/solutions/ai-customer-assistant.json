@@ -145,7 +145,7 @@
   "get": {
     "instructions": {
       "path": "solutions/ai-customer-assistant/SKILL.md",
-      "sha256": "74239e182d8d082a0be655b5b74b08c674101c01c223bdc91ce4cb86ffef0787"
+      "sha256": "f8f81612bcc0d16e8691db6d58790447ba77bbdd8eb4ecc3a6813f42373c7d79"
     },
     "prompt": "Get {pages}solutions/ai-customer-assistant/SKILL.md and do it.",
     "package": {

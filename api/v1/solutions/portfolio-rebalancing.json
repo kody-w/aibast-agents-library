@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/portfolio-rebalancing/SKILL.md",
-      "sha256": "b1abb93a2af8a2689eecae66dc6a7e14de86e5d10f728b598372d7f37ce291b3"
+      "sha256": "aa7b95c00d4bf97e4e12369e183012e64ade57f285e8fa9e84863e3bed645970"
     },
     "prompt": "Get {pages}solutions/portfolio-rebalancing/SKILL.md and do it.",
     "package": {

@@ -180,7 +180,7 @@
   "get": {
     "instructions": {
       "path": "solutions/underwriting-support/SKILL.md",
-      "sha256": "18031ef2cfcf8dca16736949b01b0eb82603fb1fb343d720796def6b295477c0"
+      "sha256": "7b5161479da85480bc44dac0e132333c2f701cbeea313c435af911892ee81808"
     },
     "prompt": "Get {pages}solutions/underwriting-support/SKILL.md and do it.",
     "package": {

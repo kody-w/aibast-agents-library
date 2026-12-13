@@ -154,7 +154,7 @@
   "get": {
     "instructions": {
       "path": "solutions/procurement-supplier-collaboration/SKILL.md",
-      "sha256": "f3cc453e1428360924add555051e477b26d2fe47b4903b3d8394d60a9339c43f"
+      "sha256": "967df3455d55f5d160246477cfa6c7a4efa376a00e22440b0695e8ca590c7db9"
     },
     "prompt": "Get {pages}solutions/procurement-supplier-collaboration/SKILL.md and do it.",
     "package": {

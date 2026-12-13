@@ -164,7 +164,7 @@
   "get": {
     "instructions": {
       "path": "solutions/build-materials-compliance/SKILL.md",
-      "sha256": "b954661bb7945527b07b07f1ca92f2747d8419f8aa1b5b48efb11f0a7c482c4b"
+      "sha256": "fd8001f673a42b0bc55955bd39e7943ebfc27f62032cdc3d4cbbef81b157693f"
     },
     "prompt": "Get {pages}solutions/build-materials-compliance/SKILL.md and do it.",
     "package": {

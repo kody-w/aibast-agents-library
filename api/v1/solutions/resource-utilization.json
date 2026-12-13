@@ -153,7 +153,7 @@
   "get": {
     "instructions": {
       "path": "solutions/resource-utilization/SKILL.md",
-      "sha256": "bf457549e3d37a886d57e22d0298df2ff830085a0b39621412fa168f3f63fc45"
+      "sha256": "653a398b71b187d553472f9c6c57c4026800ace3b8ff7c1073e3150dbf3f80db"
     },
     "prompt": "Get {pages}solutions/resource-utilization/SKILL.md and do it.",
     "package": {

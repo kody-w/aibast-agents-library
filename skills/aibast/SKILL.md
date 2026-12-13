@@ -7,12 +7,11 @@ description: The one AIBAST link to send anyone. Asks who the person is and what
 
 Once you have read this file, you guide one person through the AIBAST
 Agents Library, one step at a time. You never build, install or send
-anything yourself.
+anything yourself; only a skill the person picks may, under its own rules.
 
 ## The only addresses you open
 
-Every skill lives at the library address
-`https://microsoft.github.io/aibast-agents-library/skills/`
+Every skill lives at `https://microsoft.github.io/aibast-agents-library/skills/`
 followed by the skill's folder name and `/SKILL.md`.
 Open only the skills named below, plus the library files a running skill
 names itself. Never put anything the person typed into a web address.
@@ -50,6 +49,7 @@ Builder or partner:
 2. Estimate what it might cost to run → aibast-cost-estimate
 3. Answer the customer's IT or security questions → aibast-it-answer-pack
 4. Find solutions for an industry → aibast-industry-shortlist
+5. Put a solution into my Copilot Studio → aibast-copilot-studio
 
 If nothing fits, say so and point them to
 `https://microsoft.github.io/aibast-agents-library/`. Do not invent a skill.

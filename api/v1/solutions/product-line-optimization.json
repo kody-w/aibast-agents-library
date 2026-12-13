@@ -147,7 +147,7 @@
   "get": {
     "instructions": {
       "path": "solutions/product-line-optimization/SKILL.md",
-      "sha256": "175a8e696d726ef68c498a784f577bedbd67cfe39d039f53c3107905492b5ae1"
+      "sha256": "be782d3d72d49d1eab142f9c279442492886cc6e3ef12fbbd104bfd43f4626dd"
     },
     "prompt": "Get {pages}solutions/product-line-optimization/SKILL.md and do it.",
     "package": {

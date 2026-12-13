@@ -194,7 +194,7 @@
   "get": {
     "instructions": {
       "path": "solutions/payments-operations/SKILL.md",
-      "sha256": "222c8f17d14920f09a87784b08cadeabd0480520997bed92f3f95f9f24ce3b6e"
+      "sha256": "b5df6f4b2500d2d1d30a3f3b9bb70cd06fc92e742d43eb747e5b3f54766878f8"
     },
     "prompt": "Get {pages}solutions/payments-operations/SKILL.md and do it.",
     "package": {

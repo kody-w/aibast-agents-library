@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/financial-advisor-copilot/SKILL.md",
-      "sha256": "e0279a192dbaf15dbbffda643a1587120d9dbb16c8d26c3d666691041ca89ad0"
+      "sha256": "40b118d5e784efdce6683eb513a8496ad678aa758d5df6cc4a322168e827d6df"
     },
     "prompt": "Get {pages}solutions/financial-advisor-copilot/SKILL.md and do it.",
     "package": {

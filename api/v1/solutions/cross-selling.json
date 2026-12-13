@@ -167,7 +167,7 @@
   "get": {
     "instructions": {
       "path": "solutions/cross-selling/SKILL.md",
-      "sha256": "26aaf6f3206d7d3e09cc8880b242d0db69ebd752c2b7daf0cf57b952ccafd3f2"
+      "sha256": "d3c9876fe76fe04f78482dd9d6577031f2032608602f7b26b029a5e5777086b8"
     },
     "prompt": "Get {pages}solutions/cross-selling/SKILL.md and do it.",
     "package": {

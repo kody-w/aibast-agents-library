@@ -4,8 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skills" / "aibast" / "SKILL.md"
 LIBRARY = "https://microsoft.github.io/aibast-agents-library/"
-NINE = {
-    "aibast-intake", "aibast-meeting-prep", "aibast-cost-estimate",
+TEN = {
+    "aibast-copilot-studio", "aibast-intake", "aibast-meeting-prep", "aibast-cost-estimate",
     "aibast-business-case", "aibast-industry-shortlist", "aibast-meeting-follow-up",
     "aibast-pilot-scorecard", "aibast-demo-rehearsal", "aibast-it-answer-pack",
 }
@@ -19,13 +19,13 @@ def test_skill_has_the_expected_name():
     assert _text().startswith("---\nname: aibast\n")
 
 
-def test_every_named_skill_exists_and_the_menus_cover_all_nine():
+def test_every_named_skill_exists_and_the_menus_cover_all_ten():
     text = _text()
     named = set(re.findall(r"\baibast-[a-z-]+[a-z]", text)) - {"aibast-agents-library"}
     for name in named:
         assert (ROOT / "skills" / name / "SKILL.md").exists(), name
     menus = text.split("## Menus")[1].split("## Run the skill")[0]
-    assert set(re.findall(r"→ (aibast-[a-z-]+)", menus)) == NINE
+    assert set(re.findall(r"→ (aibast-[a-z-]+)", menus)) == TEN
 
 
 def test_skill_only_opens_library_addresses():

@@ -160,7 +160,7 @@
   "get": {
     "instructions": {
       "path": "solutions/deal-progression/SKILL.md",
-      "sha256": "9bd66d1c756a7800f2e569f3d76d908ed55fcc2c28d0585615867e26ce176cf3"
+      "sha256": "20a1811289cd6e7a3031b3984caa522c379e30ab44a8b5da1891ae0fe34dac8a"
     },
     "prompt": "Get {pages}solutions/deal-progression/SKILL.md and do it.",
     "package": {

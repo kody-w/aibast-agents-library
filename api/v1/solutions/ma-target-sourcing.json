@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/ma-target-sourcing/SKILL.md",
-      "sha256": "7ab3e0d0f6f849c371b14dc7d35b7441d99eee8d74c90243557ec6995c29c05a"
+      "sha256": "b197dd8fb8f538ac95bb5c98e9c49b0e1c1cdf0e49719d292712826a152e10ad"
     },
     "prompt": "Get {pages}solutions/ma-target-sourcing/SKILL.md and do it.",
     "package": {

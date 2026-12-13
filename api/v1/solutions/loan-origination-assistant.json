@@ -153,7 +153,7 @@
   "get": {
     "instructions": {
       "path": "solutions/loan-origination-assistant/SKILL.md",
-      "sha256": "280af12c271bfbe7dfc4b27fab5154f77ad3bcd60b9f4f3f5e134d6a6dd82322"
+      "sha256": "fa3c0e264dc8a762dee7274d19fc499bf513fc2ab2c1b76c1dfbeca768a187a5"
     },
     "prompt": "Get {pages}solutions/loan-origination-assistant/SKILL.md and do it.",
     "package": {

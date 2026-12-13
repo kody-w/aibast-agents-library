@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/field-service-dispatch/SKILL.md",
-      "sha256": "416a933173e9ac79c83c66d1d2ca85d7c7a2e481d02a80a0497f430fc9ffd586"
+      "sha256": "59c93a177681902456b4a1067a9433306efe0318bdab1fb2287a8a2bb7555be1"
     },
     "prompt": "Get {pages}solutions/field-service-dispatch/SKILL.md and do it.",
     "package": {

@@ -197,7 +197,7 @@
   "get": {
     "instructions": {
       "path": "solutions/field-permit-to-work/SKILL.md",
-      "sha256": "13bc7d073fe9dee2e1edc0f2dcfa005a7f903142d0707e19da0e39f83d46114a"
+      "sha256": "119e3c45e8d11c9060bf0d0e03ca388a7e525da63467280a976d77e3311fcbbd"
     },
     "prompt": "Get {pages}solutions/field-permit-to-work/SKILL.md and do it.",
     "package": {

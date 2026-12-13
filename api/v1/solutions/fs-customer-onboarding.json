@@ -148,7 +148,7 @@
   "get": {
     "instructions": {
       "path": "solutions/fs-customer-onboarding/SKILL.md",
-      "sha256": "36a3184ee51bd7517006f865e3e8d126a47120ae44c330e06739cf67f56e2cce"
+      "sha256": "1467bae409c2ca3dfb42fbcfe4fb84bb2573e59e56d4fe3893a510255d47ba40"
     },
     "prompt": "Get {pages}solutions/fs-customer-onboarding/SKILL.md and do it.",
     "package": {

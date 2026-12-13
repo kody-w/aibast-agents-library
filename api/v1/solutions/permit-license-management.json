@@ -155,7 +155,7 @@
   "get": {
     "instructions": {
       "path": "solutions/permit-license-management/SKILL.md",
-      "sha256": "77d6c333e39edfd90b143072774f5a2654d363dfe8cfb6dc15c777f13db26877"
+      "sha256": "22931a627161b55fe6fa3ec8eaf959388e329c4e521b0bc3021c80ab48c3e01b"
     },
     "prompt": "Get {pages}solutions/permit-license-management/SKILL.md and do it.",
     "package": {
