@@ -14,6 +14,10 @@ or fewer.
 - **A library solution:** a slug such as `tiered-huddle-board`. Its files live at
   `https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/solutions/<slug>/`.
 - **An adapted copy:** the copy the Brainstem wrote on this computer.
+- **A migrated assistant:** a folder from `aibast-migrate-to-copilot-studio`
+  (`assistant.json`, `instructions.md`, `knowledge/` and its `agent.py`). Use
+  the browser route; `instructions.md` and every file in `knowledge/` are the
+  source.
 - **A Brainstem helper:** one `*_agent.py`. First check it can work in the
   cloud. Copilot Studio cannot run Python. A helper that calls a public web
   address or only follows instructions and knowledge can move. One that saves
