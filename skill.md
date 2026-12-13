@@ -64,6 +64,40 @@ People who browse the library ask the same questions before they use a solution.
 - The original solution and its tests are never edited. Sample data stays synthetic: no real people, patients, customers or companies.
 - Library solutions use Copilot Studio, Microsoft 365, Power Platform and Dynamics 365. Keep those products in the adapted copy.
 
+**When they want it in Copilot Studio**, follow "Copilot Studio: browser route or code route" below.
+
+---
+
+## Copilot Studio: browser route or code route
+
+Use this when the person wants a library solution, an adapted copy, or one of their Brainstem's own helpers as a copilot in Copilot Studio. Offer both routes and let them pick:
+
+- **Browser route (they watch it being built):** you build the copilot in Copilot Studio inside VS Code's built-in browser, where the person sees every step. Best for learning, and the only route for adapted copies and Brainstem helpers, which have no ready-made export.
+- **Code route (fastest):** for a library solution, follow that solution's own `solutions/<slug>/SKILL.md`; its deploy agent imports the ready-made export with the person's own Power Platform sign-in. For a Brainstem helper, the code route is Tier 2 and Tier 3: the Azure Function runs the same `*_agent.py` and Copilot Studio calls it.
+
+**Rules for every copilot you put in, on either route:**
+- **One solution per copilot.** Each copilot gets its own new solution, named after the copilot. Never build in the Default Solution and never add a second copilot to an existing solution.
+- **Brainstem is the publisher.** Every solution you create uses the publisher with display name `Brainstem`, name `brainstem` and prefix `brainstm` (a prefix is at most 8 characters). Create it once per environment, then reuse it; never make a second one. Library exports keep their own `aibast` publisher: their parts are already named with it, and their deploy agent finds and removes them by that name.
+- **Test environment first.** **Ask the user** which environment to use; suggest a test one, not production.
+- **The person signs in.** Open Copilot Studio in the built-in browser and let them sign in themselves. Never type a password or code for them.
+- **Ask before it leaves the test pane.** Publishing to Teams or Microsoft 365 Copilot, sharing, or connecting real data needs a yes every time.
+
+**First check what can move to the cloud.** Copilot Studio cannot run Python, so read what each helper touches before you offer it:
+- Calls a public web address, or only follows instructions and knowledge: it can move.
+- Saves memory on this computer: it can move once memory has a cloud home (a Dataverse table, or the Tier 2 Azure Function).
+- Reads this computer (battery, disk, open apps) or loads and writes agent files: it stays on the Brainstem. Say so plainly.
+
+**Browser route steps.** Open each page with your open-browser tool, or with the VS Code command **Simple Browser: Show**. Say what you are doing as you go.
+1. Open `https://copilotstudio.microsoft.com`. The person signs in and picks the environment.
+2. Open the Solutions page (in Copilot Studio's menu, or at make.powerapps.com). Choose **+ New solution** and name it after the copilot. Next to **Publisher**, pick `Brainstem`; the first time, choose **+ New publisher** and use the values above. Tick **Set as your preferred solution**, then **Create**.
+3. Create the agent. Before its first save, open its settings and confirm that **Solution** is the one you just made. The name it has at the first save becomes its permanent schema name.
+4. Fill it in from its source:
+   - Library solution or adapted copy: `manual/GLOBAL-INSTRUCTIONS.md` becomes the instructions, the files in `manual/knowledge/` become knowledge, and each folder in `manual/skills/` becomes a tool or topic. `manual-tutorial.html` shows the same build step by step.
+   - Brainstem helper: its description becomes the instructions or tool description, its parameters become inputs, and a web call becomes an HTTP request in a topic or flow.
+5. Test it in the test pane with the solution's test question or sample prompts (for a helper, the question you asked the Brainstem). Compare the answer with the Brainstem's and fix it until they agree.
+6. Check the result: on the Solutions page the new solution holds the agent, and its publisher is `Brainstem`. Take a screenshot of that page for the person.
+7. Publish only if they ask (Step 14).
+
 ---
 
 ## Tier 1: The Brainstem
