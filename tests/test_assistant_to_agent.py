@@ -67,3 +67,21 @@ def test_migration_skill_keeps_the_person_in_control_and_hands_off_to_the_owner_
         "never change or delete anything in the hosted",
     ):
         assert marker in text, marker
+
+
+def test_text_knowledge_of_any_kind_is_embedded(captured):
+    (captured / "knowledge" / "fares.json").write_text('{"adult_fare": "4.50"}')
+    (captured / "knowledge" / "board.html").write_text("<p>Gate 3 boards at 06:05</p>")
+    result = A.build(captured)
+    assert {"fares.json", "board.html"} <= set(result["knowledge_embedded"])
+    assert result["not_embedded"] == ["map.pdf"]
+    answer = _load(result["agent"]).TidewaterDispatchHelperAgent().perform(query="What is the adult fare?")
+    assert "4.50" in answer
+
+
+def test_names_that_start_with_a_digit_still_make_a_valid_agent(captured):
+    meta = json.loads((captured / "assistant.json").read_text())
+    meta["name"] = "4.1-April15"
+    (captured / "assistant.json").write_text(json.dumps(meta))
+    module = _load(A.build(captured)["agent"])
+    assert module.Migrated41April15Agent().perform(query="first ferry")
