@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/product-feedback-synthesizer/SKILL.md",
-      "sha256": "89e96f4a6eca8ce75f3e10e81d384aa983666976b29b1cfb7e558a15d11ea1ef"
+      "sha256": "e74e1023db385add91a8169025e2283bfcf0adf9ae2c70adfd55790d93b8adbf"
     },
     "prompt": "Get {pages}solutions/product-feedback-synthesizer/SKILL.md and do it.",
     "package": {

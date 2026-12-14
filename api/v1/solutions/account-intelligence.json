@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/account-intelligence/SKILL.md",
-      "sha256": "3e570cd355a3ca53c8c83626dc383095cb369f72ccdefe6b5ac6d2ba5184e606"
+      "sha256": "4f688a3a80868f7744b825395c91c165f8263e6f7664106dfca3b6ba07f37223"
     },
     "prompt": "Get {pages}solutions/account-intelligence/SKILL.md and do it.",
     "package": {

@@ -182,7 +182,7 @@
   "get": {
     "instructions": {
       "path": "solutions/omnichannel-engagement/SKILL.md",
-      "sha256": "b57ce04b1210e266a058737ba3ea5bc90ac9d7e51f3d6efe06c4fd9a9c68474c"
+      "sha256": "f49839364556d81644db9c1344556aa330e9d2f13b4a91cfb552cc32edbfd3fa"
     },
     "prompt": "Get {pages}solutions/omnichannel-engagement/SKILL.md and do it.",
     "package": {

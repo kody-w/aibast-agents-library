@@ -72,8 +72,8 @@ People who browse the library ask the same questions before they use a solution.
 
 When the person wants a library solution, an adapted copy, or one of their Brainstem's own helpers as a copilot in Copilot Studio, read https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/skills/aibast-copilot-studio/SKILL.md and follow it. It owns both routes:
 
-- **Browser route:** you build it in Copilot Studio inside VS Code's built-in browser, where the person watches, and you review every page there as you go.
-- **Code route:** scripts do the same work for a library solution's ready-made export.
+- **Browser route (use this first):** you build it in Copilot Studio inside VS Code's built-in browser, where the person watches, and you review every page there as you go.
+- **Code route (fallback only):** scripts import a library solution's ready-made export when the browser route cannot run. Its imports have not always matched the source, so you then check the result in the browser and fix it there.
 
 Its rules hold on both routes: one solution per copilot, `Brainstem` as the publisher (prefix `brainstm`), the person signs in, test environment first, and stop at Draft. It also checks what can move to the cloud: helpers that read this computer stay on the Brainstem.
 

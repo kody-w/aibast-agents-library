@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/proposal-generation/SKILL.md",
-      "sha256": "2a2a7e6e5ba2bb95cae1428d3eb2bb7dc262f0f0868018c030255ea3b51d1487"
+      "sha256": "a3749a818f887bdca13f12b35ff8c99dfc2b4de1ca8a0bce32fd11b0340774b0"
     },
     "prompt": "Get {pages}solutions/proposal-generation/SKILL.md and do it.",
     "package": {

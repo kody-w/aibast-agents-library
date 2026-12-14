@@ -168,7 +168,7 @@
   "get": {
     "instructions": {
       "path": "solutions/order-entry-validation/SKILL.md",
-      "sha256": "6d0deecd513a41b33bab6b66124ad5be343715f2f59d2afd87b1713b7d1b4ccc"
+      "sha256": "de7a3a9d6f758452eb55b3555f526d769bf8032a618d64527dd1fe827bed8184"
     },
     "prompt": "Get {pages}solutions/order-entry-validation/SKILL.md and do it.",
     "package": {

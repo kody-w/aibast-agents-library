@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/public-correspondence-response/SKILL.md",
-      "sha256": "81e160a3c35eded9293b0d3026ee751bd06475ade9b5df60ba33c05c0b29948d"
+      "sha256": "21a60f60581a6c4b2661c3ce60b9860f7b171b6e6ea2e8d7ca87f57336862e4d"
     },
     "prompt": "Get {pages}solutions/public-correspondence-response/SKILL.md and do it.",
     "package": {

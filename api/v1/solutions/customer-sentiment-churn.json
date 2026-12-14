@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/customer-sentiment-churn/SKILL.md",
-      "sha256": "ae61d9167f044208b6922fa93d9266d3e07f9d4133a52d49cf655991c250e11e"
+      "sha256": "e9ea89020e70ddf87d7765167aa73cf16c943568868ba2fc6034d50861e26f95"
     },
     "prompt": "Get {pages}solutions/customer-sentiment-churn/SKILL.md and do it.",
     "package": {

@@ -11,7 +11,7 @@ library solution:
 - Solution: `procurement-support`
 - Name: Discount Finder Agent
 
-It owns both routes: the code route (the user answers one question: yes or no)
-and the browser route (built in VS Code's built-in browser while they watch).
+Use its browser route first: build it in VS Code's built-in browser while they
+watch, checking every page. Its code route (scripts) is only the fallback.
 Every copilot gets its own solution under the `Brainstem` publisher, except the
 ready-made export, which keeps its own publisher.

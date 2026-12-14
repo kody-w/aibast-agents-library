@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/staffing-territory-planning/SKILL.md",
-      "sha256": "f693b4de7a38845ec120043d2aa4d59215947cb9c285b4cd3fa354be35e9e31f"
+      "sha256": "2126adc9cbb382ea54dd8244cc432373f65e6aad8eeb083eb37e25c0547015a1"
     },
     "prompt": "Get {pages}solutions/staffing-territory-planning/SKILL.md and do it.",
     "package": {

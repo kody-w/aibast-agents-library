@@ -154,7 +154,7 @@
   "get": {
     "instructions": {
       "path": "solutions/sales-qualification/SKILL.md",
-      "sha256": "19066ab2857957bd8162c773aee304f5d8aa0c16d02bee9646ccae64897aefab"
+      "sha256": "c5db32c493b9cd6200e7d44799c62af916adb5504a39468b682354f8e3114f43"
     },
     "prompt": "Get {pages}solutions/sales-qualification/SKILL.md and do it.",
     "package": {
