@@ -161,7 +161,7 @@
   "get": {
     "instructions": {
       "path": "solutions/solution-design-review/SKILL.md",
-      "sha256": "d55bcaf75d5895fa2fc7d79cd4ec5469bd01dda112e91cf55196d020f11f7e9e"
+      "sha256": "ccc5b222feae8af0150b2091d100b845f5a7cda879ddf74fc5353ede5a10a8eb"
     },
     "prompt": "Get {pages}solutions/solution-design-review/SKILL.md and do it.",
     "package": {

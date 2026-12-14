@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/inventory-visibility/SKILL.md",
-      "sha256": "ac2d438b8409c5a7ed1f2e3a4dcdfbe4ad5321749a4757b1dd4dd0ec33d3f35e"
+      "sha256": "8ab79591f65582e5dc81f39d39d1ba591b93163203484840e593bda53c74c4ea"
     },
     "prompt": "Get {pages}solutions/inventory-visibility/SKILL.md and do it.",
     "package": {

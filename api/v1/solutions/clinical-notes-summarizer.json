@@ -145,7 +145,7 @@
   "get": {
     "instructions": {
       "path": "solutions/clinical-notes-summarizer/SKILL.md",
-      "sha256": "714dcfe5529b148e59028201bcbd06fb817d900a6c6d8fce9b95d0dfa39211a3"
+      "sha256": "d4c0edb88acebe7865d854af10ef83b32c0ae3336a2679d68dcb9be7328a551e"
     },
     "prompt": "Get {pages}solutions/clinical-notes-summarizer/SKILL.md and do it.",
     "package": {

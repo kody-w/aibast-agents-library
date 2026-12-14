@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/prior-authorization/SKILL.md",
-      "sha256": "a64177230e703c3b7b3a03266627055c03ed6a0bc070579ef51a648a5b96c8f1"
+      "sha256": "0ac408e25538bf3bb5272232ac77f71c439bfb26fb8f956b2970d0d323b9ff25"
     },
     "prompt": "Get {pages}solutions/prior-authorization/SKILL.md and do it.",
     "package": {

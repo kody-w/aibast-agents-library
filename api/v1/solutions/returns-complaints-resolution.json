@@ -147,7 +147,7 @@
   "get": {
     "instructions": {
       "path": "solutions/returns-complaints-resolution/SKILL.md",
-      "sha256": "c56115633610d966265245c9ee3c87ce9f6629120a591fc387d6700234714986"
+      "sha256": "025a3e107a3bc86c61cb2827243fd8f4e7c1a4a17b5d678f87fbb48be65d24f2"
     },
     "prompt": "Get {pages}solutions/returns-complaints-resolution/SKILL.md and do it.",
     "package": {

@@ -6,10 +6,13 @@ the build lands in its own pull request.
 
 ## Rules that never change
 
-- **Two routes, the person picks.** The browser route builds the copilot in
-  Copilot Studio inside VS Code's built-in browser while the person watches.
-  The code route does the same work with scripts (the deploy agent and the
-  Power Platform CLI, or the Copilot Studio plugin).
+- **Browser route first, code route as the fallback.** The browser route builds
+  the copilot in Copilot Studio inside VS Code's built-in browser while the
+  person watches, checking every page, so the result matches the source. The
+  code route (the deploy agent and the Power Platform CLI, or the Copilot
+  Studio plugin) is used only when the browser route cannot run, because its
+  imports have not always matched the source; its result is then checked and
+  fixed in the browser.
 - **One solution per copilot.** Every copilot gets its own new solution, named
   after it. Never the Default Solution, never two copilots in one solution.
 - **Brainstem is the publisher.** Display name `Brainstem`, name `brainstem`,

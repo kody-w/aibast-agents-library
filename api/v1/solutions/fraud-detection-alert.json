@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/fraud-detection-alert/SKILL.md",
-      "sha256": "68263883f104b8a335c73b8b81945bd273bd1ec40cee4e4a427c2f312f7ba69c"
+      "sha256": "1ce10a5892c3514e5f96f40fe27b9b73179f3a50c27a41139cb7a62a8b2db00f"
     },
     "prompt": "Get {pages}solutions/fraud-detection-alert/SKILL.md and do it.",
     "package": {

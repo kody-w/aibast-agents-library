@@ -145,7 +145,7 @@
   "get": {
     "instructions": {
       "path": "solutions/contract-risk-review/SKILL.md",
-      "sha256": "06f24cc73ded0d33dd198814157a92c61a7edfca8800782e2b88965f71ec15e0"
+      "sha256": "b483cc7fd0cea5b244bb38e6adaef739dcd94d597c3014b5711b5f36e378cc72"
     },
     "prompt": "Get {pages}solutions/contract-risk-review/SKILL.md and do it.",
     "package": {

@@ -147,7 +147,7 @@
   "get": {
     "instructions": {
       "path": "solutions/customer-loyalty-rewards/SKILL.md",
-      "sha256": "ac962cf8f1953c0bf457f53f21d7625683e3a415a758d57c3f520a34d50d2577"
+      "sha256": "4e3c64ced3bd3632113865072cb2e662e8d8120458a345c3f7080bac6247dd15"
     },
     "prompt": "Get {pages}solutions/customer-loyalty-rewards/SKILL.md and do it.",
     "package": {

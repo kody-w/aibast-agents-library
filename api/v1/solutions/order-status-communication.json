@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/order-status-communication/SKILL.md",
-      "sha256": "d7d52ad187caa222723c55a4049efd2d48ffee142add07ddbeec5198cb204e82"
+      "sha256": "a02b0bb890fb88d380b8a105fa7b6fa1cef70c6e2ebfb31bbdc79e663aade702"
     },
     "prompt": "Get {pages}solutions/order-status-communication/SKILL.md and do it.",
     "package": {
