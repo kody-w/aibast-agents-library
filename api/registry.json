@@ -1,13 +1,13 @@
 {
   "schema": "aibast-library-api/1.0",
-  "generated": "2026-12-14T01:57:34Z",
+  "generated": "2026-12-14T12:45:25Z",
   "spec": "rapp-static-api/1.1",
   "name": "aibast-library-api",
   "pages": "https://microsoft.github.io/aibast-agents-library/",
   "raw": "https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/",
   "summary": {
     "solutions": 72,
-    "agents": 95,
+    "agents": 96,
     "stacks": 73,
     "scenarios": 394,
     "recorded": 384,
@@ -143,6 +143,13 @@
       "sha256": "c56998ccd3c071db1e50bfe48317665e0eedfe626c7149a95e1ed025b86de0fa",
       "sha8": "c56998ccd3c0",
       "version": "api/versions/catalog/claims-processing/c56998ccd3c0.json"
+    },
+    {
+      "name": "catalog/claude-ai-to-agent-py-to-copilot-studio-migration",
+      "path": "api/v1/catalog/claude-ai-to-agent-py-to-copilot-studio-migration.json",
+      "sha256": "818506b2e074ec9ae55fb8e7e2ec7d2b21f878e513c8e10edc0f47d27cc69520",
+      "sha8": "818506b2e074",
+      "version": "api/versions/catalog/claude-ai-to-agent-py-to-copilot-studio-migration/818506b2e074.json"
     },
     {
       "name": "catalog/client-health-score",
@@ -693,9 +700,9 @@
     {
       "name": "index",
       "path": "api/v1/index.json",
-      "sha256": "94ea54892d1f5e7bffd9379d435c26abbb05ab042b92000e0a2209942db16c6b",
-      "sha8": "94ea54892d1f",
-      "version": "api/versions/index/94ea54892d1f.json"
+      "sha256": "7e2279dd55aaa4da53cebc45cc9548c8fdf256ad191a49af361e259fefe12d1f",
+      "sha8": "7e2279dd55aa",
+      "version": "api/versions/index/7e2279dd55aa.json"
     },
     {
       "name": "media/account-intelligence",
@@ -4802,9 +4809,9 @@
     {
       "name": "status",
       "path": "api/v1/status.json",
-      "sha256": "64dff15c30383c611f153f648729c7a32c2bbd821ae82d740553706d5041e6fd",
-      "sha8": "64dff15c3038",
-      "version": "api/versions/status/64dff15c3038.json"
+      "sha256": "2dd89cde726652d1522c6fef436977981900ab4bf57ea945946d3abdfb129709",
+      "sha8": "2dd89cde7266",
+      "version": "api/versions/status/2dd89cde7266.json"
     },
     {
       "name": "surfaces/cowork",

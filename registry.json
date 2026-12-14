@@ -1,9 +1,9 @@
 {
   "schema": "rapp-registry/1.0",
   "version": "1.0.0",
-  "generated_at": "2026-11-16T20:26:16.039927+00:00",
+  "generated_at": "2026-12-14T12:45:10.002909+00:00",
   "stats": {
-    "total_agents": 95,
+    "total_agents": 96,
     "publishers": 1,
     "categories": 13,
     "total_stacks": 73,
@@ -16,8 +16,8 @@
     "curated_copy_solutions": 72,
     "solution_onepagers": 72,
     "solution_demo_videos": 64,
-    "total_lines": 52171,
-    "total_kb": 2631.7,
+    "total_lines": 52831,
+    "total_kb": 2665.3,
     "total_first_party": 22,
     "first_party_available": 13,
     "first_party_preview": 9,
@@ -64,7 +64,7 @@
     ],
     "tier_counts": {
       "verified": 92,
-      "pilot": 3
+      "pilot": 4
     }
   },
   "stacks": [
@@ -20166,6 +20166,38 @@
         "Synthetic data",
         "Production pattern"
       ]
+    },
+    {
+      "schema": "rapp-agent/1.0",
+      "name": "@aibast-agents-library/claude-ai-to-agent-py-to-copilot-studio-migration",
+      "version": "0.1.0",
+      "display_name": "claude.ai to agent.py to Copilot Studio migration",
+      "description": "Moves a claude.ai Project into a portable agent.py on the person's computer, then guides its build in their own Copilot Studio through VS Code's built-in browser, step by step, with screenshots as proof and a follow-along tutorial.",
+      "author": "AIBAST",
+      "tags": [
+        "migration",
+        "claude-ai",
+        "copilot-studio",
+        "browser-route",
+        "tutorial"
+      ],
+      "category": "general",
+      "quality_tier": "pilot",
+      "requires_env": [],
+      "dependencies": [
+        "@rapp/basic-agent"
+      ],
+      "_file": "agents/@aibast-agents-library/templates/claude_ai_to_agent_py_to_copilot_studio_migration_agent.py",
+      "_size_kb": 33.6,
+      "_lines": 660,
+      "_sha256": "803fd3716a22ae1548f495bffc841f1618b16fbe95b5b7a45f26d24385cfd188",
+      "_install_prefix": "claude_ai_to_agent_py_to_copilot_studio_migration__",
+      "_install_filename": "claude_ai_to_agent_py_to_copilot_studio_migration__803fd3716a22_agent.py",
+      "_stack": null,
+      "_stack_vertical": null,
+      "_synthetic_data": false,
+      "_catalog_kind": "template",
+      "_readiness": []
     },
     {
       "schema": "rapp-agent/1.0",

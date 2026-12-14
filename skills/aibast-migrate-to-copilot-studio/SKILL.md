@@ -33,6 +33,24 @@ Speak in plain words. Keep replies short. When you talk to the person, call it
 - **Look at every page.** Review each page in the built-in browser before and
   after each step, and stop when what you see is not what you expected.
 
+## The same steps as an agent.py
+
+`claude_ai_to_agent_py_to_copilot_studio_migration_agent.py` does this skill as
+one file. Load it in the person's Brainstem or run it from a terminal
+(`python3 <file> status`). Get it from
+`https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/agents/@aibast-agents-library/templates/claude_ai_to_agent_py_to_copilot_studio_migration_agent.py`.
+You still read every page in the built-in browser; the agent keeps the rest:
+
+- `start`, then `save_project` with what you read. It writes the folder below and
+  checks the file and instruction counts against the page.
+- `queue_chats` and `save_chat` for chats, in Brainstem chat format.
+- `convert` writes the `agent.py`; `brainstem_import` adds it only with `confirm`.
+- `steps` lists every step for this project with what the page must show. Do each
+  step in the browser and call `record` with its screenshot; a step without a
+  screenshot, or one whose page did not match, stops the run until it is fixed.
+- `tutorial` writes `copilot-studio/tutorial.html` and `TUTORIAL.md` from the
+  recorded steps, so someone can follow the same build by hand.
+
 ## 1. Read the project
 
 1. Open `https://claude.ai/projects` with your open-browser tool, or the VS Code
