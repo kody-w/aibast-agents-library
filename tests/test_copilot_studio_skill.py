@@ -17,12 +17,20 @@ def _solution_skills():
 def test_owner_skill_keeps_both_routes_and_the_rules():
     text = OWNER.read_text(encoding="utf-8")
     for marker in (
-        "## Code route (library solution)", "## Browser route", "VS Code's built-in browser",
+        "## Code route (fallback, library solution)", "## Browser route", "VS Code's built-in browser",
         "One solution per copilot", "`Brainstem`", "`brainstm`", "Look at every page",
         "Stop at Draft", "Never ask for, type or store a password",
         "fit_frames.py", "audit_workshop_course_rollout.py --slug",
     ):
         assert marker in text, marker
+
+
+def test_browser_route_comes_first_and_code_route_is_the_fallback():
+    text = OWNER.read_text(encoding="utf-8")
+    assert text.index("## Browser route") < text.index("## Code route (fallback")
+    pick = text[text.index("## Pick the route"):text.index("## Browser route")]
+    assert "Use the **browser route** for every copilot" in pick
+    assert "**code route** only as a fallback" in pick
 
 
 def test_deploy_agent_checksum_lives_in_the_owner_skill_and_matches():

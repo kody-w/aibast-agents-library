@@ -188,7 +188,7 @@
   "get": {
     "instructions": {
       "path": "solutions/care-gap-closure/SKILL.md",
-      "sha256": "c1458801633eadb73258ab9db46fc364cb4911d0cba669c212c7731568a3b87c"
+      "sha256": "5b2db1a9234426782c467c2a4a8391b5c31d1d179c2d31b667d82e538fdeb958"
     },
     "prompt": "Get {pages}solutions/care-gap-closure/SKILL.md and do it.",
     "package": {

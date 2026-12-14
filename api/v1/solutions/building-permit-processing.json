@@ -154,7 +154,7 @@
   "get": {
     "instructions": {
       "path": "solutions/building-permit-processing/SKILL.md",
-      "sha256": "ddfc196fb5a84479fcccc34b6dfd9ee9a2fe87eaeb07b0901c65ae2aa908dec0"
+      "sha256": "d54c8d81bd7b3139150ad80e6f6314b3fa1f3aa17f11caf8e0c90f1365f7ffde"
     },
     "prompt": "Get {pages}solutions/building-permit-processing/SKILL.md and do it.",
     "package": {

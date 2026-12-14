@@ -145,7 +145,7 @@
   "get": {
     "instructions": {
       "path": "solutions/supplier-risk-monitoring/SKILL.md",
-      "sha256": "3e4e44736ee60d4c292a7216b40c20aefdbfe1bf4a60e5d50ebf944566f3e38b"
+      "sha256": "27f25e71339f5d7dace6f24c791b138b33da6832a3da1e26e080ee420722a777"
     },
     "prompt": "Get {pages}solutions/supplier-risk-monitoring/SKILL.md and do it.",
     "package": {

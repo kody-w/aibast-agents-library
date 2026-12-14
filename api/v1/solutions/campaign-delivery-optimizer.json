@@ -141,7 +141,7 @@
   "get": {
     "instructions": {
       "path": "solutions/campaign-delivery-optimizer/SKILL.md",
-      "sha256": "1d5336bb9737e50c34331d66e0a52843d3091825c1f784935b253757c8c74c39"
+      "sha256": "f5d8877d57c3acb08817a9768aff709ab71d7cf951a3901fd15b84b767093994"
     },
     "prompt": "Get {pages}solutions/campaign-delivery-optimizer/SKILL.md and do it.",
     "package": {

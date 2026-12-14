@@ -188,7 +188,7 @@
   "get": {
     "instructions": {
       "path": "solutions/license-renewal-expansion/SKILL.md",
-      "sha256": "9c01e7a05d16f6e45a3c8646a5a773c17ea078cdb4c8cdf5fbd37ee767b84584"
+      "sha256": "55792c34bbf3eca4483abf8e6df38db80cea6e3b8a2291078b61d0bb33ba58e1"
     },
     "prompt": "Get {pages}solutions/license-renewal-expansion/SKILL.md and do it.",
     "package": {

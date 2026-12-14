@@ -153,7 +153,7 @@
   "get": {
     "instructions": {
       "path": "solutions/wealth-insights-generator/SKILL.md",
-      "sha256": "9931020932be23af7a6beb3e40cb1d396ae53cb52366dc6d8c3bff9e71387f0c"
+      "sha256": "e39fc3017da0626633db9214c8ddd7f14392c06d23acc2a24948b9bcf593bfaa"
     },
     "prompt": "Get {pages}solutions/wealth-insights-generator/SKILL.md and do it.",
     "package": {

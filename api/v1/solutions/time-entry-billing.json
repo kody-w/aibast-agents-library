@@ -153,7 +153,7 @@
   "get": {
     "instructions": {
       "path": "solutions/time-entry-billing/SKILL.md",
-      "sha256": "32df1380fdc056507c55c14642c9eabfdb51efbbf54028e40478e4e7ed13b1a0"
+      "sha256": "274a8efcefec9f70f6b2dba50b31bac5e4e98780cb2aecb05d2dca1664a56d6a"
     },
     "prompt": "Get {pages}solutions/time-entry-billing/SKILL.md and do it.",
     "package": {

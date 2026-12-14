@@ -33,6 +33,24 @@ Speak in plain words. Keep replies short. When you talk to the person, call it
 - **Look at every page.** Review each page in the built-in browser before and
   after each step, and stop when what you see is not what you expected.
 
+## The same steps as an agent.py
+
+`claude_ai_to_agent_py_to_copilot_studio_migration_agent.py` does this skill as
+one file. Load it in the person's Brainstem or run it from a terminal
+(`python3 <file> status`). Get it from
+`https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/agents/@aibast-agents-library/templates/claude_ai_to_agent_py_to_copilot_studio_migration_agent.py`.
+You still read every page in the built-in browser; the agent keeps the rest:
+
+- `start`, then `save_project` with what you read. It writes the folder below and
+  checks the file and instruction counts against the page.
+- `queue_chats` and `save_chat` for chats, in Brainstem chat format.
+- `convert` writes the `agent.py`; `brainstem_import` adds it only with `confirm`.
+- `steps` lists every step for this project with what the page must show. Do each
+  step in the browser and call `record` with its screenshot; a step without a
+  screenshot, or one whose page did not match, stops the run until it is fixed.
+- `tutorial` writes `copilot-studio/tutorial.html` and `TUTORIAL.md` from the
+  recorded steps, so someone can follow the same build by hand.
+
 ## 1. Read the project
 
 1. Open `https://claude.ai/projects` with your open-browser tool, or the VS Code
@@ -40,16 +58,41 @@ Speak in plain words. Keep replies short. When you talk to the person, call it
 2. Read the page and list the projects by name. **Ask the user** which to move.
 3. For each chosen project, open it and save, word for word:
    - its name and description;
-   - its custom instructions (open the instructions panel to see the full text);
-   - each knowledge file: open its preview and save the full text. If a file is
-     a PDF, a Word file or an image, ask the person to download it from that
-     page, and keep the downloaded file as it is;
+   - its custom instructions: choose **Edit instructions** (only shown when the
+     project has instructions), copy the text box, then close it without saving;
+   - each knowledge file: choose **Show context**, then open each row's preview.
+     The preview draws only the lines on screen, so read every line from the
+     page's file view, not just the visible text. HTML files open in **Preview**;
+     switch the view to **Code** first. Keep each file under its original name.
+     Two files can share a name; keep both. The file menu only offers
+     **Remove from project**; never choose it. If a file is a PDF, a Word file or
+     an image, ask the person to download it from that page and keep it as is;
    - up to five sample questions: the project's conversation starters, or ask
      the person for the questions they ask it most.
 4. Write them to `~/.brainstem/migrations/<project-slug>/`:
    `assistant.json` (`{"name", "description", "starters": [...]}`),
-   `instructions.md`, and `knowledge/` (text as `.md` or `.txt`, other files as
-   downloaded). Tell the person what you saved: names and counts only.
+   `instructions.md`, and `knowledge/` (every file under its original name).
+5. Check the count: each project page shows "N files" under Context and
+   whether it has instructions. Your folder must match both. Tell the person what
+   you saved: names and counts only.
+
+### Chats (when the person wants their history too)
+
+Ask first. Then list every chat: open `https://claude.ai/recents` and keep
+scrolling until the list stops growing (it holds years of chats; the first
+screen is not all of them). Add the chat links shown on each project page. Open
+each chat, scroll to the top until no older messages load, and save it as a
+Brainstem chat file, so the person can open it with the Brainstem's **Import**:
+
+    {"exported_at": "...", "session_id": "<chat id>", "brainstem_version": "migrated",
+     "model": "unknown", "title": "<chat title>", "turns": [{"role": "user"|"assistant", "content": "..."}]}
+
+Save it as `chats/<chat id>.json` in its project's folder, or in `_chats/chats/`
+for a chat outside any project. Drop the screen-reader labels "You said:" and
+"Claude responded:" from the start of each turn. A chat that shows "Send a
+message to get started." is empty; list it, but don't save it. Work in short
+batches (about 60 chats) so a dropped browser connection loses little, and keep
+a list of chats still to read so you can resume.
 
 If the person already has a data export from that service, use its project
 folder instead of reading the pages, after they point you to it.

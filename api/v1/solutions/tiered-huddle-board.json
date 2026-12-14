@@ -148,7 +148,7 @@
   "get": {
     "instructions": {
       "path": "solutions/tiered-huddle-board/SKILL.md",
-      "sha256": "f7febcec1b2154b953093cf6ca28a201299b454c9d776c7ffa1e79ae4fb82c66"
+      "sha256": "5a79e52a5bf89eb5346f9603627640e5cd1c9cc93504ee62d17b598038367346"
     },
     "prompt": "Get {pages}solutions/tiered-huddle-board/SKILL.md and do it.",
     "package": {

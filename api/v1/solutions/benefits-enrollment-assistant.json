@@ -167,7 +167,7 @@
   "get": {
     "instructions": {
       "path": "solutions/benefits-enrollment-assistant/SKILL.md",
-      "sha256": "2ffdca1d0f65fee6ae619791da6ff32265d119db6f42aac8a9c247031aa97351"
+      "sha256": "4daaa2dfc7de46881cba2b0578797c7f0362e595d337f243dab8ddf36692f249"
     },
     "prompt": "Get {pages}solutions/benefits-enrollment-assistant/SKILL.md and do it.",
     "package": {

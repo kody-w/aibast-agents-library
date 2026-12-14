@@ -140,7 +140,7 @@
   "get": {
     "instructions": {
       "path": "solutions/supply-chain-disruption-alert/SKILL.md",
-      "sha256": "a68ece955ca36b6a2fb44cc7900c4c7690d5aa4dfded6a469e48e3f3f4332e00"
+      "sha256": "d5159247734b451ba180411f991c41d3c122b3701a73428f39bd41effd7d9544"
     },
     "prompt": "Get {pages}solutions/supply-chain-disruption-alert/SKILL.md and do it.",
     "package": {

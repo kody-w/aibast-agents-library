@@ -146,7 +146,7 @@
   "get": {
     "instructions": {
       "path": "solutions/maintenance-scheduling/SKILL.md",
-      "sha256": "123463a64784c28c927e9dc4074907cb775bfd7b4e39af1317c845c2a1ce7a03"
+      "sha256": "702cf407d80e4306067076afbc0be74a7257e1e86ae139091cb7aef141be2659"
     },
     "prompt": "Get {pages}solutions/maintenance-scheduling/SKILL.md and do it.",
     "package": {
