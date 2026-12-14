@@ -5,12 +5,13 @@ The migration skill (skills/aibast-migrate-to-copilot-studio) reads a project in
 
     <folder>/assistant.json    {"name", "description", "starters": [...]}
     <folder>/instructions.md   the project's custom instructions
-    <folder>/knowledge/        the project's knowledge files as .md or .txt
+    <folder>/knowledge/        the project's knowledge files, under their original names
 
 This writes <folder>/<slug>_agent.py: a single-file, standard-library RAPP agent that carries the instructions and
 knowledge, so the same assistant runs in a Brainstem, an Azure Function, or anything that can load agent.py, and is
 the source for a Copilot Studio build. Key-looking values are redacted with the AI migration agent's own rules.
-Other knowledge files (PDF, Word, images) are not embedded; they are listed so they can be uploaded directly.
+Any knowledge file that is UTF-8 text (Markdown, JSON, HTML, code, ...) is embedded. Binary files (PDF, Word,
+images), and text past the size cap, are not embedded; they are listed so they can be uploaded directly.
 
     python tools/assistant_to_agent.py <folder>
 """
@@ -22,8 +23,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MIGRATION_AGENT = ROOT / "docs" / "experimental" / "ai-migration" / "ai_migration_agent.py"
-TEXT_SUFFIXES = {".md", ".txt"}
 MAX_EMBEDDED_CHARS = 2_000_000
+BINARY_SUFFIXES = {".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".png", ".jpg", ".jpeg", ".gif",
+                   ".webp", ".zip", ".mp3", ".mp4", ".wav"}
 
 
 def _redact_text():
@@ -31,6 +33,18 @@ def _redact_text():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.redact_text
+
+
+def _read_text(path):
+    if path.suffix.lower() in BINARY_SUFFIXES:
+        return None
+    data = path.read_bytes()
+    if b"\x00" in data:
+        return None
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
 
 
 def slug(text):
@@ -131,20 +145,25 @@ def build(folder):
     for path in sorted(kdir.iterdir()) if kdir.is_dir() else []:
         if not path.is_file():
             continue
-        if path.suffix.lower() not in TEXT_SUFFIXES:
+        raw = _read_text(path)
+        if raw is None:
             not_embedded.append(path.name)
             continue
-        text = redact(path.read_text(encoding="utf-8", errors="replace"))
+        text = redact(raw)
+        if total + len(text) > MAX_EMBEDDED_CHARS:
+            not_embedded.append(path.name)
+            continue
         total += len(text)
         knowledge[path.name] = text
-    if total > MAX_EMBEDDED_CHARS:
-        raise SystemExit(f"knowledge is {total} characters; split it or upload the files to Copilot Studio directly")
     s = slug(name)
-    cls = "".join(part.title() for part in s.split("_")) + "Agent"
+    agent_name = "".join(part.title() for part in s.split("_"))
+    if agent_name[0].isdigit():
+        agent_name = "Migrated" + agent_name
+    cls = agent_name + "Agent"
     source = TEMPLATE.format(
         name=name, slug=s, description=description, instructions=instructions, knowledge=knowledge,
         starters=[str(x) for x in meta.get("starters") or []], cls=cls,
-        agent_name="".join(part.title() for part in s.split("_")),
+        agent_name=agent_name,
         tool_description=f"Ask {name} (migrated assistant). {description}",
     )
     compile(source, f"{s}_agent.py", "exec")

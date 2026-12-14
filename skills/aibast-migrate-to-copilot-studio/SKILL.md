@@ -40,16 +40,41 @@ Speak in plain words. Keep replies short. When you talk to the person, call it
 2. Read the page and list the projects by name. **Ask the user** which to move.
 3. For each chosen project, open it and save, word for word:
    - its name and description;
-   - its custom instructions (open the instructions panel to see the full text);
-   - each knowledge file: open its preview and save the full text. If a file is
-     a PDF, a Word file or an image, ask the person to download it from that
-     page, and keep the downloaded file as it is;
+   - its custom instructions: choose **Edit instructions** (only shown when the
+     project has instructions), copy the text box, then close it without saving;
+   - each knowledge file: choose **Show context**, then open each row's preview.
+     The preview draws only the lines on screen, so read every line from the
+     page's file view, not just the visible text. HTML files open in **Preview**;
+     switch the view to **Code** first. Keep each file under its original name.
+     Two files can share a name; keep both. The file menu only offers
+     **Remove from project**; never choose it. If a file is a PDF, a Word file or
+     an image, ask the person to download it from that page and keep it as is;
    - up to five sample questions: the project's conversation starters, or ask
      the person for the questions they ask it most.
 4. Write them to `~/.brainstem/migrations/<project-slug>/`:
    `assistant.json` (`{"name", "description", "starters": [...]}`),
-   `instructions.md`, and `knowledge/` (text as `.md` or `.txt`, other files as
-   downloaded). Tell the person what you saved: names and counts only.
+   `instructions.md`, and `knowledge/` (every file under its original name).
+5. Check the count: each project page shows "N files" under Context and
+   whether it has instructions. Your folder must match both. Tell the person what
+   you saved: names and counts only.
+
+### Chats (when the person wants their history too)
+
+Ask first. Then list every chat: open `https://claude.ai/recents` and keep
+scrolling until the list stops growing (it holds years of chats; the first
+screen is not all of them). Add the chat links shown on each project page. Open
+each chat, scroll to the top until no older messages load, and save it as a
+Brainstem chat file, so the person can open it with the Brainstem's **Import**:
+
+    {"exported_at": "...", "session_id": "<chat id>", "brainstem_version": "migrated",
+     "model": "unknown", "title": "<chat title>", "turns": [{"role": "user"|"assistant", "content": "..."}]}
+
+Save it as `chats/<chat id>.json` in its project's folder, or in `_chats/chats/`
+for a chat outside any project. Drop the screen-reader labels "You said:" and
+"Claude responded:" from the start of each turn. A chat that shows "Send a
+message to get started." is empty; list it, but don't save it. Work in short
+batches (about 60 chats) so a dropped browser connection loses little, and keep
+a list of chats still to read so you can resume.
 
 If the person already has a data export from that service, use its project
 folder instead of reading the pages, after they point you to it.
