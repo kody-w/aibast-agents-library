@@ -126,6 +126,49 @@ projects. Built in #783.
 3. **Build it in Copilot Studio.** The owner skill's browser route builds it in
    its own solution under the `Brainstem` publisher, and stops at Draft.
 
+### Phase 3 workshop: host it like the other workshops
+
+A first real run (35 projects, about 2,900 chats) showed the steps work and
+what trips people up. Teach it as a hosted workshop so others can do it fresh.
+
+**Where it lives.** A stand-alone skill workshop at
+`docs/workshops/claude-to-copilot-studio/`, linked from the Workshops section,
+like `docs/any-ai/` and `docs/practice/session.html`. It is not a 73rd catalog
+workshop: catalog workshops are industry solutions under `solutions/<slug>/`,
+and the workshop and Academy gates count exactly 72 of them. A migration has
+no industry copilot of its own, so that shape does not fit.
+
+**What it holds.**
+- `index.html`: about 60 to 90 minutes in three modules that match the skill:
+  1. Land it locally: read a claude.ai project in VS Code's built-in browser
+     and save its instructions, files and (optionally) chats.
+  2. Keep it as agent.py: convert it and test it side by side in a Brainstem.
+  3. Build it in Copilot Studio: its own solution, `Brainstem` publisher,
+     tested, left as a Draft.
+- Easy Mode (paste one prompt, watch the AI do it) and Manual mode (click it
+  yourself, one screenshot per step), like the catalog workshops.
+- A practice project: a fictional assistant the attendee creates in claude.ai
+  first, so nobody migrates real work in a room and every screenshot matches.
+- A checkpoint after each module: the file and instruction counts match
+  claude.ai; the agent.py answers the sample question; the Solutions page
+  shows the copilot in its own solution under `Brainstem`.
+- Downloads: the two skills, `tools/assistant_to_agent.py` and its redaction
+  helper, as one zip.
+- Facilitator notes: setup (a Copilot Studio sandbox or trial, VS Code with
+  GitHub Copilot), timings, and the known snags and their fixes.
+
+**Screenshots.** Captured from the practice project in VS Code's built-in
+browser, then normalized with `tools/workshop_reshoot/fit_frames.py` to the
+site's 1424-pixel, quality-75 frames. Never capture a real person's projects
+or chats.
+
+**Order.**
+1. This plan.
+2. Build PR: the page, practice project, downloads, facilitator notes and a
+   test that checks the links, the three checkpoints and the zip's contents.
+3. Run the practice project through all three modules in the browser and add
+   the screenshots. Module 3 is also the first end-to-end browser build.
+
 ## Open decision
 
 **Ready-made exports and the publisher.** The 72 ready-made exports ship under
@@ -145,3 +188,5 @@ ready-made exports, and everything an AI builds itself uses `Brainstem`.
   gets one prompt that builds their own industry version in Copilot Studio.
 - Phase 3: a person moves a claude.ai project to an `agent.py` they keep and a
   Draft copilot in their Copilot Studio, watching every step.
+- Phase 3 workshop: someone new can follow the hosted workshop page with the
+  practice project and pass all three checkpoints.
