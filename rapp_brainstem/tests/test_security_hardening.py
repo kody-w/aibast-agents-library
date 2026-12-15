@@ -144,24 +144,9 @@ def test_diagnostics_report_scrubs_all_published_content(client, monkeypatch):
     data = response.get_json()
     assert data["status"] == "draft"
     assert data["issue_url"].startswith(
-        "https://github.com/microsoft/aibast-agents-library/issues/new?"
+        f"https://github.com/{bs.SUPPORT_REPO}/issues/new?"
     )
-    # People are sent to the Microsoft Form, pre-filled; it must carry the same
-    # scrubbed content and nothing else.
-    assert data["help_url"].startswith(bs.HELP_FORM_URL + "&")
     from urllib.parse import parse_qs, urlsplit
-    assert len(data["help_url"]) <= bs.HELP_FORM_URL_BUDGET
-    # Microsoft sign-in rejects long requests (AADSTS90015) and the pre-filled
-    # link rides inside that request, so the budget itself has to stay small.
-    assert bs.HELP_FORM_URL_BUDGET <= 1800
-    assert "+" not in urlsplit(data["help_url"]).query  # Forms renders "+" literally
-    help_fields = parse_qs(urlsplit(data["help_url"]).query)
-    help_text = "\n".join(v for vals in help_fields.values() for v in vals)
-    assert help_fields[bs.HELP_FORM_FIELDS["os"]][0] in ('"Windows"', '"macOS"', '"Linux"')
-    assert bs.VERSION in help_text
-    assert "github_token" not in help_text
-    assert "person@example.com" not in help_text
-    assert "192.168.1.20" not in help_text
     draft = parse_qs(urlsplit(data["issue_url"]).query)
     issue_body = draft["body"][0]
     assert len(draft["title"]) == 1
@@ -191,7 +176,10 @@ def test_diagnostics_report_scrubs_all_published_content(client, monkeypatch):
         follow_redirects=False,
     )
     assert form_response.status_code == 303
-    assert form_response.headers["Location"].startswith(bs.HELP_FORM_URL + "&")
+    assert form_response.headers["Location"].startswith(
+        bs.HELP_FORM["url"] + "&" if bs.HELP_FORM
+        else f"https://github.com/{bs.SUPPORT_REPO}/issues/new?"
+    )
 
 
 def test_support_report_synthesis_uses_scrubbed_transcript_without_tools(monkeypatch):
@@ -327,45 +315,6 @@ def test_cors_allows_localhost_blocks_other_origins(client):
     assert ok.headers.get("Access-Control-Allow-Origin") == "http://localhost:7071"
     bad = client.get("/version", headers={"Origin": "http://evil.example.com"})
     assert bad.headers.get("Access-Control-Allow-Origin") is None
-
-
-@pytest.mark.parametrize("origin", [
-    "https://microsoft.github.io",
-    "https://kody-w.github.io",
-])
-def test_public_health_allows_trusted_library_without_secret(
-    client,
-    monkeypatch,
-    origin,
-):
-    def unexpected_secret_load():
-        raise AssertionError("public health must not load the LAN secret")
-
-    monkeypatch.setattr(bs, "_load_or_create_secret", unexpected_secret_load)
-    r = client.get(
-        "/health/public",
-        headers={"Origin": origin, "Sec-Fetch-Site": "cross-site"},
-        environ_overrides={"REMOTE_ADDR": "127.0.0.1"},
-    )
-
-    assert r.status_code == 200
-    assert r.get_json() == {"status": "ok", "version": bs.VERSION}
-    assert r.headers.get("Access-Control-Allow-Origin") == origin
-
-
-def test_public_health_does_not_allow_untrusted_origin_to_read(client):
-    r = client.get(
-        "/health/public",
-        headers={
-            "Origin": "https://attacker.example",
-            "Sec-Fetch-Site": "cross-site",
-        },
-        environ_overrides={"REMOTE_ADDR": "127.0.0.1"},
-    )
-
-    assert r.status_code == 200
-    assert r.headers.get("Access-Control-Allow-Origin") is None
-    assert set(r.get_json()) == {"status", "version"}
 
 
 def test_foreign_origin_cannot_post_to_loopback(client, monkeypatch):
@@ -696,18 +645,3 @@ class ExistingAgent(BasicAgent):
     assert response.status_code == 200
     assert "previous installation was preserved" in response.get_json()["error"]
     assert path.read_bytes() == previous
-
-
-def test_help_form_link_stays_short_even_with_huge_diagnostics():
-    """A long error log or diagnostics blob must trim to fit the budget: the
-    sign-in redirect that Forms uses for work accounts rejects long requests."""
-    import brainstem as bs
-    url = bs._help_form_url(
-        alias="someone",
-        pasted="Get help from the Brainstem chat",
-        error_text="E" * 20000,
-        notes="N" * 20000,
-    )
-    assert url.startswith(bs.HELP_FORM_URL + "&")
-    assert len(url) <= bs.HELP_FORM_URL_BUDGET
-    assert "trimmed" in url

@@ -86,10 +86,6 @@ _LOCALHOST_ORIGIN_RE = re.compile(
     r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$", re.IGNORECASE
 )
 CORS(app, origins=_LOCALHOST_ORIGIN_RE)
-_TRUSTED_LIBRARY_ORIGINS = (
-    "https://microsoft.github.io",
-    "https://kody-w.github.io",
-)
 
 # Cap request bodies so one giant POST can't exhaust memory (OOM). 16 MiB dwarfs any
 # real agent .py, voice.zip, or chat payload while blocking abuse; Flask returns 413.
@@ -468,27 +464,95 @@ _version_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "VERSIO
 VERSION = open(_version_file, encoding="utf-8").read().strip() if os.path.exists(_version_file) else "0.0.0"
 
 COPILOT_TOKEN_URL = "https://api.github.com/copilot_internal/v2/token"
-# Where the in-app "Get Help" flow sends people: the library's Microsoft Form
-# "Brainstem install: report a problem", opened PRE-FILLED so the person only
-# reviews and presses Submit. Each key is one form question (Forms pre-fill
-# passes answers as r<question id>=value; choice answers travel quoted).
-SUPPORT_REPO = "microsoft/aibast-agents-library"  # engineering tracker, not a help desk
-HELP_FORM_URL = (
-    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx"
-    "?id=v4j5cvGGr0GRqy180BHbR7RNABRLLw9Eq-9okV_7Z-hURVhJVVozNURGOE85SkI4VkFaOVhLTTNLUC4u"
-)
-HELP_FORM_FIELDS = {
-    "alias": "rd95f6753a8bc43d49c1969e025d6fed8",      # Your alias (single line)
-    "os": "r3525bb6b33c446f0afbd09d7fe3edbb1",         # Operating system (choice: Windows/macOS/Linux)
-    "pasted": "r1666f05e33204a8faeb7f08ecfe91529",     # What you pasted (single line)
-    "error": "r8453dbba09fc4997a1b54d208f4438c7",      # The error text, exactly as shown (multi line)
-    "notes": "r64d3cfb5aa8e419db50cc29fdf1e3814",      # Anything else (multi line)
+
+# ── Distro identity ───────────────────────────────────────────────────────────
+# One kernel, many distros. Every byte of this file is identical in the Grail and
+# in each downstream; what differs (home repository, support destination and the
+# built-in agent catalog) lives in an optional distro.json beside it. No
+# distro.json means the Grail. A malformed file is ignored loudly and the Grail
+# identity is used, so a bad edit can never stop the brainstem.
+GRAIL_DISTRO = {
+    "name": "grail",
+    "repo": "kody-w/rapp-installer",
+    # Where the in-app "Get Help" flow files issues, keeping the engineering
+    # tracker clean. A distro may instead send people to a pre-filled form.
+    "support": {"issues": "kody-w/rapp-support"},
+    # Immutable catalog release. The browser verifies each downloaded agent
+    # against the registry's SHA-256, and the import route verifies the same
+    # digest before writing or importing any bytes. cdn_commit is an optional
+    # slim snapshot of the same files for jsDelivr (which refuses repos > 50 MB).
+    "catalog": {
+        "repo": "kody-w/RAR",
+        "revision": "241c6191736a856b6837ef2398447a25710b8d72",
+        "cdn_commit": "241c6191736a856b6837ef2398447a25710b8d72",
+    },
+    # Static pages allowed to read /health/public (and nothing else) cross-origin.
+    "trusted_origins": ["https://kody-w.github.io", "https://microsoft.github.io"],
 }
-# Browsers and Forms both cap the address bar; stay well under it.
-# Keep the whole pre-filled link short. When the browser is signed into a work
-# account, Forms bounces through Microsoft sign-in, which rejects long requests
-# ("AADSTS90015: Requested query string is too long"); the pre-filled link rides
-# inside that request, so it has to stay well under the sign-in limit.
+
+_REPO_RE = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
+_SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
+_ORIGIN_RE = re.compile(r"^https://[A-Za-z0-9.-]+(:\d+)?$")
+_FORM_FIELDS = ("alias", "os", "pasted", "error", "notes")
+
+
+def _valid_distro(d):
+    """True only for a distro whose every field is well-formed. Identity feeds
+    CORS, redirects and code downloads, so anything odd is rejected whole."""
+    if not isinstance(d, dict) or not isinstance(d.get("name"), str):
+        return False
+    if not _REPO_RE.match(str(d.get("repo", ""))):
+        return False
+    cat = d.get("catalog")
+    if not (isinstance(cat, dict) and _REPO_RE.match(str(cat.get("repo", "")))
+            and _SHA1_RE.match(str(cat.get("revision", "")))
+            and _SHA1_RE.match(str(cat.get("cdn_commit", "")))):
+        return False
+    origins = d.get("trusted_origins")
+    if not (isinstance(origins, list) and all(isinstance(o, str) and _ORIGIN_RE.match(o) for o in origins)):
+        return False
+    sup = d.get("support")
+    if not isinstance(sup, dict) or not _REPO_RE.match(str(sup.get("issues", ""))):
+        return False
+    form = sup.get("form")
+    if form is not None:
+        if not (isinstance(form, dict)
+                and str(form.get("url", "")).startswith("https://")
+                and "?" in str(form.get("url", ""))
+                and isinstance(form.get("fields"), dict)
+                and all(isinstance(form["fields"].get(k), str) and form["fields"][k] for k in _FORM_FIELDS)):
+            return False
+    return True
+
+
+def _load_distro(base_dir):
+    path = os.path.join(base_dir, "distro.json")
+    if not os.path.exists(path):
+        return dict(GRAIL_DISTRO)
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except Exception as e:
+        print(f"[brainstem] distro.json unreadable ({e}) — using the Grail identity")
+        return dict(GRAIL_DISTRO)
+    merged = {**GRAIL_DISTRO, **data} if isinstance(data, dict) else None
+    if not _valid_distro(merged):
+        print("[brainstem] distro.json is malformed — using the Grail identity")
+        return dict(GRAIL_DISTRO)
+    return merged
+
+
+DISTRO = _load_distro(os.path.dirname(os.path.abspath(__file__)))
+SUPPORT_REPO = DISTRO["support"]["issues"]
+HELP_FORM = DISTRO["support"].get("form")
+_owner, _name = DISTRO["repo"].split("/")
+INSTALL_URL = f"https://{_owner.lower()}.github.io/{_name}/install.sh"
+RAR_REPO = DISTRO["catalog"]["repo"]
+RAR_REVISION = DISTRO["catalog"]["revision"]
+TRUSTED_ORIGINS = tuple(DISTRO["trusted_origins"])
+# Browsers and Forms both cap the address bar. Signed-in work accounts bounce
+# through Microsoft sign-in, which rejects long requests (AADSTS90015) with the
+# pre-filled link inside, so the whole link has to stay well under that limit.
 HELP_FORM_URL_BUDGET = 1800
 
 
@@ -497,15 +561,18 @@ def _help_form_os_choice():
 
 
 def _help_form_url(alias, pasted, error_text, notes):
-    """Build the pre-filled Get Help form link, trimming the long fields to fit."""
+    """Build the distro's pre-filled help form link, trimming long fields to fit.
+    Form pre-fill passes answers as <question id>=value; choice answers are quoted."""
+    fields = HELP_FORM["fields"]
+
     def build(error_text, notes):
         # Forms shows a literal "+" for form-encoded spaces; percent-encode them.
-        return HELP_FORM_URL + "&" + urlencode({
-            HELP_FORM_FIELDS["alias"]: alias,
-            HELP_FORM_FIELDS["os"]: f'"{_help_form_os_choice()}"',
-            HELP_FORM_FIELDS["pasted"]: pasted,
-            HELP_FORM_FIELDS["error"]: error_text,
-            HELP_FORM_FIELDS["notes"]: notes,
+        return HELP_FORM["url"] + "&" + urlencode({
+            fields["alias"]: alias,
+            fields["os"]: f'"{_help_form_os_choice()}"',
+            fields["pasted"]: pasted,
+            fields["error"]: error_text,
+            fields["notes"]: notes,
         }, quote_via=quote)
     url = build(error_text, notes)
     for cap in (1200, 600, 300, 120, 40):
@@ -515,10 +582,6 @@ def _help_form_url(alias, pasted, error_text, notes):
         notes = notes[:cap] + ("\n[trimmed]" if len(notes) > cap else "")
         url = build(error_text, notes)
     return url
-# Immutable AIBAST catalog commit used by the built-in catalog. The browser
-# verifies each downloaded agent against the registry's SHA-256, and the import
-# route verifies the same digest before writing or importing any bytes.
-RAR_REVISION = "20d8ec372f1b30d2b3a29061a1d38f74232c59cb"
 
 
 def _atomic_write_json(path, data):
@@ -1543,6 +1606,8 @@ def load_soul():
         return _soul_cache["content"]
     with open(SOUL_PATH, "r", encoding="utf-8") as f:
         content = f.read().strip()
+    # A shipped soul is the same bytes in every distro; its links name the home repo.
+    content = content.replace("{{BRAINSTEM_REPO}}", DISTRO["repo"])
     _soul_cache = {"signature": signature, "content": content}
     print(f"[brainstem] Soul loaded: {SOUL_PATH}")
     return content
@@ -3226,12 +3291,22 @@ def health():
 
 
 @app.route("/health/public", methods=["GET"])
-@cross_origin(origins=_TRUSTED_LIBRARY_ORIGINS, methods=["GET"])
+@cross_origin(origins=TRUSTED_ORIGINS, methods=["GET"])
 def public_health():
-    """Minimal readiness signal for the trusted static library landing pages."""
+    """Minimal readiness signal for the distro's trusted static landing pages."""
+    return jsonify({"status": "ok", "version": VERSION})
+
+
+@app.route("/distro", methods=["GET"])
+@_require_secret
+def distro():
+    """The identity this kernel is running as, for the built-in UI."""
     return jsonify({
-        "status": "ok",
-        "version": VERSION,
+        "name": DISTRO["name"],
+        "repo": DISTRO["repo"],
+        "install_url": INSTALL_URL,
+        "catalog": DISTRO["catalog"],
+        "help": "form" if HELP_FORM else "issue",
     })
 
 
@@ -3457,8 +3532,6 @@ def diagnostics_report():
         f"```json\n{book_json}\n```\n\n</details>"
     )
 
-    # The GitHub draft stays available for engineers (JSON callers); people get
-    # the Microsoft Form, pre-filled, so they only review and press Submit.
     issue_url = (
         f"https://github.com/{SUPPORT_REPO}/issues/new?"
         + urlencode({
@@ -3466,30 +3539,39 @@ def diagnostics_report():
             "body": issue_body,
         })
     )
-    try:
-        local_alias = _scrub_diagnostic_text(getpass.getuser()) or ""
-    except Exception:
-        local_alias = ""
-    help_url = _help_form_url(
-        alias=local_alias,
-        pasted=f"Get help from the Brainstem chat (v{VERSION})",
-        error_text=(
-            f"{issue_title}\n\n"
-            + (f"{user_description}\n\n" if user_description != "_No description provided_" else "")
-            + f"Recent warnings & errors:\n{error_summary}"
-        ),
-        notes=(
-            f"Version {VERSION} | Model {MODEL} | OS {platform.system()} {platform.release()}\n"
-            f"Agents: {', '.join(book['agents_loaded']) or 'none'}\n\n"
-            f"{generated_report}\n\nRecent user flow:\n{reproduction_trail}\n\n"
-            f"Diagnostics:\n{book_json}"
-        ),
-    )
+
+    # The GitHub draft always stays available to engineers (JSON callers). A
+    # distro with a help form sends people there, pre-filled, so they only
+    # review and press Submit.
+    help_url = None
+    if HELP_FORM:
+        try:
+            local_alias = _scrub_diagnostic_text(getpass.getuser()) or ""
+        except Exception:
+            local_alias = ""
+        help_url = _help_form_url(
+            alias=local_alias,
+            pasted=f"Get help from the Brainstem chat (v{VERSION})",
+            error_text=(
+                f"{issue_title}\n\n"
+                + (f"{user_description}\n\n" if user_description != "_No description provided_" else "")
+                + f"Recent warnings & errors:\n{error_summary}"
+            ),
+            notes=(
+                f"Version {VERSION} | Model {MODEL} | OS {platform.system()} {platform.release()}\n"
+                f"Agents: {', '.join(book['agents_loaded']) or 'none'}\n\n"
+                f"{generated_report}\n\nRecent user flow:\n{reproduction_trail}\n\n"
+                f"Diagnostics:\n{book_json}"
+            ),
+        )
 
     _tlog("diagnostics.report_draft_prepared")
     if request.is_json:
-        return jsonify({"status": "draft", "issue_url": issue_url, "help_url": help_url})
-    return redirect(help_url, code=303)
+        body = {"status": "draft", "issue_url": issue_url}
+        if help_url:
+            body["help_url"] = help_url
+        return jsonify(body)
+    return redirect(help_url or issue_url, code=303)
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 

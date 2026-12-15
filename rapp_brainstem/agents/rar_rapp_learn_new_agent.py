@@ -37,7 +37,7 @@ except ImportError:
 __manifest__ = {
     "schema": "rapp-agent/1.0",
     "name": "@rapp/learn_new",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "display_name": "LearnNew",
     "description": "Creates, smoke-tests, saves, and hot-loads agents or swarms from natural-language descriptions and unmet library searches, with a VS Code repair handoff.",
     "author": "RAPP",
@@ -469,12 +469,13 @@ if __name__ == "__main__":
 
         agents_in_swarm = kwargs.get('agents_in_swarm', '')
         if agents_in_swarm:
-            sub_roles = [s.strip() for s in agents_in_swarm.split(",") if s.strip()]
+            sub_roles = [self._sanitize_role(s) for s in agents_in_swarm.split(",")]
+            sub_roles = [r for r in sub_roles if r] or ["researcher", "processor", "formatter"]
         else:
             sub_roles = ["researcher", "processor", "formatter"]
 
-        category = kwargs.get('category', 'pipeline')
-        namespace = (kwargs.get('namespace', '') or 'rapp').lstrip('@')
+        category = self._sanitize_category(kwargs.get('category'), 'pipeline')
+        namespace = self._sanitize_namespace(kwargs.get('namespace', ''))
         env_list = [e.strip() for e in (kwargs.get('requires_env', '') or '').split(",") if e.strip()]
         tags = self._generate_tags(description) + ["swarm"]
 
@@ -498,7 +499,7 @@ if __name__ == "__main__":
                 namespace=namespace,
                 snake_name=sub_snake,
                 agent_name=sub_name,
-                agent_description=sub_desc.replace('"', '\\"'),
+                agent_description=self._py_str(sub_desc),
                 author=namespace,
                 class_name=sub_class,
                 category=category,
@@ -526,7 +527,7 @@ if __name__ == "__main__":
         orch_snake = self._to_snake_case(swarm_name)
         orch_filename = f"{orch_snake}_agent.py"
         orch_class = f"{swarm_name}Agent"
-        safe_desc = description.replace('"', '\\"').replace('\n', ' ')[:200]
+        safe_desc = self._py_str(description.replace('\n', ' ')[:200])
 
         sub_imports = "\n".join(
             f"from agents.{f['snake']}_agent import {f['class']}"
@@ -540,7 +541,7 @@ if __name__ == "__main__":
         sub_list_str = "\n".join(f"  - {f['class']} ({f['role']})" for f in generated_files)
 
         orch_code = self.SWARM_ORCH_TEMPLATE.format(
-            description=description,
+            description=self._docstring_safe(description),
             swarm_name=swarm_name,
             sub_agent_list=sub_list_str,
             date=datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -680,6 +681,23 @@ if __name__ == "__main__":
         value = (namespace or 'rapp').lstrip('@')
         return value if re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9_-]{0,38})', value) else 'rapp'
 
+    def _sanitize_category(self, category, default):
+        value = str(category or '').strip()
+        return value if re.fullmatch(r'[A-Za-z0-9_-]{1,40}', value) else default
+
+    def _sanitize_role(self, role):
+        return re.sub(r'[^A-Za-z0-9 _-]', '', str(role or '')).strip()[:40]
+
+    @staticmethod
+    def _py_str(text):
+        """Escape text for the body of a double-quoted Python string literal."""
+        return json.dumps(str(text))[1:-1]
+
+    @staticmethod
+    def _docstring_safe(text):
+        """Escape text so it cannot close a triple-quoted docstring."""
+        return str(text).replace('\\', '\\\\').replace('"', '\\"')
+
     def _to_snake_case(self, name):
         s1 = re.sub('(.)([A-Z][a-z]+)', r'\1_\2', name)
         return re.sub('([a-z0-9])([A-Z])', r'\1_\2', s1).lower()
@@ -694,7 +712,7 @@ if __name__ == "__main__":
         tags = self._generate_tags(description)
         snake = self._to_snake_case(name)
 
-        category = kwargs.get('category', 'general')
+        category = self._sanitize_category(kwargs.get('category'), 'general')
         namespace = self._sanitize_namespace(kwargs.get('namespace', ''))
         env_list = [e.strip() for e in (kwargs.get('requires_env', '') or '').split(",") if e.strip()]
 

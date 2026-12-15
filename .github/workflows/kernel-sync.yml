@@ -1,0 +1,163 @@
+# Keeps every Brainstem distro on one kernel (rapp_brainstem/DISTRO-MATRIX.md).
+#
+# The same file runs in the Grail (kody-w/rapp-installer) and in the AIBAST
+# staging fork. Each run compares this repository's kernel with the other
+# distro's main:
+#
+#   other VERSION newer  -> copy its kernel here (identity kept, soul hashes
+#                           merged), refresh the AIBAST Grail contract, run the
+#                           kernel tests, and open a kernel-sync pull request
+#   same VERSION         -> parity check; unlisted drift fails the run
+#   this VERSION newer   -> nothing to do; the other repository pulls from here
+#
+# Nothing is merged automatically. The Microsoft repository itself only
+# receives the change through the fork's staging promotion. Pull requests from
+# the default token do not trigger other workflows; set a SYNC_TOKEN secret
+# (fine-grained PAT: contents + pull requests write) for native checks.
+
+name: Kernel sync
+
+on:
+  schedule:
+    - cron: '10 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: kernel-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository != 'microsoft/aibast-agents-library'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+    steps:
+      - name: Pick the other distro
+        id: pair
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REPOSITORY" = "kody-w/rapp-installer" ]; then
+            echo "other=microsoft/aibast-agents-library" >> "$GITHUB_OUTPUT"
+            echo "base=main" >> "$GITHUB_OUTPUT"
+          else
+            echo "other=kody-w/rapp-installer" >> "$GITHUB_OUTPUT"
+            echo "base=staging" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ steps.pair.outputs.base }}
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+
+      - name: Fetch the other distro's kernel
+        id: other
+        env:
+          OTHER: ${{ steps.pair.outputs.other }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/other"
+          git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/$OTHER.git" "$dir"
+          git -C "$dir" sparse-checkout set rapp_brainstem tests
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git -C "$dir" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$(tr -d '[:space:]' < "$dir/rapp_brainstem/VERSION")" >> "$GITHUB_OUTPUT"
+          echo "ours=$(tr -d '[:space:]' < rapp_brainstem/VERSION)" >> "$GITHUB_OUTPUT"
+
+      - name: Decide
+        id: decide
+        env:
+          THEIRS: ${{ steps.other.outputs.version }}
+          OURS: ${{ steps.other.outputs.ours }}
+        run: |
+          set -euo pipefail
+          action="$(python3 -c 'import os
+          v = lambda s: tuple(int(p) for p in s.split("."))
+          t, o = v(os.environ["THEIRS"]), v(os.environ["OURS"])
+          print("pull" if t > o else "check" if t == o else "ahead")')"
+          echo "kernel here $OURS, other $THEIRS -> $action"
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+
+      - name: Parity check (same version)
+        if: steps.decide.outputs.action == 'check'
+        run: python rapp_brainstem/tests/distro_parity.py check "${{ steps.other.outputs.dir }}" .
+
+      - name: Identity guard
+        if: steps.decide.outputs.action == 'pull'
+        run: |
+          set -euo pipefail
+          # A distro without distro.json would silently become the Grail.
+          if [ "$GITHUB_REPOSITORY" = "kody-w/rapp-installer" ]; then
+            test ! -e rapp_brainstem/distro.json || { echo "::error::the Grail ships no distro.json"; exit 1; }
+          else
+            repo="$(python -c "import json; print(json.load(open('rapp_brainstem/distro.json'))['repo'])")" \
+              || { echo "::error::rapp_brainstem/distro.json is missing or unreadable"; exit 1; }
+            [ "${repo#*/}" = "${GITHUB_REPOSITORY#*/}" ] \
+              || { echo "::error::distro.json names $repo, not this repository"; exit 1; }
+          fi
+
+      - name: Copy the newer kernel
+        if: steps.decide.outputs.action == 'pull'
+        run: python "${{ steps.other.outputs.dir }}/rapp_brainstem/tests/distro_parity.py" sync "${{ steps.other.outputs.dir }}" .
+
+      - name: Refresh the Grail contract (AIBAST only)
+        if: steps.decide.outputs.action == 'pull' && hashFiles('scripts/grail_species.py') != ''
+        env:
+          OTHER: ${{ steps.pair.outputs.other }}
+          SHA: ${{ steps.other.outputs.sha }}
+          VERSION: ${{ steps.other.outputs.version }}
+        run: |
+          set -euo pipefail
+          g="$RUNNER_TEMP/grail"
+          python scripts/grail_species.py fetch-grail "$g" --repo "$OTHER" --ref "$SHA"
+          python scripts/grail_species.py shape "$g/rapp_brainstem" --installer "$g/install.sh" \
+            --source "$g/SOURCE.json" --json > rapp/GRAIL-SPECIES.json
+          sed -i -E "s#^Pinned Grail: \`[^\`]*\` \(kernel [^)]*\)#Pinned Grail: \`$OTHER@${SHA:0:8}\` (kernel $VERSION)#" rapp/KERNEL-DRIFT.md
+          # Paths that differ from the Grail but are missing from the ledger go
+          # into the pull request for a person to explain; they do not block it.
+          if ! python scripts/grail_species.py drift "$g" --ledger rapp/KERNEL-DRIFT.md > "$RUNNER_TEMP/drift.txt"; then
+            echo "::warning::rapp/KERNEL-DRIFT.md is missing diverged paths; see the pull request"
+          fi
+
+      - name: Kernel tests
+        if: steps.decide.outputs.action == 'pull'
+        run: |
+          python -m pip install -q -r rapp_brainstem/requirements-dev.txt
+          python -m pytest rapp_brainstem/tests -q
+
+      - name: Open the kernel-sync pull request
+        if: steps.decide.outputs.action == 'pull'
+        env:
+          OTHER: ${{ steps.pair.outputs.other }}
+          SHA: ${{ steps.other.outputs.sha }}
+          VERSION: ${{ steps.other.outputs.version }}
+          BASE: ${{ steps.pair.outputs.base }}
+        run: |
+          set -euo pipefail
+          branch="kernel-sync/$VERSION-${SHA:0:8}"
+          if [ -n "$(gh pr list --head "$branch" --state open --json number -q '.[].number')" ]; then
+            echo "pull request for $branch already open"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A rapp_brainstem tests
+          if [ -d rapp ]; then git add -A rapp; fi
+          git commit -q -m "kernel-sync: Brainstem $VERSION from $OTHER@${SHA:0:8}"
+          git push -q origin "$branch"
+          body="$RUNNER_TEMP/body.md"
+          echo "Copies the shared kernel from \`$OTHER@$SHA\` (VERSION $VERSION) with \`rapp_brainstem/tests/distro_parity.py sync\`. This repository's identity (\`rapp_brainstem/distro.json\`) and listed drift are kept; soul hashes are merged. Kernel tests passed in the run that opened this. See \`rapp_brainstem/DISTRO-MATRIX.md\`." > "$body"
+          if [ -s "$RUNNER_TEMP/drift.txt" ]; then
+            printf '\n### Drift against the Grail\n\n```\n%s\n```\n' "$(cat "$RUNNER_TEMP/drift.txt")" >> "$body"
+          fi
+          gh pr create --base "$BASE" --head "$branch" --title "kernel-sync: Brainstem $VERSION" --body-file "$body"

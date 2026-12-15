@@ -3464,6 +3464,9 @@ BRAINSTEM_CHAT = ROOT / "rapp_brainstem" / "index.html"
 _RAR_PIN = re.compile(r'^\+?RAR_REVISION = "([0-9a-f]{40})"$', re.M)
 # The slim snapshot the chat's jsDelivr mirror serves (tools/agents_cdn.py).
 _RAR_CDN_PIN = re.compile(r"^\+?\s*const RAR_CDN_COMMIT = '([0-9a-f]{40})';$", re.M)
+# Since 0.6.18 both pins live in the distribution identity file.
+BRAINSTEM_DISTRO = ROOT / "rapp_brainstem" / "distro.json"
+_DISTRO_PIN = re.compile(r'^\+?\s*"(?:revision|cdn_commit)": "([0-9a-f]{40})",?$', re.M)
 
 
 def brainstem_catalog_pins(root=ROOT):
@@ -3513,6 +3516,27 @@ def brainstem_catalog_pins(root=ROOT):
         )
         if result.returncode == 0:
             pins.extend(_RAR_CDN_PIN.findall(result.stdout))
+    except OSError:
+        pass
+    try:
+        catalog = json.loads(BRAINSTEM_DISTRO.read_text(encoding="utf-8")).get("catalog") or {}
+        pins.extend(
+            pin for pin in (catalog.get("revision"), catalog.get("cdn_commit"))
+            if isinstance(pin, str) and re.fullmatch(r"[0-9a-f]{40}", pin)
+        )
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        result = subprocess.run(
+            ["git", "log", "-p", "--format=", "-G", '"(revision|cdn_commit)": ',
+             "--", "rapp_brainstem/distro.json"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode == 0:
+            pins.extend(_DISTRO_PIN.findall(result.stdout))
     except OSError:
         pass
     return [pin for pin in dict.fromkeys(pins) if pin != REF]

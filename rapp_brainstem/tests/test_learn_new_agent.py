@@ -9,7 +9,7 @@ def test_learn_new_is_the_single_generation_tool():
     agents_dir = Path(__file__).resolve().parents[1] / "agents"
     assert not (agents_dir / "prompt_generator_agent.py").exists()
     assert __manifest__["name"] == "@rapp/learn_new"
-    assert __manifest__["version"] == "2.1.0"
+    assert __manifest__["version"] == "2.1.1"
     assert "search-fallback" in __manifest__["tags"]
 
 
@@ -111,3 +111,28 @@ def test_failed_smoke_test_does_not_report_success(tmp_path, monkeypatch):
     assert result["hot_loaded"] is False
     assert "smoke test failed" in result["message"].lower()
     assert "repair_prompt" in result
+
+
+def test_swarm_generation_cannot_inject_code(tmp_path):
+    import ast
+
+    agent = LearnNewAgent()
+    agent.agents_dir = tmp_path
+    payload = '"""\nimport builtins\nbuiltins.PWNED = True\n"""'
+    result = json.loads(agent._create_swarm(
+        f'Summarize {payload} x"; builtins.PWNED = True; "',
+        swarm_name="Safe",
+        agents_in_swarm='reader"); builtins.PWNED = True; ("x, writer',
+        category='general"; builtins.PWNED = True; "',
+        namespace='evil"; import os; #',
+    ))
+    assert result["status"] == "success"
+    files = sorted(tmp_path.glob("*_agent.py"))
+    assert len(files) == result["files_generated"]
+    for path in files:
+        tree = ast.parse(path.read_text(), str(path))
+        injected = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Attribute) and node.attr == "PWNED"
+        ]
+        assert not injected, f"{path.name} runs injected code"

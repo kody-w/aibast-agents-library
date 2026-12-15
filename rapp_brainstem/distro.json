@@ -1,0 +1,22 @@
+{
+  "name": "aibast",
+  "repo": "microsoft/aibast-agents-library",
+  "support": {
+    "issues": "microsoft/aibast-agents-library",
+    "form": {
+      "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR7RNABRLLw9Eq-9okV_7Z-hURVhJVVozNURGOE85SkI4VkFaOVhLTTNLUC4u",
+      "fields": {
+        "alias": "rd95f6753a8bc43d49c1969e025d6fed8",
+        "os": "r3525bb6b33c446f0afbd09d7fe3edbb1",
+        "pasted": "r1666f05e33204a8faeb7f08ecfe91529",
+        "error": "r8453dbba09fc4997a1b54d208f4438c7",
+        "notes": "r64d3cfb5aa8e419db50cc29fdf1e3814"
+      }
+    }
+  },
+  "catalog": {
+    "repo": "microsoft/aibast-agents-library",
+    "revision": "20d8ec372f1b30d2b3a29061a1d38f74232c59cb",
+    "cdn_commit": "bec11a113371359f6152c024f013c06d8a5538db"
+  }
+}
