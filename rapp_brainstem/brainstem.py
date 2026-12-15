@@ -3086,6 +3086,77 @@ def agents_delete(filename):
         return jsonify({"status": "ok", "message": f"Agent {safe_name} deleted."})
     return jsonify({"error": "Agent not found"}), 404
 
+# ── Memory view ──────────────────────────────────────────────────────────────
+# The owner can read exactly what this Brainstem has stored and remove any one
+# entry, without going through the model. Shared memory only: that is the store
+# local chat reads and writes (user_guid is stripped for the memory agents).
+
+def _memory_store():
+    from local_storage import AzureFileStorageManager
+    store = AzureFileStorageManager()
+    store.set_memory_context(None)
+    return store
+
+
+def _memory_entries(data):
+    """Plain, newest-first view of the stored memories. Tolerates a hand-edited
+    or foreign file: anything that is not a memory entry is skipped, not shown."""
+    entries = []
+    if not isinstance(data, dict):
+        return entries
+    for memory_id, value in data.items():
+        if not isinstance(value, dict) or "message" not in value:
+            continue
+        entries.append({
+            "id": str(memory_id),
+            "content": str(value.get("message", "")),
+            "kind": str(value.get("theme") or "note"),
+            "date": str(value.get("date") or ""),
+            "time": str(value.get("time") or ""),
+        })
+    entries.sort(key=lambda m: (m["date"], m["time"]), reverse=True)
+    return entries
+
+
+@app.route("/memory", methods=["GET"])
+@_require_secret
+def memory_list():
+    """List what is stored in memory on this device, and where the file lives."""
+    store = _memory_store()
+    entries = _memory_entries(store.read_json())
+    return jsonify({
+        "count": len(entries),
+        "memories": entries,
+        "location": store._file_path(),
+    })
+
+
+@app.route("/memory/<memory_id>", methods=["DELETE"])
+@_require_secret
+def memory_delete(memory_id):
+    """Remove one stored memory. The next turn no longer sees it."""
+    store = _memory_store()
+    removed = []
+
+    def drop(data):
+        if not isinstance(data, dict):
+            raise ValueError("Memory store is not a JSON object; refusing to overwrite it.")
+        entry = data.get(memory_id)
+        if isinstance(entry, dict) and "message" in entry:
+            removed.append(data.pop(memory_id))
+        return data
+
+    try:
+        if not os.path.exists(store._file_path()):
+            return jsonify({"error": "Memory not found"}), 404
+        store.update_json(drop)
+    except (ValueError, OSError) as e:
+        return jsonify({"error": f"Could not update memory: {e}"}), 500
+    if not removed:
+        return jsonify({"error": "Memory not found"}), 404
+    return jsonify({"status": "ok", "count": len(_memory_entries(store.read_json()))})
+
+
 @app.route("/agents/import", methods=["POST"])
 @_require_secret
 def agents_import():

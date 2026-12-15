@@ -37,6 +37,9 @@ repository (commit `698789f1`), not a Grail release. The Grail has no 0.6.17.
 | `rapp_brainstem/soul.md` | modified | Microsoft distribution identity in the default persona | permanent |
 | `rapp_brainstem/index.html` | modified | opens the VS Code link in a new tab and accepts a `?prompt=` prefill from the catalog pages | **upstream candidate** |
 | `rapp_brainstem/index.html` (agent registry panel) | modified | the chat's registry panel reads this repository's `registry.json` at the pinned commit, jsDelivr first so each install is counted in the library metrics, raw GitHub as fallback; the tour's registry step adds Meeting Prep because `@rapp/learn_new` ships preinstalled here. Bump the pin to a production commit when a release adds agents | permanent (distribution catalog, like a distro's package archive) |
+| `rapp_brainstem/brainstem.py` (memory view) | modified | adds `GET /memory` and `DELETE /memory/<id>`, guarded like `/agents`, so the owner can read exactly what is stored in shared memory and remove one entry without a model call | **upstream candidate** |
+| `rapp_brainstem/index.html` (welcome and memory panel) | modified | the welcome states that agents, memory and chats stay on the device and, on a return visit, shows counts of what is already there (never stored text); a header panel lists stored memories as plain text with a Remove button and the file's location | **upstream candidate** |
+| `rapp_brainstem/tests/test_memory_view.py` | only vendored | tests for the memory routes, the panel and the welcome above | follows those changes |
 | `rapp_brainstem/start.sh`, `rapp_brainstem/README.md` | modified | installer and support URLs point at this repository | permanent |
 | `rapp_brainstem/start.ps1` | modified | UTF-8 byte-order mark (PowerShell 5.1 reads the file correctly with it) | **upstream candidate** |
 | `rapp_brainstem/CONSTITUTION.md` | modified | AIBAST distribution disclaimer and downstream scope | permanent |
